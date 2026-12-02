@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>مَدَد · ADC26 Portfolio</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#0A0D22;--ink2:#151A40;--indigo:#4C5BFF;--indigo2:#3341E6;--isoft:#ECEEFF;--violet:#8B6CFF;--cyan:#3CD5FF;--coral:#FF7657;--csoft:#FFEDE7;--mint:#1FC794;--msoft:#E2F8F0;--sun:#FFC34D;--ssoft:#FFF5DC;
+  --bg:#F6F6FB;--line:#E3E5F0;--text:#0F1330;--t2:#3D4366;--muted:#7A80A3;--paper:#FFF8EC;
+  --ar:'IBM Plex Sans Arabic','Readex Pro',sans-serif;--disp:'Readex Pro','IBM Plex Sans Arabic',sans-serif;--kid:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#C9CCDA;font-family:var(--ar);color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;margin:0 auto}
+@media screen{.page{margin:24px auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}}
+.pad{position:absolute;inset:16mm 16mm 20mm 16mm}
+.latin{font-family:var(--disp);direction:ltr;unicode-bidi:isolate}
+.num{font-family:var(--disp);letter-spacing:-.02em}
+.eb{font-family:var(--disp);font-size:8.5pt;font-weight:600;letter-spacing:.28em;color:var(--indigo);text-transform:uppercase}
+p{font-size:10.4pt;line-height:1.95;color:var(--t2);text-align:justify}
+p b,li b{color:var(--text);font-weight:600}
+.muted{color:var(--muted)}
+/* section header */
+.sh{display:flex;align-items:flex-end;gap:14px;margin-bottom:7mm}
+.sh .no{font-family:var(--disp);font-weight:200;font-size:72pt;line-height:.8;color:transparent;-webkit-text-stroke:1.2px var(--indigo);letter-spacing:-.04em;order:2;margin-inline-start:auto}
+.sh h1{font-size:25pt;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.sh .sub{font-size:10pt;color:var(--muted);margin-top:3px}
+.rule{height:1px;background:var(--line);position:relative;margin:4mm 0 6mm}
+.rule::after{content:"";position:absolute;inset-inline-start:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 4px var(--isoft)}
+/* footer */
+.ft{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;align-items:center;justify-content:space-between;font-size:8pt;color:var(--muted)}
+.ft .pg{font-family:var(--disp);font-weight:600;font-size:8.5pt;min-width:26px;height:20px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;padding:0 7px}
+.ft .br{display:flex;align-items:center;gap:7px}.ft .br b{font-family:var(--kid);font-size:12pt;color:var(--text)}
+.dark .ft{color:#8E95C8}.dark .ft .br b{color:#fff}.dark .ft .pg{background:#fff;color:var(--ink)}
+/* cards */
+.card{background:#fff;border-radius:16px;padding:5mm 5.5mm;box-shadow:0 1px 2px rgba(15,19,48,.04),0 6px 18px rgba(15,19,48,.05);position:relative}
+.card h3{font-size:11.5pt;font-weight:700;margin-bottom:1.5mm;display:flex;align-items:center;gap:7px}
+.card p{font-size:9.4pt;line-height:1.8;text-align:start}
+.card .k{position:absolute;top:4.5mm;inset-inline-end:5mm;font-family:var(--disp);font-size:9pt;font-weight:500;color:#B5BAD6}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}
+.ico{width:9mm;height:9mm;border-radius:10px;display:grid;place-items:center;background:var(--isoft);color:var(--indigo);margin-bottom:3mm}
+.ico svg{width:5mm;height:5mm;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stat .v{font-family:var(--disp);font-weight:300;font-size:30pt;letter-spacing:-.04em;line-height:1}
+.stat .v small{font-size:12pt;color:var(--muted);letter-spacing:0;margin-inline-start:2px}
+.stat .l{font-size:8.6pt;color:var(--muted);margin-top:2mm;line-height:1.5}
+.band{border-radius:20px;background:radial-gradient(120% 160% at 0% 0%,#2C2F96 0%,#1A1E5C 45%,#0E1236 100%);color:#fff;padding:6mm 7mm;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;left:-40mm;bottom:-60mm;width:110mm;height:110mm;border-radius:50%;background:radial-gradient(circle,rgba(139,108,255,.5),transparent 62%)}
+.band > *{position:relative}
+.band p{color:#C9CEF5}
+.note{border-radius:14px;padding:4mm 5mm;background:var(--isoft);font-size:9.3pt;line-height:1.85;color:var(--t2)}
+.note b{color:var(--text)}
+.note.coral{background:var(--csoft)}.note.mint{background:var(--msoft)}.note.sun{background:var(--ssoft)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:6.2mm;padding:0 3mm;border-radius:99px;font-size:8.2pt;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--t2);white-space:nowrap}
+.chip.i{background:var(--isoft);border-color:transparent;color:var(--indigo2)}.chip.c{background:var(--csoft);border-color:transparent;color:#C7462A}.chip.m{background:var(--msoft);border-color:transparent;color:#0B8A63}
+.chips{display:flex;flex-wrap:wrap;gap:2mm}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9.2pt}
+th{font-weight:600;font-size:8.3pt;color:var(--muted);text-align:start;padding:0 3mm 2.5mm;border-bottom:1.5px solid var(--text)}
+td{padding:2.6mm 3mm;border-bottom:1px solid var(--line)}
+td.n{font-family:var(--disp);direction:ltr;text-align:right}
+tr.hl td{background:var(--csoft)}
+.bar{height:2.2mm;border-radius:2mm;background:#ECEEF6;overflow:hidden}.bar i{display:block;height:100%;border-radius:2mm}
+.cap{font-size:8pt;color:var(--muted);margin-top:2mm;line-height:1.6}
+.cap b{color:var(--t2)}
+.fig{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(15,19,48,.06)}
+.fig img{display:block;width:100%}
+.kidw{font-family:var(--kid);font-weight:700}
+.harakat{font-family:var(--kid);font-weight:700;color:var(--indigo);opacity:.12;font-size:60pt;letter-spacing:8mm;position:absolute;pointer-events:none;line-height:1}
+.dark{background:var(--ink);color:#fff}
+.dark p{color:#C3C8F0}
+.dark .card{background:rgba(255,255,255,.05);border:1px solid rgba(160,170,255,.16);box-shadow:none;color:#fff}
+.dark .card p{color:#B7BDEB}
+.dark .sh .sub{color:#9AA2D8}
+.dark .rule{background:rgba(160,170,255,.2)}.dark .rule::after{box-shadow:0 0 0 4px rgba(76,91,255,.3)}
+ol.steps{list-style:none;counter-reset:s;position:relative}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:12mm;padding-bottom:4.5mm}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;inset-inline-start:0;top:0;width:8mm;height:8mm;border-radius:50%;background:#fff;border:2px solid var(--indigo);display:grid;place-items:center;font-family:var(--disp);font-size:8pt;font-weight:600;color:var(--indigo)}
+ol.steps li::after{content:"";position:absolute;inset-inline-start:4mm;top:9mm;bottom:0;width:1.5px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+ol.steps h4{font-size:11pt;font-weight:700}
+ol.steps p{font-size:9.3pt;line-height:1.8;margin-top:1mm}
+</style></head><body>
+
+<!-- ============================================================ 1 COVER -->
+<section class="page dark" style="background:#0A0D22">
+  <img src="img/cover.jpg" style="position:absolute;left:-62mm;top:52mm;width:310mm">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,34,.95) 0%,rgba(10,13,34,.25) 26%,rgba(10,13,34,0) 50%,rgba(10,13,34,.85) 78%,#0A0D22 100%)"></div>
+  <div class="pad">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px;font-size:9pt;color:#C9CEF5;padding:2mm 4mm;border-radius:99px;border:1px solid rgba(160,170,255,.25);background:rgba(255,255,255,.04)"><span style="width:7px;height:7px;border-radius:50%;background:var(--coral)"></span>المؤتمر السنوي الثاني · الدسلكسيا والذكاء الاصطناعي · <span class="latin">ADC26</span></div>
+      <div class="eb" style="color:#8E95C8">CONFERENCE CONTRIBUTION · 2026</div>
+    </div>
+    <div style="margin-top:12mm">
+      <div class="eb" style="color:#9CA8FF">ARABIC READING COACH · ASSISTIVE AI</div>
+      <div class="kidw" style="font-size:118pt;line-height:.95;margin-top:4mm;color:#fff;text-shadow:0 0 40px rgba(139,108,255,.65)">مَدَد</div>
+      <div style="font-size:21pt;font-weight:600;line-height:1.45;margin-top:2mm;max-width:120mm">مدرّب قراءة عربي ذكي، يرى الكلمة تحت إصبع الطفل ويسمع كل حركة</div>
+    </div>
+    <!-- callouts on the x-ray -->
+    <svg style="position:absolute;left:0;top:0;width:178mm;height:250mm;overflow:visible" viewBox="0 0 178 250"><path d="M99 121 C 110 108, 120 102, 133 101" stroke="#9CA8FF" stroke-width=".35" fill="none"/><path d="M58 150 C 52 164, 46 172, 40 177" stroke="#3CD5FF" stroke-width=".35" fill="none" stroke-dasharray="1.2 1.8"/><circle cx="99" cy="123" r="1.6" fill="#fff"/><circle cx="99" cy="123" r="3.2" fill="none" stroke="#8B6CFF" stroke-width=".4"/><circle cx="58" cy="149" r="1.2" fill="#3CD5FF"/></svg>
+    <div style="position:absolute;top:97mm;right:0;padding:2.4mm 3.6mm;border-radius:10px;background:rgba(18,23,58,.75);border:1px solid rgba(160,170,255,.28);font-size:9pt;display:flex;gap:6px;align-items:center"><i style="width:7px;height:7px;border-radius:50%;background:#8B6CFF;display:block"></i>خاتم بكاميرا وميكروفون</div>
+    <div style="position:absolute;top:174mm;left:0;padding:2.4mm 3.6mm;border-radius:10px;background:rgba(18,23,58,.75);border:1px solid rgba(160,170,255,.28);font-size:9pt;display:flex;gap:6px;align-items:center"><i style="width:7px;height:7px;border-radius:50%;background:#3CD5FF;display:block"></i>الكاميرا ترى «قِطَّةً»</div>
+    <div style="position:absolute;bottom:0;left:0;right:0">
+      <div class="g3" style="gap:3mm">
+        <div class="card"><div class="eb" style="color:#9CA8FF">01 · SEE</div><h3 style="margin-top:1.5mm">الخاتم</h3><p>يرى الكلمة تحت الإصبع ويستخرج شكلها المشكول.</p></div>
+        <div class="card"><div class="eb" style="color:#9CA8FF">02 · HEAR</div><h3 style="margin-top:1.5mm">الاستماع</h3><p>يقارن نطق الطفل بالأصوات المتوقعة صوتًا صوتًا.</p></div>
+        <div class="card"><div class="eb" style="color:#9CA8FF">03 · ADAPT</div><h3 style="margin-top:1.5mm">التكيّف</h3><p>يرفع التشكيل عمّا أُتقن ويقترح مسودة خطة للمختص.</p></div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:6mm;margin-top:6mm;padding-top:5mm;border-top:1px solid rgba(160,170,255,.2)">
+        <div style="flex:1"><div style="font-size:8pt;color:#8E95C8">الباحثة</div><div style="font-size:11pt;font-weight:600;margin-top:1mm">رنيم سعادة · <span class="latin">Raneem Sa'deh</span></div></div>
+        <div style="flex:1"><div style="font-size:8pt;color:#8E95C8">الجهة</div><div style="font-size:11pt;font-weight:600;margin-top:1mm">جامعة الحسين التقنية <span class="latin">(HTU)</span> · عمّان</div></div>
+        <div style="display:flex;align-items:center;gap:3mm"><div style="text-align:left"><div style="font-size:8pt;color:#8E95C8">الشيفرة المصدرية</div><div class="latin" style="font-size:8.5pt;margin-top:1mm">github.com/RaneemSadeh</div></div><div style="width:20mm;height:20mm;padding:1.6mm;border-radius:8px;background:#fff;color:#0A0D22">%%QR%%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 2 CONTENTS -->
+<section class="page"><div class="pad">
+  <div class="sh"><div><div class="eb">CONTENTS · AT A GLANCE</div><h1>المحتويات، وأربعة أرقام</h1><div class="sub">خريطة التقرير، وما بُني وما قيس في لمحة</div></div></div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:7mm">
+    <div>
+      %%TOC%%
+    </div>
+    <div style="display:grid;gap:3.5mm;align-content:start">
+      <div class="band" style="padding:5.5mm 6mm"><div class="eb" style="color:#9CA8FF">PHONE ERROR · UNSEEN SPEAKERS</div><div class="num" style="font-size:42pt;font-weight:300;line-height:1;margin-top:2mm">13.1<small style="font-size:16pt">%</small></div><p style="font-size:8.6pt;line-height:1.6;margin-top:2mm">معدل خطأ التعرّف على الأصوات على 478 متحدثًا لم يسمعهم النموذج، بعد توسيع التدريب من 4.7 إلى 51 ساعة (كان 16.9%).</p></div>
+      <div class="card stat"><div style="display:flex;align-items:center;gap:5mm">%%GAUGE%%<div><div class="v latin" style="text-align:right">1.5<small> / 5</small></div><div class="l">إنذار خاطئ لكل 100 كلمة مقروءة صحيحًا. الحدّ المقبول 5.</div></div></div></div>
+      <div class="g2" style="gap:3.5mm"><div class="card stat"><div class="v">99.8<small>%</small></div><div class="l">تطابق محوّل النص إلى أصوات مع مرجع IqraEval</div></div><div class="card stat"><div class="v">93.3<small>%</small></div><div class="l">قرارات صحيحة للمحرّك التكيّفي في 300 دورة محاكاة</div></div></div>
+      <p class="cap" style="font-size:8.3pt">كل الأرقام مقيسة على متحدثين لم يسمعهم النموذج قط، وعلى بيانات بالغين متطوعين بترخيص مفتوح.</p>
+    </div>
+  </div>
+  <div class="rule" style="margin-top:7mm"></div>
+  <div class="eb" style="margin-bottom:3mm">GLOSSARY · مصطلحات تتكرر</div>
+  <div class="g4">
+    <div class="card"><h3 class="latin" style="justify-content:flex-end">PER</h3><p>معدل خطأ التعرّف على الأصوات: نسبة الأصوات التي قرأها النموذج خطأً.</p></div>
+    <div class="card"><h3 class="latin" style="justify-content:flex-end">GOP</h3><p>جودة النطق: درجة تطابق الصوت المنطوق مع الصوت المتوقع في موضعه.</p></div>
+    <div class="card"><h3>المحاذاة القسرية</h3><p>توزيع أصوات النص المتوقع على زمن التسجيل بدل تركها للنموذج.</p></div>
+    <div class="card"><h3>فصل المتحدثين</h3><p>لا يظهر أي متحدث في مجموعتي التدريب والاختبار معًا.</p></div>
+  </div>
+  <div class="note" style="margin-top:5mm"><b>كيف يُقرأ هذا التقرير:</b> الأقسام 01–05 تعرض المشكلة والحل والمعمارية، و06–08 البيانات والأخلاقيات ومنهجية القياس ثم النتائج كما هي مقيسة مع فترات الثقة وحدود كل رقم. القسم 09 يذكر صراحةً ما لم يُختبر بعد.</div>
+</div>%%FT2%%</section>
+
+<!-- ============================================================ 3 ABSTRACT -->
+<section class="page"><div class="pad">
+  <div class="harakat" style="top:-8mm;left:0">َ ُ ِ ْ ّ</div>
+  <div class="sh"><div class="no">01</div><div><div class="eb">ABSTRACT</div><h1>الملخّص</h1><div class="sub">ثلاثة أجزاء متكاملة، وقواعد صارمة، وأرقام قابلة لإعادة الإنتاج</div></div></div>
+  <p style="font-size:14pt;line-height:1.75;color:var(--text);font-weight:600;text-align:start">حركةٌ واحدة تفصل بين «دَرَسَ» و«دَرَّسَ»، وبين طفلٍ يقرأ بثقة وطفلٍ يتوقف عند كل كلمة.</p><p style="font-size:10.6pt;line-height:1.95;margin-top:2mm">في العربية تحمل الحركات القصيرة والسكون والشدّة المعنى، لكنها تختفي من الكتب بعد الصفوف الأولى دون تدرّج يناسب الطفل، ولا يجد الطفل ذو صعوبات القراءة من يسمعه كل يوم ويخبره أين أخطأ بالضبط.</p>
+  <div class="g3" style="margin:6mm 0">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></div><h3>خاتم بكاميرا صغيرة</h3><p>يلبسه الطفل في إصبعه، فيتعرّف النظام على الكلمة التي يشير إليها، ويستخرج شكلها الصحيح المشكول من نص الصفحة.</p></div>
+    <div class="card"><div class="ico" style="background:var(--csoft);color:var(--coral)"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg></div><h3>نموذج استماع</h3><p>يقارن نطق الطفل بالأصوات المتوقعة صوتًا صوتًا، ويحدّد نوع الخطأ، مع قبول النطق اللهجي وعدم التسامح في الحركات.</p></div>
+    <div class="card"><div class="ico" style="background:var(--msoft);color:var(--mint)"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 18l10 5 10-5"/></svg></div><h3>محرّك تكيّفي</h3><p>يرفع التشكيل عن الكلمات المتقنة (سُلّم من أربع درجات)، ويعيد الصعب بمراجعة متباعدة، ويقدّم للمختص «مسودة خطة».</p></div>
+  </div>
+  <p>أعددنا <b>51 ساعة</b> من أصوات بالغين متطوعين (Common Voice العربية، ترخيص CC0، 476 متحدثًا)، ودُرّب عليها نموذج الاستماع كاملةً. بلغت دقة محوّل النص إلى أصوات <b>99.8%</b> مقارنة بالمرجع المعتمد في مسابقة IqraEval، وبلغ معدل خطأ التشكيل الآلي <b>3.05%</b> على جمل شكّلها بشر. وعلى 478 متحدثًا لم يسمعهم النموذج قط، بلغ معدل خطأ التعرّف على الأصوات <b>13.1%</b> (فترة ثقة 95%: 12.1–14.2%)، بعد أن كان 16.9% في الإصدار الأول. وقارنّا أربع طرق تقييم بالأداة نفسها، فاخترنا أفضلها ضمن حدّ 5 إنذارات خاطئة لكل 100 كلمة: <b>1.5 إنذار فقط</b>. وفي اختبار الأخطاء المضبوطة كانت 78% من تنبيهاتها أخطاء حقيقية، واكتشفت 95% من أخطاء حذف الشدّة. وفي محاكاة لأطفال افتراضيين اتخذ المحرّك التكيّفي القرار الصحيح في 93% من الدورات، وتعرّف الخاتم في صور محاكاة على الكلمة الصحيحة في 74–78% من الحالات حين يكون التشكيل جزئيًا أو غائبًا.</p>
+  <div class="band" style="margin-top:6mm;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:5mm;align-items:center">
+    <div><div class="eb" style="color:#9CA8FF">FOUR HARD RULES</div><div style="font-size:12pt;font-weight:600;margin-top:1.5mm;line-height:1.5">أربع قواعد بُني عليها المشروع</div></div>
+    <div style="font-size:9pt;color:#C9CEF5;line-height:1.6"><b style="color:#fff;display:block">لا بيانات أطفال</b>في التدريب، أبدًا</div>
+    <div style="font-size:9pt;color:#C9CEF5;line-height:1.6"><b style="color:#fff;display:block">فصل المتحدثين</b>بين التدريب والاختبار</div>
+    <div style="font-size:9pt;color:#C9CEF5;line-height:1.6"><b style="color:#fff;display:block">أصوات حقيقية</b>وتراخيص مفتوحة فقط</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6mm;margin-top:6mm;padding:5mm 6mm;border-radius:18px;background:#fff;border-inline-start:4px solid var(--coral)">
+    <div class="kidw" style="font-size:40pt;color:var(--coral);line-height:.6">”</div>
+    <div><div style="font-size:15pt;font-weight:700">«مَدَد» أداة تدريب وفرز، لا تشخيص.</div><div class="muted" style="font-size:9.5pt;margin-top:1mm">نتائجها مؤشرات قراءة تساعد المعلّم والمختص، وليست حكمًا على الطفل.</div></div>
+  </div>
+</div>%%FT3%%</section>
+
+<!-- ============================================================ 4 PROBLEM -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">02</div><div><div class="eb">THE PROBLEM</div><h1>المشكلة</h1><div class="sub">خمس فجوات تتقاطع عند الطفل، ولا يحلّها معلّم واحد في صفّ من ثلاثين</div></div></div>
+  <div class="band" style="padding:8mm">
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:8mm;align-items:center">
+      <div style="text-align:center"><div class="kidw" style="font-size:30pt;line-height:1.5">دَرَسَ</div><div class="kidw" style="font-size:30pt;line-height:1.5;color:#C3B4FF">دَرَّسَ</div><div class="kidw" style="font-size:30pt;line-height:1.5;color:#3CD5FF">دُرِسَ</div></div>
+      <div><div style="font-size:17pt;font-weight:700;line-height:1.5">حركة صغيرة تغيّر المعنى كله.<br>والطفل يتعلّم القراءة قبل أن يتعلّم كيف تُقرأ وحدها.</div><p style="margin-top:3mm;font-size:9.8pt">في العربية تُغيّر الفتحة والكسرة والضمة والسكون والشدّة معنى الكلمة. ثم يُحذف التشكيل فجأة، ولا يجد الطفل من يسمعه كل يوم. الفجوات الخمس أدناه هي ما يشتغل عليه «مَدَد» بالترتيب.</p></div>
+    </div>
+  </div>
+  <div style="margin-top:7mm;display:grid;gap:0">
+    %%GAPS%%
+  </div>
+  <div class="note coral" style="margin-top:4mm;display:flex;gap:4mm;align-items:center"><div style="font-family:var(--disp);font-size:18pt;color:var(--coral);font-weight:300">←</div><div><b>الخيط الواحد بين الفجوات:</b> الثلاث الأولى مسألة <b>قياس لحظي وصوتي</b> لا يوفّره الصف، والرابعة والخامسة مسألة <b>قرار</b> يُبنى على هذا القياس. لذلك يبدأ الحل من الاستماع.</div></div>
+</div>%%FT4%%</section>
+
+<!-- ============================================================ 5 SOLUTION -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">03</div><div><div class="eb">THE SOLUTION</div><h1>الحل: حلقة القراءة اليومية</h1><div class="sub">عشر إلى خمس عشرة دقيقة في اليوم، تنتج قياسًا لكل صوت</div></div></div>
+  <p>يشير الطفل بإصبعه، وهو يلبس الخاتم، إلى الكلمة ويقرؤها بصوت عالٍ. يعرف النظام الكلمة المقصودة من الكاميرا، ويعرف شكلها الصحيح المشكول من نص الصفحة، فيقارن نطق الطفل بالأصوات المتوقعة. ثم يحدّث سُلّم التشكيل لكل مهارة، ويجدول المراجعة، ويلخّص التقدّم للمعلّم والمختص.</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:6mm 0;position:relative">
+    <div style="position:absolute;top:7mm;left:10%;right:10%;height:1.5px;background:repeating-linear-gradient(90deg,var(--indigo) 0 4px,transparent 4px 8px)"></div>
+    %%LOOP%%
+  </div>
+  <div class="fig"><img src="img/journey.png"></div>
+  <div class="cap"><b>شكل 1:</b> لحظة قراءة واحدة: الطفل يشير ويقرأ، ومَدَد يرى الكلمة ويسمع كل صوت، ثم يتكيّف المدرّب ويتلقى المختص مسودة خطة.</div>
+  <div class="g2" style="margin-top:5mm">
+    <div class="note mint"><b>على الجهاز، دون إنترنت.</b> لا يخرج صوت الطفل ولا صورته من الجهاز، ولا يحتاج الصف إلى اتصال.</div>
+    <div class="note"><b>عشر دقائق، لا جلسة كاملة.</b> الحلقة قصيرة بما يكفي لتتكرر يوميًا، وهو شرط أي تدريب على القراءة الجهرية.</div>
+  </div>
+</div>%%FT5%%</section>
+
+<!-- ============================================================ 6 COMPONENTS -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">04</div><div><div class="eb">SYSTEM COMPONENTS</div><h1>مكوّنات الذكاء الاصطناعي</h1><div class="sub">ستة مكوّنات مستقلة، كل واحد منها يُقاس ويُستبدل وحده</div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 62mm;gap:5mm;align-items:center">
+    <p>لم يُبنَ «مَدَد» كنموذج واحد كبير، بل كسلسلة مكوّنات صغيرة يمكن اختبار كل واحد منها بمقياسه الخاص قبل وصله بالبقية: الرؤية تحدّد الكلمة، والاستماع يحكم على كل صوت، وحارس اللهجة يمنع الإنذار الكاذب، والتشكيل الآلي يخدم أي نص جديد، والتكيّف يقرّر ما يُثبَّت وما يُعاد، والمسودة تصل إلى المختص.</p>
+    <div style="height:56mm;border-radius:18px;background:radial-gradient(circle at 50% 45%,#2A2C8C,#0E1236 75%);display:grid;place-items:center;overflow:hidden"><img src="img/ring_a_c.png" style="height:48mm"></div>
+  </div>
+  <div class="g3" style="margin-top:5mm">%%COMP%%</div>
+  <div class="band" style="margin-top:4mm;display:flex;gap:6mm;align-items:center"><div class="ico" style="background:rgba(255,255,255,.12);color:#fff;margin:0;width:12mm;height:12mm"><svg viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 4h6v2H9zM8 12l2 2 4-4"/></svg></div><div style="flex:1"><div style="font-size:12.5pt;font-weight:700">06 · مسودة الخطة للمختص</div><p style="font-size:9.3pt;line-height:1.75;margin-top:1mm">من القياسات اليومية يقترح النظام حتى 3 أهداف قابلة للقياس، مع تمارين وترتيب. يحذف المختص ويضيف ويعتمد، ويسجّل النظام ما أبقاه ليقيس المركز فائدة المسودات.</p></div><span class="chip" style="background:#fff;color:var(--ink);border:0">القرار للمختص</span></div>
+</div>%%FT6%%</section>
+
+<!-- ============================================================ 7 LISTENER (dark) -->
+<section class="page dark"><div class="pad">
+  <div class="sh"><div class="no" style="-webkit-text-stroke-color:#8B6CFF">05</div><div><div class="eb" style="color:#9CA8FF">INSIDE THE LISTENER</div><h1>كيف يسمع «مَدَد» شدّةً ناقصة</h1><div class="sub">الكلمة المتوقعة تأتي من الصفحة، فلا يضطر النموذج إلى تخمين الكلمة، بل إلى الحكم على كل صوت فيها</div></div></div>
+  <div class="fig" style="border-radius:18px"><img src="img/listener.png"></div>
+  <div class="cap" style="color:#8E95C8"><b style="color:#C9CEF5">شكل 2:</b> نموذج الاستماع: الصوت ← XLS-R المجمّد ← طبقة TCN ← احتمالات 68 صوتًا ← محاذاة قسرية مع كلمة الصفحة ← تقييم جودة النطق (GOP).</div>
+  <div class="g3" style="margin-top:6mm">
+    <div class="card"><div class="eb" style="color:#9CA8FF">WHY PRE-TRAINED</div><h3 style="margin-top:2mm">لماذا نبدأ من نموذج مدرّب مسبقًا؟</h3><p>XLS-R (300M) المجمّد يوفّر تمثيلًا صوتيًا متعدد اللغات، فنتدرّب على طبقة صغيرة فقط. هذا ما يجعل المعالجة على معالج عادي أسرع بتسع مرات من زمن التسجيل.</p></div>
+    <div class="card"><div class="eb" style="color:#9CA8FF">WHY 68 PHONES</div><h3 style="margin-top:2mm">لماذا 68 صوتًا؟</h3><p>مجموعة الأصوات هي نفسها المعتمدة في IqraEval، فتصبح النتائج قابلة للمقارنة مع المرجع، ويصبح كل صوت وحدة قياس مستقلة.</p></div>
+    <div class="card"><div class="eb" style="color:#9CA8FF">WHY FORCED ALIGNMENT</div><h3 style="margin-top:2mm">لماذا المحاذاة القسرية؟</h3><p>لأن النص المتوقع معروف، تُجبر المحاذاة على توزيع الأصوات على الزمن. النتيجة: إنذار واحد على الصوت المخالف لا على الجملة.</p></div>
+  </div>
+  <div style="margin-top:5mm;border-radius:18px;padding:5mm 6mm;background:linear-gradient(90deg,rgba(255,118,87,.18),rgba(255,118,87,.05));border:1px solid rgba(255,118,87,.35);display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:center">
+    <div style="text-align:center"><div class="kidw" style="font-size:30pt;line-height:1.3">قِطَّةً</div><div class="latin" style="font-size:10pt;color:#FFB4A2;letter-spacing:.18em">q i T <b style="color:#fff;background:var(--coral);padding:0 4px;border-radius:4px">T</b> a t a n</div></div>
+    <div><div class="eb" style="color:#FFB4A2">THE ERROR WE WANT TO CATCH</div><p style="font-size:9.6pt;margin-top:1.5mm;color:#E8E9FF">الطفل ينطق «قِطَةً» بلا شدّة. الـT المضاعفة هي موضع الشدّة، فتظهر في المحاذاة درجة تطابق منخفضة عند هذا الصوت وحده، فيُرفع إنذار «شدّة ناقصة» لا أكثر، مع قبول النطق اللهجي المعروف وعدم التسامح في الحركات.</p></div>
+  </div>
+</div>%%FT7%%</section>
+
+<!-- ============================================================ 8 RING -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">05</div><div><div class="eb">INSIDE THE RING</div><h1>الخاتم: ما تراه الكاميرا وما يقوله الاستماع</h1><div class="sub">الإصبع يشير، والكاميرا تقرأ، والصفحة توفّر الشكل المشكول</div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">
+    <div style="border-radius:20px;background:radial-gradient(circle at 50% 40%,#2C2F96,#0E1236 72%);height:92mm;position:relative;overflow:hidden">
+      <img src="img/ring_b_c.png" style="position:absolute;left:50%;top:50%;height:72mm;transform:translate(-50%,-50%)">
+      <div style="position:absolute;top:6mm;right:6mm;padding:1.8mm 3mm;border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-size:8.5pt;border:1px solid rgba(255,255,255,.2)">كاميرا تنظر على طول الإصبع</div>
+      <div style="position:absolute;bottom:6mm;left:6mm;padding:1.8mm 3mm;border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-size:8.5pt;border:1px solid rgba(255,255,255,.2)">حلقة مطبوعة ثلاثيًا · ميكروفون</div>
+    </div>
+    <ol class="steps" style="padding-top:2mm">
+      <li><h4>تحديد الكلمة</h4><p>التعرّف الضوئي يقرأ السطر، ويحدّد الكلمة التي تقع تحت طرف الإصبع، لا الأقرب إلى مركز الصورة.</p></li>
+      <li><h4>مطابقة الصفحة</h4><p>تُطابق الكلمة المقروءة بنص الصفحة الرقمي، فيأتي الشكل المشكول الكامل من الصفحة لا من الكاميرا.</p></li>
+      <li><h4>الأصوات المتوقعة</h4><p>يُستخرج تسلسل الأصوات من الكلمة المشكولة، ليصبح المرجع الذي يقيس عليه الاستماع كل صوت.</p></li>
+      <li><h4>الاستمرار بلا شاشة</h4><p>الخاتم يبقى على إصبع القراءة، والطفل لا يبدّل أداته بين صفحة وأخرى.</p></li>
+    </ol>
+  </div>
+  <div class="g2" style="margin-top:6mm;align-items:start">
+    <div><div class="fig"><img src="img/ring_demo_example.png"></div><div class="cap"><b>شكل 3:</b> العرض الحي لخاتم الكاميرا: الإطار الأخضر حول الكلمة فوق طرف الإصبع، وتحتها الشكل المشكول والأصوات المتوقعة.</div></div>
+    <div><div class="fig" style="padding:4mm"><img src="img/e1_result_card.png"></div><div class="cap"><b>شكل 4:</b> بطاقة نتيجة الاستماع: الأخضر قُرئ كما كُتب، والأحمر يحتاج إلى مراجعة مع نوع الخطأ.</div>
+      <div class="g3" style="gap:2.5mm;margin-top:4mm">
+        <div class="card" style="padding:3.5mm"><h3 style="font-size:10pt">الكلمة أولًا</h3><p style="font-size:8.6pt">النظام لا يخمّن ما يقرؤه الطفل.</p></div>
+        <div class="card" style="padding:3.5mm"><h3 style="font-size:10pt">الصفحة مرجع</h3><p style="font-size:8.6pt">الشكل المشكول يأتي من النص.</p></div>
+        <div class="card" style="padding:3.5mm"><h3 style="font-size:10pt">تنبيه لكل خطأ</h3><p style="font-size:8.6pt">لا درجة على الصفحة كلها.</p></div>
+      </div></div>
+  </div>
+  <div class="note sun" style="margin-top:5mm"><b>ملاحظة صريحة عن حدود هذا المكوّن:</b> التشكيل الكامل أصعب حالة للتعرّف الضوئي (28% فقط في المحاكاة)، لأن الحركات الصغيرة تختلط بضبابية الصورة. الحل المخطط له الاستعانة بترتيب القراءة وبما يسمعه نموذج الاستماع، لا تحسين الكاميرا وحدها.</div>
+</div>%%FT8%%</section>
+
+<!-- ============================================================ 9 DATA & ETHICS -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">06</div><div><div class="eb">DATA &amp; ETHICS</div><h1>البيانات والأخلاقيات والتراخيص</h1><div class="sub">لا صوت طفل واحد داخل التدريب، وكل رقم منشور يمكن إعادة إنتاجه</div></div></div>
+  <div class="card" style="padding:6mm">
+    <table><thead><tr><th>المجموعة</th><th>المقاطع</th><th>الساعات</th><th>المتحدثون</th><th>الاستخدام</th></tr></thead><tbody>
+      <tr><td><b>التدريب</b></td><td class="n">44,099</td><td class="n">50.96</td><td class="n">476</td><td class="muted">تدريب طبقة التعرّف على الأصوات</td></tr>
+      <tr><td><b>التطوير</b></td><td class="n">9,986</td><td class="n">12.31</td><td class="n">58</td><td class="muted">اختيار الطريقة والحدّ τ</td></tr>
+      <tr><td><b>الاختبار</b></td><td class="n">10,021</td><td class="n">12.13</td><td class="n">956</td><td class="muted">قياس نهائي على متحدثين جدد</td></tr>
+    </tbody></table>
+    <div style="display:flex;height:4mm;border-radius:2mm;overflow:hidden;gap:2px;margin-top:5mm"><i style="flex:50.96;background:var(--indigo)"></i><i style="flex:12.31;background:var(--violet)"></i><i style="flex:12.13;background:var(--cyan)"></i></div>
+    <div class="cap"><b>جدول 1:</b> بيانات Common Voice العربية بعد الفصل بين المتحدثين واستبعاد فئة المراهقين. الشريط: توزيع الساعات.</div>
+  </div>
+  <div class="eb" style="margin:7mm 0 3mm">FIVE COMMITMENTS · خمسة التزامات</div>
+  <div class="g2">
+    <div class="card"><div class="ico" style="background:var(--csoft);color:var(--coral)"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/></svg></div><h3>لا بيانات أطفال في التدريب</h3><p>دُرّب نموذج الاستماع على أصوات بالغين متطوعين فقط، واستُبعدت فئة «المراهقين» احتياطًا. تجربة الأطفال تحتاج إلى موافقة وليّ الأمر ولجنة أخلاقيات.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></div><h3>فصل المتحدثين</h3><p>لا يظهر أي متحدث في التدريب والاختبار معًا، ويتحقق برنامج التدريب من ذلك تلقائيًا قبل أي تشغيل.</p></div>
+    <div class="card"><div class="ico" style="background:var(--msoft);color:var(--mint)"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div><h3>أرقام صادقة</h3><p>لا يُنشر أي رقم مقيس على صوت مُصطنع، وتُوسم كل نتيجة محاكاة بأنها محاكاة، صراحةً، في موضعها من التقرير.</p></div>
+    <div class="card"><div class="ico" style="background:var(--ssoft);color:#B07A00"><svg viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>خصوصية</h3><p>يعمل النظام على جهاز عادي دون إرسال صوت الطفل أو صورته إلى الإنترنت، فتبقى البيانات داخل المركز أو المنزل.</p></div>
+  </div>
+  <div class="band" style="margin-top:4mm"><div style="display:flex;gap:5mm;align-items:flex-start"><div style="flex:1"><div style="font-size:12.5pt;font-weight:700">تراخيص مفتوحة فقط</div><p style="font-size:9.3pt;margin-top:1.5mm;line-height:1.8">Common Voice العربية (CC0)، XLS-R (Apache-2.0)، CATT، RapidOCR وPaddleOCR (Apache-2.0)، خط Noto (OFL). أما بيانات IqraEval فترخيصها غير تجاري (CC-BY-NC)، فاستُخدمت للمقارنة المرجعية فقط، لا للتدريب.</p></div></div>
+    <div class="chips" style="margin-top:4mm">%%LIC%%</div></div>
+</div>%%FT9%%</section>
+
+<!-- ============================================================ 10 MEASUREMENT -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">07</div><div><div class="eb">MEASUREMENT</div><h1>منهجية القياس</h1><div class="sub">بُنيت أداة القياس قبل النماذج، فلا تُقارن طريقتان بمقياسين مختلفين</div></div></div>
+  <ol class="steps">
+    <li><h4>مقاييس IqraEval المعتمدة</h4><p>الدقة، والاستدعاء، وF1، ومعدل الرفض الخاطئ. أعدنا كتابتها بأنفسنا وتحققنا من تطابقها التام مع المقيّم الرسمي على 400 جملة قبل الاعتماد عليها.</p></li>
+    <li><h4 style="color:var(--coral)">مقياس يهمّ المعلّم: الإنذارات الخاطئة لكل 100 كلمة</h4><p>عدد الإنذارات الخاطئة لكل 100 كلمة مقروءة صحيحًا، لكل لهجة، والحدّ الأقصى المقبول 5.</p></li>
+    <li><h4>فترات ثقة على مستوى المتحدث</h4><p>فترات ثقة 95% بإعادة المعاينة على مستوى المتحدث لا الجملة، حتى لا تُضخّم مئات الجمل من متحدث واحد دقّة تبدو أعلى من حقيقتها.</p></li>
+    <li><h4>اختبار «الأخطاء المضبوطة»</h4><p>على تسجيلات حقيقية قُرئت صحيحًا، نغيّر صوتًا واحدًا في النص المتوقع، فيصبح الصوت مخالفًا للنص في ذلك الموضع تمامًا كما يحدث عند خطأ القراءة. هكذا نقيس قدرة كل طريقة على كشف الأخطاء بأصوات حقيقية.</p></li>
+  </ol>
+  <div class="band" style="margin-top:3mm;display:grid;grid-template-columns:1fr 1.2fr;gap:7mm;align-items:center">
+    <div><div class="eb" style="color:#9CA8FF">WHY PER IS NOT ENOUGH</div><div style="font-size:14pt;font-weight:700;margin-top:2mm;line-height:1.5">لماذا لا يكفي معدل خطأ الأصوات؟</div></div>
+    <div style="display:flex;align-items:center;gap:5mm"><div style="text-align:center"><div class="num" style="font-size:30pt;font-weight:300">2%</div><div style="font-size:8pt;color:#A9B0E6">خطأ على مستوى الصوت</div></div><div style="font-size:20pt;color:#8B6CFF">←</div><div style="text-align:center"><div class="num" style="font-size:30pt;font-weight:300;color:#FFB4A2">≈11</div><div style="font-size:8pt;color:#A9B0E6">إنذارًا خاطئًا لكل 100 كلمة</div></div></div>
+  </div>
+  <p style="font-size:9.4pt;margin-top:3mm">لأن الكلمة تضم ستة أصوات تقريبًا، يتضاعف أثر الخطأ الصغير على مستوى الكلمة. لذلك يُقاس النظام أولًا بما يراه الطفل والمعلّم: كم مرة يُنبَّه على كلمة قرأها صحيحة.</p>
+  <div class="g3" style="margin-top:4mm">
+    <div class="card stat"><div class="v">400</div><div class="l">جملة تحقق من مطابقة المقاييس للمقيّم الرسمي</div></div>
+    <div class="card stat"><div class="v">5</div><div class="l">الحدّ الأقصى المقبول للإنذارات الخاطئة لكل 100 كلمة</div></div>
+    <div class="card stat"><div class="v">95<small>%</small></div><div class="l">فترات ثقة محسوبة بإعادة المعاينة على المتحدث</div></div>
+  </div>
+  <div class="note coral" style="margin-top:4mm"><b>تنبيه:</b> كل الأرقام في هذا التقرير مقيسة على أصوات بالغين أو صور محاكاة. لا يوجد بعد قياس واحد على أطفال، وهذا مكتوب في القسم التاسع صراحةً. أداة القياس وسكربتات التجارب محفوظة في مستودع المشروع، ويُعاد إنتاج كل جدول بأمر واحد.</div>
+</div>%%FT10%%</section>
+
+<!-- ============================================================ 11 RESULTS 1 -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">08</div><div><div class="eb">RESULTS · 6.1 – 6.2</div><h1>النتائج: البنية التحتية والاستماع</h1><div class="sub">ما قيس على مرجع خارجي، وعلى متحدثين لم يسمعهم النموذج قط</div></div></div>
+  <div class="g4">
+    <div class="card stat"><div class="v">99.83<small>%</small></div><div class="l">دقة محوّل النص إلى أصوات (1,813 جملة)</div></div>
+    <div class="card stat"><div class="v" style="font-size:22pt;padding:2.5mm 0">تطابق تام</div><div class="l">المقاييس مقابل المقيّم الرسمي (400 جملة)</div></div>
+    <div class="card stat"><div class="v">3.05<small>%</small></div><div class="l">خطأ التشكيل الآلي CATT على جمل شكّلها بشر</div></div>
+    <div class="card stat"><div class="v">0</div><div class="l">أحرف غيّرها النموذج: حارس الحروف لم يحتج إلى إصلاح</div></div>
+  </div>
+  <div class="rule" style="margin-top:7mm"></div>
+  <div class="eb" style="margin-bottom:3mm">6.2 · LISTENER · كشف أخطاء النطق</div>
+  <div class="band" style="padding:8mm">
+    <div style="font-size:12pt;font-weight:700;margin-bottom:5mm">قبل التوسيع ← بعده</div>
+    <div class="g3" style="gap:6mm">
+      <div><div style="font-size:8.6pt;color:#A9B0E6">ساعات التدريب</div><div style="display:flex;align-items:baseline;gap:3mm;margin-top:2mm"><span class="num" style="font-size:34pt;font-weight:300">51</span><span style="color:#8B6CFF">←</span><span class="num" style="font-size:16pt;color:#8E95C8;text-decoration:line-through">4.7</span></div></div>
+      <div><div style="font-size:8.6pt;color:#A9B0E6">معدل خطأ الأصوات</div><div style="display:flex;align-items:baseline;gap:3mm;margin-top:2mm"><span class="num" style="font-size:34pt;font-weight:300">13.1%</span><span style="color:#8B6CFF">←</span><span class="num" style="font-size:16pt;color:#8E95C8;text-decoration:line-through">16.9%</span></div></div>
+      <div><div style="font-size:8.6pt;color:#A9B0E6">إنذارات خاطئة / 100 كلمة</div><div style="display:flex;align-items:baseline;gap:3mm;margin-top:2mm"><span class="num" style="font-size:34pt;font-weight:300;color:#7DF0C8">1.5</span><span style="color:#8B6CFF">←</span><span class="num" style="font-size:16pt;color:#8E95C8;text-decoration:line-through">2.8</span></div></div>
+    </div>
+    <p style="font-size:8.8pt;margin-top:5mm;padding-top:4mm;border-top:1px solid rgba(160,170,255,.2)">الفارق كله على متحدثين لم يسمعهم النموذج قط، أي أنه انخفاض حقيقي في الخطأ لا حفظ للبيانات.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5mm;margin-top:5mm">
+    <div class="card"><table><thead><tr><th>الإصدار</th><th>التدريب</th><th>الاختبار</th><th>PER</th><th>إنذارات</th></tr></thead><tbody>
+      <tr><td><b class="latin">v0</b></td><td class="muted" style="font-size:8.4pt">4.66 س · 224 متحدثًا</td><td class="muted" style="font-size:8.4pt">1,412 مقطعًا · 487</td><td class="n">16.9%</td><td class="n">2.8</td></tr>
+      <tr><td><b class="latin">b1</b></td><td class="muted" style="font-size:8.4pt">50.9 س · 476 متحدثًا</td><td class="muted" style="font-size:8.4pt">1,401 مقطعًا · 478</td><td class="n"><b>13.1%</b></td><td class="n"><b style="color:var(--mint)">1.5</b></td></tr>
+    </tbody></table><div class="cap"><b>جدول 3:</b> فترة الثقة 95% للإصدار b1: 12.1–14.2%. النموذج: XLS-R-300M المجمّد + طبقة TCN.</div></div>
+    <div class="card"><div class="ico" style="background:var(--msoft);color:var(--mint)"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></div><h3>سرعة على معالج عادي</h3><p>المعالجة تستهلك 0.11× من زمن التسجيل في الإصدار v0، أي أسرع بتسع مرات من الزمن الحقيقي دون بطاقة رسوميات.</p></div>
+  </div>
+  <div class="card" style="margin-top:5mm"><h3>الإصداران جنبًا إلى جنب</h3>
+    <div class="g2" style="gap:8mm;margin-top:3mm">
+      <div><div class="muted" style="font-size:8.6pt;margin-bottom:2mm">معدل خطأ الأصوات · الأقل أفضل</div>
+        <div style="display:flex;align-items:center;gap:3mm;margin:2.5mm 0"><span class="latin" style="width:8mm;font-weight:600">v0</span><div class="bar" style="flex:1;height:4mm"><i style="width:84.5%;background:#C9CEFF"></i></div><span class="num" style="width:12mm;font-size:9.5pt">16.9%</span></div>
+        <div style="display:flex;align-items:center;gap:3mm;margin:2.5mm 0"><span class="latin" style="width:8mm;font-weight:600">b1</span><div class="bar" style="flex:1;height:4mm"><i style="width:65.5%;background:var(--indigo)"></i></div><span class="num" style="width:12mm;font-size:9.5pt;font-weight:600">13.1%</span></div></div>
+      <div><div class="muted" style="font-size:8.6pt;margin-bottom:2mm">إنذارات خاطئة لكل 100 كلمة · الحدّ 5</div>
+        <div style="display:flex;align-items:center;gap:3mm;margin:2.5mm 0"><span class="latin" style="width:8mm;font-weight:600">v0</span><div class="bar" style="flex:1;height:4mm;position:relative"><i style="width:56%;background:#BDEFDD"></i></div><span class="num" style="width:12mm;font-size:9.5pt">2.8</span></div>
+        <div style="display:flex;align-items:center;gap:3mm;margin:2.5mm 0"><span class="latin" style="width:8mm;font-weight:600">b1</span><div class="bar" style="flex:1;height:4mm"><i style="width:30%;background:var(--mint)"></i></div><span class="num" style="width:12mm;font-size:9.5pt;font-weight:600">1.5</span></div></div>
+    </div></div>
+</div>%%FT11%%</section>
+
+<!-- ============================================================ 12 RESULTS 2 -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">08</div><div><div class="eb">RESULTS · METHODS</div><h1>أي طريقة تقييم نختار؟</h1><div class="sub">أربع طرق، أداة واحدة، والمقاييس نفسها — والحكم للدليل لا للتفضيل</div></div></div>
+  <p>المشكلة العملية أن كل طريقة تُحسّن مقياسًا على حساب آخر: طريقة تكشف كل خطأ تقريبًا تُغرق الطفل بالإنذارات، وأخرى هادئة تتجاوز أخطاء حقيقية. لذلك وُضع الحدّ قبل المقارنة: <b>5 إنذارات خاطئة لكل 100 كلمة كحدّ أقصى</b>، ثم اختير أعلى F1 ضمنه.</p>
+  <div class="card" style="margin-top:4mm;padding:5mm 6mm">
+    <table><thead><tr><th>طريقة التقييم</th><th>F1</th><th></th><th>الاستدعاء</th><th>الدقة</th><th>إنذارات / 100</th><th style="width:30mm"></th></tr></thead><tbody>%%SCORERS%%</tbody></table>
+    <div class="cap"><b>جدول 4:</b> قياس الطرق على الإصدار v0. الإنذارات الخاطئة مقيسة على جمل مشكّلة بشريًا قُرئت كما كُتبت. الطريقة المختارة مظلّلة.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:5mm">
+    <div class="card"><h3>ما الذي تكشفه S2 فعلًا؟</h3>%%DETECT%%<p class="cap">أضعف نقطة: إضافة حركة على الساكن، وهي أول ما نعمل على تحسينه.</p></div>
+    <div class="card"><h3>التبادل بين الكشف والإنذار الخاطئ</h3>%%SCATTER%%<p class="cap">كل نقطة طريقة تقييم. المحور الأفقي: إنذارات لكل 100 كلمة · العمودي: F1. الخط المتقطع: الحدّ 5.</p></div>
+  </div>
+  <div class="note" style="margin-top:4mm;display:flex;gap:4mm;align-items:center"><span class="chip c">المختارة</span><div><b>S2 — محاذاة قسرية، τ=4:</b> أعلى F1 (0.60) بين الطرق التي لا تتجاوز 5 إنذارات (2.8 على v0، و1.5 على b1)، وتكشف 49% من الأخطاء المضبوطة، و78% من تنبيهاتها صحيحة.</div></div>
+</div>%%FT12%%</section>
+
+<!-- ============================================================ 13 RESULTS 3 -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">08</div><div><div class="eb">RESULTS · 6.3 – 6.4</div><h1>الخاتم والمحرّك التكيّفي</h1><div class="sub">نتائج محاكاة هندسية، معلَّمة كما هي، لا نتائج ميدانية</div></div></div>
+  <div class="eb" style="margin-bottom:3mm">6.3 · RING CAMERA · 50 صورة محاكاة لكل درجة</div>
+  <div class="card" style="padding:5mm 6mm"><table><thead><tr><th>درجة التشكيل في الصفحة</th><th>التعرّف على الكلمة الصحيحة</th><th></th><th>لا كلمة مكتشفة</th><th>زمن المعالجة</th></tr></thead><tbody>%%RING%%</tbody></table>
+    <div class="cap"><b>جدول 5:</b> جمل حقيقية مع ميلان وضبابية وإضاءة غير متساوية، واقتصاص بحجم ما تراه كاميرا الخاتم.</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:5mm;margin-top:4mm">
+    <div class="card" style="display:flex;align-items:center;justify-content:space-around;text-align:center"><div><div class="num" style="font-size:30pt;font-weight:300;color:var(--coral)">28%</div><div class="muted" style="font-size:8.5pt">تشكيل كامل</div></div><div style="width:1px;height:18mm;background:var(--line)"></div><div><div class="num" style="font-size:30pt;font-weight:300;color:var(--mint)">78%</div><div class="muted" style="font-size:8.5pt">تشكيل جزئي أو غائب</div></div></div>
+    <div class="note"><b>لماذا التشكيل الكامل أصعب حالة؟</b> لأن التعرّف الضوئي يتعثّر في الحركات الصغيرة فوق الحروف. الحل المخطط له هو الاستعانة بترتيب القراءة وبما يسمعه نموذج الاستماع، لا الاعتماد على الصورة وحدها.</div>
+  </div>
+  <div class="rule" style="margin-top:7mm"></div>
+  <div class="eb" style="margin-bottom:3mm">6.4 · ADAPTIVE ENGINE · 300 دورة لخمسة أطفال افتراضيين</div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5mm">
+    <div class="card"><h3>القرارات الصحيحة حسب قاعدة الإحالة إلى المختص</h3>%%ADAPT%%<div class="cap"><b>جدول 6:</b> «ليان» هي الحالة التي تحتاج فعلًا إلى إحالة.</div></div>
+    <div class="band"><div class="eb" style="color:#9CA8FF">CASE · ليان</div><div style="font-size:13pt;font-weight:700;margin-top:2mm">حالة «ليان»</div><p style="font-size:9pt;line-height:1.75;margin-top:2mm">طفلة تحتاج إحالة حقيقية. القاعدة الأصلية تحيلها في 70% من الدورات، وقاعدة «قياسين متتاليين» تتراجع إلى 49%، أما متوسط آخر قياسين فيرفعها إلى 76% مع أعلى دقة عامة.</p>
+      <div class="g2" style="margin-top:4mm;gap:3mm"><div style="padding:3mm;border-radius:12px;background:rgba(255,255,255,.08);text-align:center"><div class="num" style="font-size:22pt;font-weight:300;color:#FFB4A2">76%</div><div style="font-size:8pt;color:#A9B0E6">حالة ليان</div></div><div style="padding:3mm;border-radius:12px;background:rgba(255,255,255,.08);text-align:center"><div class="num" style="font-size:22pt;font-weight:300;color:#7DF0C8">93.3%</div><div style="font-size:8pt;color:#A9B0E6">الدقة العامة</div></div></div></div>
+  </div>
+  <div class="note mint" style="margin-top:4mm;display:flex;gap:4mm;align-items:center"><span class="chip m">معًا</span><div>الخاتم لا يحتاج أن يكون معصومًا: حين يعجز عن قراءة التشكيل الكامل، يستخدم ترتيب القراءة وما يسمعه نموذج الاستماع، وحين يقرأ الكلمة يوفّر للاستماع تسلسل الأصوات المتوقعة. كل مكوّن يغطّي ضعف الآخر.</div></div>
+</div>%%FT13%%</section>
+
+<!-- ============================================================ 14 LIMITATIONS -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">09</div><div><div class="eb">LIMITATIONS &amp; NEXT</div><h1>الحدود والخطوات القادمة</h1><div class="sub">ما لم يُختبر بعد، مكتوب صراحةً كما كُتبت النتائج</div></div></div>
+  <div class="band" style="padding:7mm 8mm"><div style="font-size:16pt;font-weight:700">لم يُختبر النظام على أطفال حتى الآن.</div><p style="margin-top:2mm;font-size:9.6pt">كل ما ورد في هذا التقرير مقيس على أصوات بالغين متطوعين أو على صور محاكاة. المرحلة التالية تبدأ من تسجيلات متطوعين بالغين بأخطاء حقيقية، ثم تجربة مع أطفال بموافقة وليّ الأمر ولجنة أخلاقيات.</p></div>
+  <ol class="steps" style="margin-top:6mm">
+    <li><h4>تسجيلات بأخطاء حقيقية</h4><p>الدليل ونموذج الموافقة جاهزان لبدء جمع تسجيلات متطوعين بالغين يقرؤون بأخطاء مقصودة وطبيعية، لاختبار الأخطاء المضبوطة على الإصدار b1 لا على v0.</p></li>
+    <li><h4>تصوير حقيقي بالخاتم في إضاءة الصفوف</h4><p>نتائج الخاتم الحالية من صور محاكاة. نحتاج إلى تصوير فعلي في ظروف الصفوف، بميلان الكتاب وتغيّر الإضاءة، قبل أي حكم على دقته.</p></li>
+    <li><h4>أصوات الأطفال بدل أصوات البالغين</h4><p>أصوات البالغين تختلف عن أصوات الأطفال في التردد الأساسي ومدى الحركة. سنضيف تعديلًا صوتيًا يحاكي صوت الطفل ونقيس أثره على معدل الخطأ قبل التجربة الميدانية.</p></li>
+    <li><h4 style="color:var(--coral)">مكوّنات مخطط لها ولم تُبنَ بعد</h4><p>نموذج حركات متخصص، وتقدير مستوى النص (BAREC)، ومعايرة درجات الثقة. كلها مخطط لها ولم تُبنَ، ولا تُحتسب في أي رقم منشور هنا.</p></li>
+  </ol>
+  <div class="card" style="margin-top:1mm"><div class="eb" style="margin-bottom:3mm">WHAT WOULD MEAN SUCCESS · ثلاثة معايير فقط</div>
+    <div class="g3">%%CRIT%%</div></div>
+  <div class="g3" style="margin-top:4mm">
+    <div class="card"><h3>هل يغني عن المختص؟</h3><p>لا. المسودة تقترح حتى ثلاثة أهداف، والمختص يحذف ويضيف ويعتمد.</p></div>
+    <div class="card"><h3>هل يحتاج إنترنت؟</h3><p>لا. يعمل على معالج عادي، ولا يخرج صوت الطفل ولا صورته من الجهاز.</p></div>
+    <div class="card"><h3>هل يعمل مع أي كتاب؟</h3><p>مع الكتب الورقية عبر الكاميرا، والأدق حين يتوفّر نص الصفحة الرقمي.</p></div>
+  </div>
+  <div style="margin-top:5mm;display:flex;align-items:center;gap:4mm"><div style="width:1.2mm;height:12mm;border-radius:1mm;background:var(--coral)"></div><div style="font-size:14pt;font-weight:600">النتيجة الجيدة ليست الرقم الأعلى، بل الرقم الذي نعرف حدوده.</div></div>
+</div>%%FT14%%</section>
+
+<!-- ============================================================ 15 REFERENCES + BACK -->
+<section class="page"><div class="pad">
+  <div class="sh"><div class="no">10</div><div><div class="eb">REFERENCES &amp; DISCLOSURE</div><h1>المراجع وإعلان استخدام الأدوات</h1><div class="sub">كل رقم في هذا التقرير ناتج عن تشغيل فعلي للشيفرة، ويمكن إعادة إنتاجه</div></div></div>
+  <div class="card" style="padding:4mm 6mm">%%REFS%%</div>
+  <div class="note coral" style="margin-top:5mm"><b>إفصاح كامل:</b> استُخدم مساعد برمجة بالذكاء الاصطناعي (Claude Code) في كتابة الشيفرة وإجراء التجارب وصياغة هذا التقرير، تحت إشراف الباحثة ومراجعتها. كل رقم في التقرير ناتج عن تشغيل فعلي للشيفرة، وموثّق في مجلدات التجارب ويمكن إعادة إنتاجه.</div>
+  <div class="eb" style="margin:6mm 0 3mm">IN FIVE NUMBERS · خلاصة في خمسة أرقام</div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3mm">%%FIVE%%</div>
+</div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:78mm;background:var(--ink);overflow:hidden">
+    <img src="img/back.jpg" style="position:absolute;left:-20mm;top:-18mm;width:150mm;opacity:.85">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,13,34,0) 0%,rgba(10,13,34,.7) 45%,#0A0D22 70%)"></div>
+    <div style="position:absolute;right:16mm;top:12mm;color:#fff;max-width:105mm">
+      <div class="kidw" style="font-size:54pt;line-height:1">مَدَد</div>
+      <div style="font-size:11pt;color:#C9CEF5;margin-top:2mm;max-width:95mm;line-height:1.7">مدرّب قراءة عربي ذكي، أداة تدريب وفرز لا تشخيص. يبقى القرار للمختص، ويبقى الطفل هو المقصود لا الرقم.</div>
+      <div style="margin-top:5mm;font-size:8.5pt;color:#8E95C8;line-height:1.8">رنيم سعادة · <span class="latin">Raneem Sa'deh</span> · جامعة الحسين التقنية، عمّان<br><span class="latin">ADC26 · Kuwait Dyslexia Association</span></div>
+    </div>
+    <div style="position:absolute;left:16mm;bottom:12mm;display:flex;align-items:center;gap:3mm"><div style="width:22mm;height:22mm;padding:1.8mm;border-radius:8px;background:#fff;color:#0A0D22">%%QR%%</div><div class="latin" style="color:#8E95C8;font-size:8pt;line-height:1.6">Source code<br>github.com/RaneemSadeh</div></div>
+  </div>
+</section>
+</body></html>

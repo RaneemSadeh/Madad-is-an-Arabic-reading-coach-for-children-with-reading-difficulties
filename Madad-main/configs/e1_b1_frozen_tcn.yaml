@@ -1,0 +1,20 @@
+# E1 B1: frozen XLS-R-300M + weighted layer sum + TCN head (as whu-iasp, IQRA winner) (brief §7 E1, schedule C1)
+name: b1_frozen_tcn
+encoder: data/models/facebook__wav2vec2-xls-r-300m
+head: tcn
+head_dim: 384
+layer_sum: true
+freeze: all
+train_manifests: [data/manifests/cv_train.jsonl]
+dev_manifest: data/manifests/cv_dev.jsonl
+filters: {max_duration: 12.0, min_catt_agree: 0.0}
+head_lr: 1.0e-3
+max_steps: 20000
+warmup_steps: 500
+batch_seconds: 240
+eval_every: 2000
+max_dev_utts: 1500
+bf16: true
+seed: 0
+smoke: {encoder: tiny-random, max_train_utts: 16, max_dev_utts: 8, max_steps: 4, eval_every: 4,
+        batch_seconds: 40, log_every: 1}

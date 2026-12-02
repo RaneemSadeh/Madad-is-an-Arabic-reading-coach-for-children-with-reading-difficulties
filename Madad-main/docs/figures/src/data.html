@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="madad.css">
+<style>
+:root { --w: 1400px; --h: 900px; }
+.src { position:absolute; width:380px; padding:18px 20px; display:flex; gap:14px; align-items:flex-start; }
+.src h4 { font-size:17px; } .src p { font-size:13.5px; }
+.tag { display:inline-block; margin-top:8px; padding:4px 10px; border-radius:8px; font-size:12px; font-weight:600; letter-spacing:.06em; }
+.t-train { background:#e3e8ff; color:#2d36c9; } .t-test { background:#fff1d6; color:#b26a00; } .t-no { background:#ffe3dc; color:#d9472b; } .t-ok { background:#d8f7ec; color:#0f8a69; }
+.rule { position:absolute; left:930px; width:400px; }
+</style></head><body><div class="stage">
+<div class="kicker">Data and evaluation</div>
+<div class="title">Trained on adults, <b>tested on strangers</b></div>
+<div class="sub">Strict rules decide what each dataset may be used for. No child's voice is ever used to train the model.</div>
+<svg class="layer" viewBox="0 0 1400 860"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4f5bff"/></marker><marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e0a030"/></marker></defs>
+ <path d="M452 268 C 560 268, 560 450, 640 470" stroke="#4f5bff" stroke-width="3" fill="none" marker-end="url(#a)"/>
+ <g stroke="#e0a030" stroke-width="2.2" fill="none" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#t)">
+  <path d="M452 420 C 540 420, 560 480, 636 496"/><path d="M452 572 C 540 572, 560 520, 636 512"/><path d="M452 724 C 540 724, 570 560, 646 530"/>
+ </g>
+ <circle cx="740" cy="500" r="150" fill="none" stroke="#dfe4ff" stroke-width="1.5"/><circle cx="740" cy="500" r="185" fill="none" stroke="#e8ebfa" stroke-width="1.2" stroke-dasharray="3 8"/>
+</svg>
+<div class="card src" style="left:70px;top:205px"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div><div><h4>Common Voice Arabic · train</h4><p>50.9 h · 476 adult volunteer speakers · CC0</p><span class="tag t-train">TRAINS THE MODEL</span></div></div>
+<div class="card src" style="left:70px;top:352px"><div class="icon" style="background:linear-gradient(150deg,#ffd27a,#e0a030);box-shadow:0 8px 18px rgba(224,160,48,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11l2 2 3-4"/></svg></div><div><h4>Common Voice · test</h4><p>478 speakers never heard in training; used once</p><span class="tag t-test">MEASURES</span></div></div>
+<div class="card src" style="left:70px;top:512px"><div class="icon" style="background:linear-gradient(150deg,#ffd27a,#e0a030);box-shadow:0 8px 18px rgba(224,160,48,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></div><div><h4>Little STT · children</h4><p>children's recordings, for checking only</p><span class="tag t-no">NEVER TRAINS</span> <span class="tag t-test">MEASURES</span></div></div>
+<div class="card src" style="left:70px;top:652px"><div class="icon" style="background:linear-gradient(150deg,#ffd27a,#e0a030);box-shadow:0 8px 18px rgba(224,160,48,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 5h14v14H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div><h4>IqraEval benchmark</h4><p>CC-BY-NC research data with real reading errors</p><span class="tag t-no">NEVER TRAINS</span> <span class="tag t-test">BENCHMARK</span></div></div>
+<div class="orb" style="left:640px;top:400px;width:200px;height:200px"><div style="font-size:24px;font-weight:600">Listener</div><div style="font-size:13px;opacity:.9;margin-top:4px">XLS-R + TCN</div></div>
+<div class="rule card" style="top:205px"><h4>Speakers never overlap</h4><p>Train, dev and test are split by speaker, so every score is on voices the model has never heard.</p></div>
+<div class="rule card" style="top:345px"><h4>Real voices only</h4><p>Nothing measured on synthetic audio is reported. Error tests change the expected text, not the recording.</p></div>
+<div class="rule card" style="top:485px"><h4>One rule to pick a scorer</h4><p>Four scorers compared on the same tests; the winner has the best F1 with at most <b style="font-weight:600;color:var(--ink)">5 false alerts per 100</b> correctly read words, in every dialect.</p></div>
+<div class="rule card" style="top:665px;display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px"><span class="pill">open licences only</span><span class="pill ok">volunteers sign consent</span><span class="pill kid">no children's data in training</span></div>
+</div></body></html>

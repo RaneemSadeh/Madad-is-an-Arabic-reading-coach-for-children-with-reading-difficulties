@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="madad.css">
+<style>
+:root { --w: 1400px; --h: 900px; }
+.node { position:absolute; text-align:center; }
+.node .cap { margin-top:12px; font-size:16px; font-weight:600; }
+.node .cap small { display:block; font-size:13px; color:var(--ink2); font-weight:300; margin-top:3px; line-height:1.35; }
+.glass { width:150px; height:110px; border-radius:26px; margin:0 auto; background:linear-gradient(160deg, rgba(255,255,255,.95), rgba(236,239,255,.8)); box-shadow:0 18px 36px rgba(45,54,201,.14), inset 0 1px 0 #fff; display:flex; align-items:center; justify-content:center; }
+.ph { display:flex; gap:10px; direction:ltr; }
+.ph div { width:74px; text-align:center; }
+.ph .box { height:58px; border-radius:16px; background:#fff; box-shadow:0 8px 18px rgba(45,54,201,.10); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:600; }
+.ph .bar { height:150px; position:relative; margin-top:10px; }
+.ph .bar i { position:absolute; bottom:0; left:18px; right:18px; border-radius:10px 10px 4px 4px; background:linear-gradient(180deg,#9fb0ff,#4f5bff); display:block; }
+.ph .bar i.bad { background:linear-gradient(180deg,#ffb199,#ff6b4a); }
+.ph .lt { margin-top:8px; font-size:13px; color:var(--ink3); }
+</style></head><body><div class="stage">
+<div class="kicker">Inside the listener</div>
+<div class="title">How Madad <b>hears a missing shadda</b></div>
+<div class="sub">The expected sounds come from the page, so the model only has to judge each sound, not guess the word.</div>
+<svg class="layer" viewBox="0 0 1400 900"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7d86c7"/></marker>
+<linearGradient id="wv" x1="0" x2="1"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient></defs>
+<g stroke="#9aa3dc" stroke-width="2.2" fill="none" marker-end="url(#a)">
+ <path d="M232 300 H 292"/><path d="M482 300 H 542"/><path d="M712 300 H 772"/><path d="M942 300 H 1002"/><path d="M1172 300 H 1222"/>
+ <path d="M1087 214 V 236" stroke-dasharray="2 6"/>
+</g>
+<!-- waveform -->
+<g transform="translate(80,262)" stroke="#ff6b4a" stroke-width="6" stroke-linecap="round">
+ <line x1="6" y1="38" x2="6" y2="38"/><line x1="20" y1="28" x2="20" y2="48"/><line x1="34" y1="14" x2="34" y2="62"/><line x1="48" y1="4" x2="48" y2="72"/><line x1="62" y1="20" x2="62" y2="56"/><line x1="76" y1="10" x2="76" y2="66"/><line x1="90" y1="24" x2="90" y2="52"/><line x1="104" y1="30" x2="104" y2="46"/><line x1="118" y1="18" x2="118" y2="58"/><line x1="132" y1="32" x2="132" y2="44"/>
+</g>
+</svg>
+<div class="node" style="left:58px;top:350px;width:190px"><div class="cap">The child's voice<small>16 kHz audio of one word</small></div></div>
+<div class="orb" style="left:302px;top:215px;width:170px;height:170px"><div style="font-size:22px;font-weight:600">XLS-R</div><div style="font-size:13px;opacity:.85;margin-top:2px">300M · frozen</div></div>
+<div class="node" style="left:282px;top:398px;width:210px"><div class="cap">Speech encoder<small>multilingual, pre-trained;<br>layers 15–18 averaged</small></div></div>
+<div class="node" style="left:552px;top:245px;width:150px"><div class="glass"><svg width="90" height="54" viewBox="0 0 90 54"><g fill="#4f5bff"><rect x="4" y="30" width="10" height="20" rx="3"/><rect x="20" y="18" width="10" height="32" rx="3"/><rect x="36" y="8" width="10" height="42" rx="3" opacity=".8"/><rect x="52" y="22" width="10" height="28" rx="3" opacity=".7"/><rect x="68" y="12" width="10" height="38" rx="3" opacity=".55"/></g></svg></div><div class="cap">TCN head<small>small model we trained<br>on 51 h of adult speech</small></div></div>
+<div class="node" style="left:782px;top:245px;width:150px"><div class="glass" style="font-size:30px;font-weight:600;color:#4f5bff">68<span style="font-size:15px;margin-left:4px;color:#8b90ad">+ blank</span></div><div class="cap">Sound probabilities<small>every 20 ms, over the<br>68 IqraEval phones</small></div></div>
+<div class="node" style="left:1012px;top:245px;width:150px"><div class="glass"><svg width="96" height="60" viewBox="0 0 96 60"><path d="M6 52 L22 52 L22 38 L46 38 L46 22 L70 22 L70 8 L90 8" stroke="#4f5bff" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="52" r="4" fill="#ff6b4a"/><circle cx="46" cy="38" r="4" fill="#ff6b4a"/><circle cx="70" cy="22" r="4" fill="#ff6b4a"/></svg></div><div class="cap">Forced alignment<small>lines the audio up with<br>the expected sounds</small></div></div>
+<div class="card" style="left:960px;top:150px;width:255px;padding:12px 16px;display:flex;gap:12px;align-items:center"><div class="ar" style="font-size:30px;font-weight:600">قِطَّةً</div><div style="font-size:13px;color:var(--ink2);line-height:1.35">page word → phonetiser<br><b style="color:var(--ink);font-weight:600;letter-spacing:.06em">q i T T a t a n</b></div></div>
+<div class="orb kid" style="left:1232px;top:240px;width:120px;height:120px"><div style="font-size:15px;font-weight:600">GOP</div><div style="font-size:12px;opacity:.9">per sound</div></div>
+<div class="node" style="left:1200px;top:372px;width:185px"><div class="cap">Goodness of<br>pronunciation<small>alert only if the gap is<br>larger than τ = 4</small></div></div>
+
+<!-- worked example -->
+<div class="card" style="left:70px;top:500px;width:1260px;height:350px;padding:26px 30px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><h4 style="font-size:19px">Worked example: the child says <span class="ar" style="color:var(--kid2)">قِطَةً</span> instead of <span class="ar">قِطَّةً</span></h4><span class="pill kid">alert: shadda · الشَّدَّة</span></div>
+  <div style="display:flex;gap:46px;margin-top:22px;align-items:flex-end">
+    <div class="ph">
+      <div><div class="box">q</div><div class="bar"><i style="height:120px"></i></div><div class="lt">ق</div></div>
+      <div><div class="box">i</div><div class="bar"><i style="height:112px"></i></div><div class="lt">ـِ</div></div>
+      <div><div class="box">T</div><div class="bar"><i style="height:126px"></i></div><div class="lt">ط</div></div>
+      <div><div class="box" style="color:var(--kid2);box-shadow:0 0 0 3px #ffb199">T</div><div class="bar"><i class="bad" style="height:26px"></i></div><div class="lt" style="color:var(--kid2)">ـّ shadda</div></div>
+      <div><div class="box">a</div><div class="bar"><i style="height:116px"></i></div><div class="lt">ـَ</div></div>
+      <div><div class="box">t</div><div class="bar"><i style="height:104px"></i></div><div class="lt">ة</div></div>
+      <div><div class="box">an</div><div class="bar"><i style="height:98px"></i></div><div class="lt">ـً</div></div>
+    </div>
+    <div style="flex:1;padding-bottom:32px">
+      <div style="font-size:15px;color:var(--ink2);line-height:1.6;font-weight:300">Each bar is how well that expected sound matches the audio. The doubled <b style="font-weight:600;color:var(--ink)">T</b> of the shadda scores far below the threshold, so Madad flags the shadda, and nothing else.</div>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+        <span class="pill ok" style="align-self:flex-start">dialect guard: accepted variants (qaf, jim) never alert</span>
+        <span class="pill" style="align-self:flex-start">short vowels: zero tolerance</span>
+      </div>
+    </div>
+  </div>
+</div>
+<svg class="layer" viewBox="0 0 1400 900" style="pointer-events:none"><line x1="100" y1="742" x2="700" y2="742" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="6 6"/><text x="706" y="747" font-size="13" fill="#ff6b4a" font-family="Readex Pro" font-weight="600">τ</text></svg>
+</div></body></html>

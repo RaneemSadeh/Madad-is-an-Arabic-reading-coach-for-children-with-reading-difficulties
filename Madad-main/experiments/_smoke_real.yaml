@@ -1,0 +1,14 @@
+name: smoke_real_xlsr
+encoder: data/models/facebook__wav2vec2-xls-r-300m
+head: tcn
+head_dim: 384
+layer_sum: true
+freeze: all
+train_manifests: [experiments/_smoke_train.jsonl]
+dev_manifest: experiments/_smoke_dev.jsonl
+max_train_utts: 16
+max_dev_utts: 8
+max_steps: 3
+eval_every: 3
+log_every: 1
+batch_seconds: 40

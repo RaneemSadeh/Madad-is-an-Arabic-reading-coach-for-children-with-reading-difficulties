@@ -1,0 +1,36 @@
+[project]
+name = "haraka"
+version = "0.1.0"
+description = "Haraka (حَرَكة): AI core of an Arabic reading coach. Outputs reading-error indicators, never a diagnosis."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.5",
+  "soundfile>=0.12",
+  "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.5",
+  "torchaudio>=2.5",
+  "transformers>=4.46",
+  "datasets>=3.0",
+  "peft>=0.13",
+  "accelerate>=1.0",
+]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["sim/harakat_sim.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

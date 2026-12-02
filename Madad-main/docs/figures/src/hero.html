@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="madad.css">
+<style>
+:root { --w: 1400px; --h: 640px; }
+.stage { background: #fdf3e6; }
+.shot { position:absolute; right:0; top:0; height:640px; width:922px; background:url(hero3d.png) center/cover no-repeat; }
+.shot::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, #fdf3e6 0%, rgba(253,243,230,.9) 10%, rgba(253,243,230,0) 32%); }
+.txt { position:absolute; left:70px; top:96px; width:540px; }
+.txt .big { font-size:118px; font-weight:600; line-height:1.05; direction:rtl; display:inline-block; color:var(--ink); }
+.txt h2 { font-size:19px; font-weight:600; letter-spacing:.26em; margin-top:6px; color:var(--ai2); }
+.txt p { font-size:24px; line-height:1.45; margin-top:20px; font-weight:400; color:var(--ink); }
+.txt p em { font-style:normal; background:linear-gradient(transparent 62%, #ffd3c4 62%); }
+.chips { margin-top:24px; display:flex; gap:8px; flex-wrap:wrap; }
+.call { position:absolute; display:flex; align-items:center; gap:10px; padding:9px 14px 9px 12px; border-radius:14px; background:rgba(255,255,255,.92); box-shadow:0 10px 24px rgba(45,54,201,.16); font-size:15px; font-weight:600; white-space:nowrap; }
+.call i { width:10px; height:10px; border-radius:50%; display:block; }
+.call small { display:block; font-size:14px; color:var(--ai2); direction:rtl; text-align:left; font-weight:500; }
+</style></head><body><div class="stage">
+<div class="shot"></div>
+<svg class="layer" viewBox="0 0 1400 640"><g stroke="#4f5bff" stroke-width="2" fill="none"><path d="M714 432 L 668 478"/><path d="M858 530 L 900 590 L 940 590"/></g>
+<circle cx="714" cy="432" r="7" fill="#19b48a" stroke="#fff" stroke-width="2.5"/><circle cx="858" cy="530" r="7" fill="#ff6b4a" stroke="#fff" stroke-width="2.5"/></svg>
+<div style="position:absolute;left:512px;top:432px;width:176px;height:176px;border-radius:50%;background:url(ring_zoom.png) center/cover;border:5px solid #fff;box-shadow:0 14px 30px rgba(45,54,201,.25)"></div>
+<div class="call" style="left:300px;top:492px"><i style="background:#19b48a"></i><div>Ring: camera + mic<small>خاتم بكاميرا وميكروفون</small></div></div>
+<div class="call" style="left:940px;top:566px"><i style="background:#ff6b4a"></i><div>Arabic story, partial tashkeel<small>قصة عربية بتشكيل جزئي</small></div></div>
+<div class="txt">
+  <div class="big">مَدَد</div>
+  <h2>MADAD · ARABIC READING COACH</h2>
+  <p>An AI reading coach that <em>sees the word</em> under the child's finger, <em>hears every short vowel</em>, and hands the specialist a draft plan.</p>
+  <div class="chips"><span class="pill">Ring camera · OCR</span><span class="pill">Speech AI</span><span class="pill ok">Adaptive tashkeel</span><span class="pill kid">Specialist decides</span></div>
+</div>
+</div></body></html>

@@ -1,0 +1,197 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts_local.css"><style>@font-face{font-family:"NotoAr";src:url("NotoSansArabic-700.ttf");font-weight:700}</style>
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#fdf3e6;font-family:"Readex Pro",sans-serif}
+#c{position:absolute;inset:0}
+.lab{position:absolute;padding:8px 14px 8px 12px;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 10px 24px rgba(45,54,201,.16);font:600 15px "Readex Pro";color:#1d2142;white-space:nowrap;display:flex;gap:10px;align-items:center;transform:translate(-50%,-50%)}
+.lab i{width:10px;height:10px;border-radius:50%;display:block}
+.lab small{display:block;font:500 14px "Noto Sans Arabic","Readex Pro";color:#2d36c9;direction:rtl;text-align:left}
+#ttl{position:absolute;left:56px;top:40px;color:#1d2142}
+#ttl .k{font:600 13px "Readex Pro";letter-spacing:.24em;color:#4f5bff}
+#ttl .t{font:600 34px "Readex Pro";margin-top:4px}
+#ttl .a{font:700 26px "NotoAr";direction:rtl;color:#6b3a62;margin-top:2px;text-align:left}
+#step{position:absolute;left:56px;bottom:44px;display:flex;gap:10px}
+#step span{padding:8px 16px;border-radius:20px;background:#fff;font:700 15px "Noto Sans Arabic","NotoAr";color:#8a8fb5;box-shadow:0 6px 14px rgba(45,54,201,.08)}
+#step span.on{background:#4f5bff;color:#fff}
+svg{position:absolute;inset:0}
+</style></head><body>
+<canvas id="c" width="1280" height="720"></canvas>
+<svg id="lines" viewBox="0 0 1280 720"></svg>
+<div id="labs"></div>
+<div id="ttl"><div class="k">THE PROTOTYPE</div><div class="a" style="font-size:44px;color:#1d2142">كيف صُنع الخاتم</div></div>
+<div id="step"><span>١ القطع</span><span>٢ التركيب</span><span>٣ التوصيل</span><span>٤ القراءة</span></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+await document.fonts.load('600 20px "Readex Pro"'); await document.fonts.load('700 20px NotoAr'); await document.fonts.load('700 100px "Baloo Bhaijaan 2"'); await document.fonts.ready;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const R = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
+R.setPixelRatio(1); R.setSize(1280, 720, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+// soft gradient background
+{ const cv = document.createElement('canvas'); cv.width = 16; cv.height = 512; const g = cv.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#fdf3e6'); gr.addColorStop(.55, '#fde9d6'); gr.addColorStop(1, '#d9f3ea'); g.fillStyle = gr; g.fillRect(0, 0, 16, 512);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
+const cam = new THREE.PerspectiveCamera(30, 1280 / 720, .1, 500);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xffe2c8, 1.7));
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.2); sun.position.set(8, 16, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60}); sun.shadow.bias = -.0004; scene.add(sun);
+const rim = new THREE.DirectionalLight(0xc8d4ff, 1.0); rim.position.set(-10, 6, -8); scene.add(rim);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({color: c, roughness: .5, ...o});
+// workbench: round mint mat
+const mat = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, .3, 96), M('#bfeedd', {roughness: .9})); mat.position.y = -2.3; mat.receiveShadow = true; scene.add(mat);
+const matRing = new THREE.Mesh(new THREE.TorusGeometry(9, .08, 8, 128), M('#ffffff')); matRing.rotation.x = Math.PI / 2; matRing.position.y = -2.14; scene.add(matRing);
+
+// ---------- ring band (the attached Moebius model, thinned, inner radius 1) ----------
+const fbx = await new FBXLoader().loadAsync('models/f93dae66-moebius-ring/x/Moebius.fbx');
+const RP = 'models/f93dae66-moebius-ring/x/Material _25_'; const TL = new THREE.TextureLoader(); const rt = f => TL.load(encodeURI(RP + f + '.jpg'));
+let rm; fbx.traverse(n => { if (n.isMesh) rm = n; });
+const geo = rm.geometry.clone(); geo.computeBoundingBox(); const c0 = geo.boundingBox.getCenter(V(0, 0, 0)); geo.translate(-c0.x, -c0.y, -c0.z);
+geo.computeBoundingBox(); const sz = geo.boundingBox.getSize(V(0, 0, 0));
+const ax = sz.x < sz.y && sz.x < sz.z ? 'x' : (sz.y < sz.z ? 'y' : 'z'); if (ax === 'x') geo.rotateY(Math.PI / 2); if (ax === 'y') geo.rotateX(Math.PI / 2);
+let rIn = 1e9, rOut = 0; { const a = geo.attributes.position.array; for (let i = 0; i < a.length; i += 3) rIn = Math.min(rIn, Math.hypot(a[i], a[i + 1]));
+  for (let i = 0; i < a.length; i += 3) { const r = Math.hypot(a[i], a[i + 1]); const nr = rIn + (r - rIn) * .32; a[i] *= nr / r; a[i + 1] *= nr / r; a[i + 2] *= .62; rOut = Math.max(rOut, nr); } }
+geo.scale(1 / rIn, 1 / rIn, 1 / rIn); rOut /= rIn; geo.computeVertexNormals(); geo.computeBoundingBox(); const BZ = (geo.boundingBox.max.z - geo.boundingBox.min.z) / 2;
+const band = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color: '#ffcfae', metalness: .3, roughness: .32, normalMap: rt('Normal_OpenGL'), roughnessMap: rt('Roughness'), emissive: '#ff9a6a', emissiveIntensity: .35}));
+band.castShadow = true;
+
+// ---------- camera module: tiny PCB + lens barrel ----------
+const camMod = new THREE.Group();
+const pcb = new THREE.Mesh(new RoundedBoxGeometry(.9, .12, 1.1, 3, .04), M('#1f8a5b', {roughness: .45})); camMod.add(pcb);
+for (let i = 0; i < 6; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.08, .03, .08), M('#f2c14e', {metalness: .8, roughness: .3})); p.position.set(-.3 + (i % 3) * .3, .075, -.42 + Math.floor(i / 3) * .12); camMod.add(p); }
+const housing = new THREE.Mesh(new RoundedBoxGeometry(.62, .5, .62, 3, .08), M('#ffffff', {roughness: .3})); housing.position.set(0, .3, .12); camMod.add(housing);
+const barrel = new THREE.Mesh(new THREE.CylinderGeometry(.2, .22, .34, 32), M('#20242c', {metalness: .5, roughness: .25})); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, .3, .56); camMod.add(barrel);
+const glass = new THREE.Mesh(new THREE.CircleGeometry(.15, 32), new THREE.MeshStandardMaterial({color: '#2a5cff', metalness: .9, roughness: .05, emissive: '#3050ff', emissiveIntensity: .35})); glass.position.set(0, .3, .735); camMod.add(glass);
+const glint = new THREE.Mesh(new THREE.SphereGeometry(.04, 12, 8), new THREE.MeshBasicMaterial({color: '#ffffff'})); glint.position.set(.06, .36, .74); camMod.add(glint);
+camMod.traverse(n => { if (n.isMesh) n.castShadow = true; });
+
+// ---------- microphone: MEMS mic on a small round board ----------
+const mic = new THREE.Group();
+const mb = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .1, 32), M('#2d36c9', {roughness: .4})); mic.add(mb);
+const mc = new THREE.Mesh(new RoundedBoxGeometry(.32, .14, .26, 2, .03), M('#c9ccd6', {metalness: .8, roughness: .25})); mc.position.y = .1; mic.add(mc);
+const mh = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .02, 16), M('#111')); mh.position.y = .18; mic.add(mh);
+mic.traverse(n => { if (n.isMesh) n.castShadow = true; });
+
+// ---------- laptop ----------
+const lap = new THREE.Group();
+const base = new THREE.Mesh(new RoundedBoxGeometry(6, .22, 4, 3, .08), M('#e4e7f1', {metalness: .3, roughness: .35})); lap.add(base);
+const kb = new THREE.Mesh(new THREE.BoxGeometry(5.2, .02, 2.2), M('#c3c8d8')); kb.position.set(0, .12, -.4); lap.add(kb);
+const lid = new THREE.Group(); lid.position.set(0, .1, -2);
+const lidB = new THREE.Mesh(new RoundedBoxGeometry(6, 4, .16, 3, .08), M('#e4e7f1', {metalness: .3, roughness: .35})); lidB.position.set(0, 2, 0); lid.add(lidB);
+const scv = document.createElement('canvas'); scv.width = 1024; scv.height = 640; const sg = scv.getContext('2d'); const stex = new THREE.CanvasTexture(scv); stex.colorSpace = THREE.SRGBColorSpace;
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.5), new THREE.MeshBasicMaterial({map: stex})); scr.position.set(0, 2.02, .09); lid.add(scr);
+lid.rotation.x = -.28; lap.add(lid); lap.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+function drawScreen(on, k) {
+  sg.fillStyle = '#121a2b'; sg.fillRect(0, 0, 1024, 640);
+  sg.fillStyle = '#1d2742'; sg.fillRect(0, 0, 1024, 54); sg.fillStyle = '#7CFFB2'; sg.font = '600 26px "Readex Pro"'; sg.fillText('Madad · offline AI', 24, 36);
+  sg.textAlign = 'right'; sg.font = '700 30px "Baloo Bhaijaan 2"'; sg.fillText('مَدَد', 1000, 40); sg.textAlign = 'left';
+  if (!on) { sg.fillStyle = '#7d88a8'; sg.font = '500 28px "Readex Pro"'; sg.fillText('waiting for the ring …', 330, 340); stex.needsUpdate = true; return; }
+  // camera view panel
+  sg.fillStyle = '#f6f1e6'; sg.fillRect(40, 90, 560, 380);
+  sg.fillStyle = '#2b2b33'; sg.textAlign = 'center'; sg.direction = 'rtl'; sg.font = '700 64px "Baloo Bhaijaan 2"';
+  sg.fillText('رَأَتْ قِطَّةً صَغِيرَةً', 320, 250); sg.font = '700 48px "Baloo Bhaijaan 2"'; sg.fillText('ذَهَبَتْ سَلْمَى', 320, 370); sg.direction = 'ltr';
+  const a = Math.min(1, k * 2); sg.strokeStyle = `rgba(124,255,178,${a})`; sg.lineWidth = 7; sg.strokeRect(272, 186, 168, 86);
+  sg.fillStyle = '#e8ad8f'; sg.beginPath(); sg.ellipse(356, 470, 46, 120, 0, Math.PI, 0); sg.fill();
+  // right panel: word + sounds + wave
+  sg.textAlign = 'left'; sg.fillStyle = '#9fd9bd'; sg.font = '500 22px "Readex Pro"'; sg.fillText('word under the finger', 630, 120);
+  sg.fillStyle = '#ffffff'; sg.font = '700 60px "Baloo Bhaijaan 2"'; sg.textAlign = 'right'; sg.fillText('قِطَّةً', 980, 196);
+  sg.textAlign = 'left'; sg.fillStyle = '#9fd9bd'; sg.font = '500 22px "Readex Pro"'; sg.fillText('expected sounds', 630, 260);
+  const ph = ['q', 'i', 'T', 'T', 'a', 't', 'a', 'n']; ph.forEach((p, i) => { const on2 = k > .3 + i * .07; sg.fillStyle = on2 ? (i == 3 && k > .9 ? '#ff6b6b' : '#7CFFB2') : '#33405f'; sg.beginPath(); sg.roundRect(630 + i * 44, 280, 38, 46, 8); sg.fill(); sg.fillStyle = '#0d2a1c'; sg.font = '600 24px "Readex Pro"'; sg.fillText(p, 642 + i * 44, 312); });
+  sg.fillStyle = '#9fd9bd'; sg.font = '500 22px "Readex Pro"'; sg.fillText('microphone', 630, 380);
+  for (let i = 0; i < 40; i++) { const h = 8 + Math.abs(Math.sin(i * .9 + k * 20)) * 50 * Math.min(1, k * 1.5); sg.fillStyle = '#4f8bff'; sg.fillRect(630 + i * 9, 430 - h / 2, 5, h); }
+  if (k > .9) { sg.fillStyle = '#ff6b6b'; sg.beginPath(); sg.roundRect(40, 500, 944, 100, 16); sg.fill(); sg.fillStyle = '#fff'; sg.textAlign = 'right'; sg.direction = 'rtl'; sg.font = '600 40px "Noto Sans Arabic"'; sg.fillText('نسيتَ الشَّدَّة على الطاء — حاول مرة أخرى', 960, 565); sg.direction = 'ltr'; sg.textAlign = 'left'; }
+  stex.needsUpdate = true;
+}
+
+// ---------- cable (USB) ----------
+const cableMat = M('#ffffff', {roughness: .4});
+let cable = new THREE.Mesh(new THREE.BufferGeometry(), cableMat); cable.castShadow = true; scene.add(cable);
+const plug = new THREE.Mesh(new RoundedBoxGeometry(.5, .26, .8, 2, .06), M('#f2f3f8', {metalness: .4})); plug.castShadow = true; scene.add(plug);
+
+// ---------- finger + page (final shot) ----------
+const finger = new THREE.Group();
+const skin = M('#f0b796', {roughness: .7});
+const f1 = new THREE.Mesh(new THREE.CapsuleGeometry(.9, 7, 12, 32), skin); f1.rotation.x = Math.PI / 2; finger.add(f1);
+for (const z of [-1.2, 1.4]) { const cr = new THREE.Mesh(new THREE.TorusGeometry(.9, .03, 6, 48, Math.PI), M('#d99a7c')); cr.position.z = z; cr.rotation.z = 0; finger.add(cr); }
+const nail = new THREE.Mesh(new THREE.SphereGeometry(.62, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M('#ffd9cc', {roughness: .3})); nail.scale.set(1, .35, 1.3); nail.position.set(0, .74, -3.55); finger.add(nail);
+finger.traverse(n => { if (n.isMesh) n.castShadow = true; });
+const pcv = document.createElement('canvas'); pcv.width = 1024; pcv.height = 640; const pg = pcv.getContext('2d');
+pg.fillStyle = '#fffaf0'; pg.fillRect(0, 0, 1024, 640); pg.fillStyle = '#2b2b33'; pg.textAlign = 'center'; pg.direction = 'rtl';
+pg.font = '700 66px "Baloo Bhaijaan 2"'; pg.fillText('ذَهَبَتْ سَلْمَى إِلَى الْحَدِيقَةِ.', 512, 180); pg.fillText('قَالَتْ: مَرْحَبًا!', 512, 330); pg.fillText('رَأَتْ قِطَّةً صَغِيرَةً.', 512, 480);
+const ptex = new THREE.CanvasTexture(pcv); ptex.colorSpace = THREE.SRGBColorSpace; ptex.anisotropy = 8;
+const page = new THREE.Mesh(new THREE.PlaneGeometry(12, 7.5), new THREE.MeshStandardMaterial({map: ptex, roughness: .9})); page.rotation.x = -Math.PI / 2; page.receiveShadow = true;
+const beam = new THREE.Mesh((()=>{const g=new THREE.ConeGeometry(.9, 1, 32, 1, true); g.translate(0,-.5,0); return g;})(), new THREE.MeshBasicMaterial({color: '#7CFFB2', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false}));
+
+// ---------- assembly group ----------
+const ringG = new THREE.Group(); ringG.add(band); scene.add(ringG);
+ringG.add(camMod); ringG.add(mic);
+scene.add(lap); scene.add(finger); scene.add(page); scene.add(beam);
+
+// ---------- timeline ----------
+const DUR = 17; window.DUR = DUR;
+const cl = x => Math.max(0, Math.min(1, x)); const ease = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerpV = (a, b, k) => a.clone().lerp(b, k);
+const labs = document.getElementById('labs'), lines = document.getElementById('lines');
+const LAB = [
+  {en: 'BAND', ar: 'حلقة مطبوعة', col: '#ff8a6a'},
+  {en: 'CAMERA', ar: 'كاميرا', col: '#19b48a'},
+  {en: 'MIC', ar: 'ميكروفون', col: '#4f5bff'},
+  {en: 'USB · OFFLINE', ar: 'إلى الحاسوب', col: '#e0a030'},
+].map(d => { const e = document.createElement('div'); e.className = 'lab'; e.innerHTML = `<i style="background:${d.col}"></i><div><span style="font:700 20px NotoAr;direction:rtl;display:block">${d.ar}</span><small style="font:600 11px 'Readex Pro';letter-spacing:.2em;color:#4f5bff;direction:ltr">${d.en}</small></div>`; labs.appendChild(e); return e; });
+const proj = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * 1280, (1 - p.y) / 2 * 720]; };
+
+function cablePath(a, b, sag) { const m1 = lerpV(a, b, .33).add(V(0, -sag, 0)), m2 = lerpV(a, b, .66).add(V(0, -sag * .8, 0)); return new THREE.CatmullRomCurve3([a, a.clone().add(V(0, 0, -1)), m1, m2, b]); }
+
+window.frame = t => {
+  const kA = ease((t - 9.4) / 2.6);
+  const camP = lerpV(V(0, 4.2, 17), V(7.5, 7, 11), kA), camL = lerpV(V(0, 1.1, 0), V(-1.2, -1.6, -2.2), kA);
+  const orbit = Math.sin(t * .25) * .9 * (1 - kA); cam.position.copy(camP).add(V(orbit, 0, 0)); cam.lookAt(camL);
+  const exp = 1 - ease((t - 4.6) / 2.4);
+  const pop = i => back((t - .4 - i * .8) / .7);
+  const camHome = V(0, rOut + .06, BZ * .2), micHome = V(rOut * .72, rOut * .72, 0);
+  const camExp = V(-3.0, 1.5, 1.2), micExp = V(3.0, 1.3, 1.0);
+  const kR = ease((t - 9.6) / 1.6);
+  const spin = t < 9.6 ? t * .35 : 9.6 * .35;
+  const qa = new THREE.Quaternion().setFromEuler(new THREE.Euler(-.3 + Math.sin(t * .6) * .06, spin, 0));
+  const qb = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0));
+  ringG.quaternion.copy(qa.slerp(qb, kR)); ringG.position.copy(lerpV(V(0, .2, 0), V(0, -.9, 2.6), kR));
+  const ps = 1.25 - .25 * (1 - exp); band.scale.setScalar(pop(0)); camMod.scale.setScalar(pop(1) * .9 * (exp > 0 ? 1 + .35 * exp : 1)); mic.scale.setScalar(pop(2) * .9 * (1 + .35 * exp));
+  camMod.position.copy(lerpV(camHome, camExp, exp)); camMod.rotation.set(0, exp * .8, exp * .3);
+  mic.position.copy(lerpV(micHome, micExp, exp)); mic.rotation.set(0, 0, -Math.PI / 4 * (1 - exp) + exp * .4);
+  const lk = back((t - 2.8) / .8); lap.scale.setScalar(.9 * Math.max(.001, lk)); lap.position.set(-6.0, -2.15 + (1 - Math.min(1, lk)) * 2, -2.8); lap.rotation.y = .75;
+  drawScreen(t > 8.0, cl((t - 12.8) / 3));
+  scene.updateMatrixWorld();
+  const cv = cl((t - 6.6) / 1.4);
+  const camBack = camMod.localToWorld(V(0, .15, -.5));
+  const port = lap.localToWorld(V(3.05, .05, .6));
+  const plugPos = lerpV(port.clone().add(V(1.5, 1.6, 1.8)), port, ease(cv));
+  if (t > 3.2) { const crv = cablePath(camBack, plugPos, 1.4); cable.geometry.dispose(); cable.geometry = new THREE.TubeGeometry(crv, 80, .07, 8, false); cable.visible = true; plug.visible = true; plug.position.copy(plugPos); plug.lookAt(crv.getPoint(.85)); }
+  else { cable.visible = false; plug.visible = false; }
+  plug.scale.setScalar(Math.max(.001, back((t - 3.2) / .6)));
+  const fk = ease((t - 10.6) / 2.0); finger.visible = t > 10.4; finger.position.set(0, -.9, 1.5 + 14 * (1 - fk));
+  const pk = back((t - 9.8) / .9); page.visible = t > 9.8; page.position.set(0, -2.12, -4.6); page.scale.setScalar(Math.max(.001, pk));
+  const bk = cl((t - 12.6) / .6); beam.visible = bk > 0;
+  const lensW = glass.getWorldPosition(V(0, 0, 0)), tgt = V(0, -2.1, -3.45); const d = tgt.clone().sub(lensW);
+  beam.position.copy(lensW); beam.quaternion.setFromUnitVectors(V(0, -1, 0), d.clone().normalize()); beam.scale.set(1, d.length(), 1);
+  beam.material.opacity = .32 * bk * (.8 + .2 * Math.sin(t * 8));
+  const anchors = [band.localToWorld(V(-rOut, -.3, 0)), glass.getWorldPosition(V(0, 0, 0)), mc.getWorldPosition(V(0, 0, 0)), plug.getWorldPosition(V(0, 0, 0))];
+  const offs = [[-230, 120], [-170, -90], [190, -90], [210, 120]];
+  const show = [cl((t - 1.0) / .4), cl((t - 1.8) / .4), cl((t - 2.6) / .4), cl((t - 3.8) / .4)];
+  const hide = 1 - cl((t - 9.2) / .4);
+  let svg = '';
+  LAB.forEach((e, i) => { const [x, y] = proj(anchors[i]); const o = show[i] * hide; const lx = x + offs[i][0], ly = y + offs[i][1];
+    e.style.left = lx + 'px'; e.style.top = ly + 'px'; e.style.opacity = o; e.style.transform = `translate(-50%,-50%) scale(${.85 + .15 * o})`;
+    if (o > 0) svg += `<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#4f5bff" stroke-width="2" opacity="${o}"/><circle cx="${x}" cy="${y}" r="6" fill="${['#ff8a6a', '#19b48a', '#4f5bff', '#e0a030'][i]}" stroke="#fff" stroke-width="2.5" opacity="${o}"/>`; });
+  // final callouts
+  const fo = cl((t - 13.2) / .5);
+  if (fo > 0) { const [x, y] = proj(tgt); svg += `<circle cx="${x}" cy="${y}" r="${10 + 4 * Math.sin(t * 6)}" fill="none" stroke="#19b48a" stroke-width="3" opacity="${fo}"/>`; }
+  lines.innerHTML = svg;
+  const st = t < 4.6 ? 0 : t < 6.6 ? 1 : t < 9.8 ? 2 : 3; document.querySelectorAll('#step span').forEach((s, i) => s.className = i == st ? 'on' : '');
+  const tt = document.getElementById('ttl'); tt.style.opacity = cl(t / .5) * (1 - cl((t - 9.2) / .5)); tt.style.transform = `translateY(${(1 - ease(t / .8)) * 20}px)`;
+  R.render(scene, cam);
+};
+window.frame(0); document.title = 'ready';
+</script></body></html>

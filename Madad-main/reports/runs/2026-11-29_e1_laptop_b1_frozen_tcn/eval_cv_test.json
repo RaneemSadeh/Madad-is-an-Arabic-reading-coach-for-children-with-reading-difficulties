@@ -1,0 +1,99 @@
+{
+  "run": "experiments\\2026-11-29_e1_laptop_b1_frozen_tcn",
+  "n_utts": 1401,
+  "n_speakers": 478,
+  "audio_hours": 1.76,
+  "per": 0.1309,
+  "per_ci95": [
+    0.1211,
+    0.1417
+  ],
+  "rtf": 0.025,
+  "false_alarm_proxy": {
+    "n_utts": 243,
+    "n_speakers": 79,
+    "note": "assumes readers read the human-diacritised text exactly; upper bound",
+    "scorers": {
+      "S1_free": {
+        "frr_proxy": 0.0552,
+        "false_alerts_per_100w_proxy": 26.64,
+        "ci95_false_alerts": [
+          23.8,
+          29.79
+        ]
+      },
+      "S2_gop_tau1": {
+        "frr_proxy": 0.0171,
+        "false_alerts_per_100w_proxy": 10.29,
+        "ci95_false_alerts": [
+          8.32,
+          12.09
+        ]
+      },
+      "S2_gop_tau2": {
+        "frr_proxy": 0.0105,
+        "false_alerts_per_100w_proxy": 6.38,
+        "ci95_false_alerts": [
+          4.92,
+          7.73
+        ]
+      },
+      "S2_gop_tau4": {
+        "frr_proxy": 0.0025,
+        "false_alerts_per_100w_proxy": 1.5,
+        "ci95_false_alerts": [
+          0.8,
+          2.21
+        ]
+      },
+      "S3_ctcgop_tau1": {
+        "frr_proxy": 0.0302,
+        "false_alerts_per_100w_proxy": 15.77,
+        "ci95_false_alerts": [
+          13.35,
+          18.1
+        ]
+      },
+      "S3_ctcgop_tau2": {
+        "frr_proxy": 0.0197,
+        "false_alerts_per_100w_proxy": 10.29,
+        "ci95_false_alerts": [
+          8.32,
+          12.24
+        ]
+      },
+      "S3_ctcgop_tau4": {
+        "frr_proxy": 0.0079,
+        "false_alerts_per_100w_proxy": 4.17,
+        "ci95_false_alerts": [
+          2.93,
+          5.27
+        ]
+      },
+      "S4_graph_x0.5": {
+        "frr_proxy": 0.0192,
+        "false_alerts_per_100w_proxy": 10.88,
+        "ci95_false_alerts": [
+          9.04,
+          13.02
+        ]
+      },
+      "S4_graph_x1": {
+        "frr_proxy": 0.0078,
+        "false_alerts_per_100w_proxy": 4.5,
+        "ci95_false_alerts": [
+          3.33,
+          5.53
+        ]
+      },
+      "S4_graph_x2": {
+        "frr_proxy": 0.0015,
+        "false_alerts_per_100w_proxy": 0.85,
+        "ci95_false_alerts": [
+          0.38,
+          1.29
+        ]
+      }
+    }
+  }
+}

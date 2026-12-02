@@ -1,0 +1,40 @@
+# Exercise bank for draft plans. Written for specialists to edit; every entry is a suggestion.
+# feature -> list of exercises, in the order they are usually introduced (easiest first).
+# minutes = suggested minutes per session.
+haraka:
+  name: الحركات القصيرة
+  goal: يقرأ الحركات القصيرة (الفتحة والكسرة والضمة) والتنوين كما كُتبت
+  exercises:
+    - {id: haraka_contrast, text: "تمييز سمعي: الطفل يسمع مقطعين (بَ / بِ) ويشير إلى المكتوب", minutes: 5}
+    - {id: haraka_cv, text: "قراءة مقاطع (حرف + حركة) مع تغيير الحركة فقط", minutes: 5}
+    - {id: haraka_words, text: "قراءة كلمات من مقطعين أو ثلاثة بتشكيل كامل", minutes: 5}
+sukun:
+  name: السكون
+  goal: يقف على الحرف الساكن دون إضافة حركة أو حذفها
+  exercises:
+    - {id: sukun_cvc, text: "قراءة مقاطع مغلقة (مثل: بَلْ، قُمْ) مع التصفيق عند الساكن", minutes: 5}
+    - {id: sukun_words, text: "قراءة كلمات فيها ساكن في الوسط (مَكْتَب، يَلْعَب)", minutes: 5}
+shadda:
+  name: الشدّة
+  goal: ينطق الحرف المشدّد حرفين (ساكن ثم متحرّك)
+  exercises:
+    - {id: shadda_split, text: "تفكيك المشدّد: دَرَّسَ = دَرْ + رَسَ، ثم دمجه", minutes: 5}
+    - {id: shadda_pairs, text: "أزواج كلمات بشدّة وبدونها (دَرَسَ / دَرَّسَ) وملاحظة اختلاف المعنى", minutes: 5}
+long:
+  name: حروف المدّ
+  goal: يميّز الحركة القصيرة من حرف المدّ (ـَ / ـا)
+  exercises:
+    - {id: long_pairs, text: "أزواج مثل: قَلَم / قَالَ مع مدّ الصوت باليد", minutes: 5}
+    - {id: long_words, text: "قراءة كلمات فيها ألف أو واو أو ياء مدّ", minutes: 5}
+dots:
+  name: الحروف المتشابهة في الشكل
+  goal: يميّز الحروف التي تختلف بالنقاط فقط
+  exercises:
+    - {id: dots_sort, text: "فرز بطاقات حروف من العائلة نفسها (ب ت ث ن ي) حسب عدد النقاط ومكانها", minutes: 5}
+    - {id: dots_words, text: "قراءة كلمات تختلف بحرف منقوط واحد (حَبْل / جَبَل)", minutes: 5}
+similar:
+  name: الأصوات المتقاربة
+  goal: يميّز الأصوات المتقاربة في النطق (س/ص، ت/ط، د/ض…)
+  exercises:
+    - {id: similar_listen, text: "تمييز سمعي لأزواج كلمات (سَيْف / صَيْف)", minutes: 5}
+    - {id: similar_read, text: "قراءة أزواج الكلمات نفسها ثم استخدامها في جملة", minutes: 5}

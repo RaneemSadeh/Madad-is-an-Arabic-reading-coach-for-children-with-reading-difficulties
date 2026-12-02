@@ -1,0 +1,31 @@
+# Models/datasets that may be loaded by production code in haraka/ (brief §2).
+# The CI licence check fails if haraka/ references a model/dataset ID not listed
+# under `allowed`. `conditional` items need written human confirmation first
+# (move them to `allowed` only after that); `research_only` may never ship.
+allowed:
+  - facebook/wav2vec2-xls-r-300m        # Apache-2.0 (confirmed)
+  - openai/whisper-small                # MIT
+  - openai/whisper-medium               # MIT
+  - openai/whisper-large-v3             # MIT
+  - abjadai/catt                        # Apache-2.0
+  - abjadai/catt-whisper                # Apache-2.0
+  - harfby/silma-tts                    # SILMA TTS v1, Apache-2.0 (HF card checked 2026-11-25)
+  - facebook/wav2vec2-xls-r-1b          # Apache-2.0 (HF card checked 2026-11-25)
+  - MBZUAI/ClArTTS                      # CC-BY-4.0 (HF card) -- credit required
+  - halabi2016/arabic_speech_corpus     # CC-BY-4.0 -- credit required
+  - fsicoli/common_voice_19_0           # Common Voice 19 mirror, CC0-1.0
+  - CAMeL-Lab/camel_tools               # MIT
+  - CAMeL-Lab/BAREC-Shared-Task-2025-sent  # CC-BY-SA-4.0 (credit + share-alike)
+verify:   # allowed by the brief but licence marked VERIFY: confirm before shipping
+  - facebook/omnilingual-asr            # Omnilingual ASR models, Apache-2.0 -- VERIFY ids
+  - inceptionai/jais-2                  # Jais 2, Apache-2.0 -- VERIFY id
+  - QCRI/fanar-2                        # Fanar 2, Apache-2.0 -- VERIFY id
+conditional:
+  - facebook/w2v-bert-2.0
+  - nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0
+  - UsefulSensors/moonshine-*           # Moonshine Community License (Arabic)
+  - obadx/*                             # Quran Muaalem (extra conditions)
+research_only:
+  - IqraEval/*                          # ALL IqraEval datasets: CC-BY-NC-4.0 (HF cards checked 2026-11-25)
+  - utter-project/mHuBERT-147           # CC-BY-NC-SA-4.0
+  - facebook/mms-*                      # CC-BY-NC

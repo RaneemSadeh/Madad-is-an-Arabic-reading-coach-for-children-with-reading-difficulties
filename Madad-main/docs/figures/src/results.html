@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="madad.css">
+<style>
+:root { --w: 1400px; --h: 920px; }
+.stat { position:absolute; left:70px; width:470px; }
+.stat .n { font-size:84px; font-weight:300; letter-spacing:-.04em; line-height:1; color:var(--ink); }
+.stat .n sub { font-size:26px; vertical-align:baseline; color:var(--ink3); margin-left:6px; letter-spacing:0; }
+.stat p { font-size:16px; color:var(--ink2); line-height:1.5; margin-top:10px; max-width:440px; font-weight:300; }
+.stat .pill { margin-top:10px; }
+.cap { position:absolute; left:970px; width:360px; height:118px; border-radius:30px; padding:22px 80px 0 28px;
+  background:linear-gradient(90deg, rgba(255,255,255,.55), #fff 45%); box-shadow:0 14px 30px rgba(45,54,201,.10); }
+.cap b { display:block; font-size:24px; font-weight:400; letter-spacing:-.01em; }
+.cap span { display:block; font-size:13.5px; color:var(--ink2); margin-top:4px; line-height:1.35; font-weight:300; }
+.cap .icon { position:absolute; right:18px; top:18px; border-radius:50%; }
+.cmp { position:absolute; left:600px; top:760px; width:330px; }
+.cmp .row { display:flex; align-items:center; gap:10px; margin-top:8px; font-size:13px; color:var(--ink2); }
+.cmp .bar { height:14px; border-radius:7px; }
+</style></head><body><div class="stage">
+<div class="kicker">Measured results</div>
+<div class="title">What the AI core <b>achieves today</b></div>
+<svg class="layer" viewBox="0 0 1400 920">
+ <defs><radialGradient id="disc" cx="100%" cy="50%" r="100%"><stop offset="0" stop-color="#eef0ff"/><stop offset=".55" stop-color="#9fb0ff"/><stop offset="1" stop-color="#4f5bff"/></radialGradient>
+ <radialGradient id="blob" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8a6a" stop-opacity=".8"/><stop offset=".6" stop-color="#ffb199" stop-opacity=".35"/><stop offset="1" stop-color="#ffb199" stop-opacity="0"/></radialGradient>
+ <clipPath id="half"><rect x="0" y="0" width="880" height="920"/></clipPath></defs>
+ <ellipse cx="930" cy="500" rx="250" ry="320" fill="url(#blob)"/>
+ <g clip-path="url(#half)"><circle cx="880" cy="500" r="265" fill="url(#disc)"/><g id="rays" stroke="#6f80ff" stroke-width="4.5" opacity=".9"></g><circle cx="880" cy="500" r="168" fill="#f3f4ff" opacity=".7"/></g>
+ <path d="M880 195 A 305 305 0 0 0 880 805" fill="none" stroke="#9aa6f0" stroke-width="2" stroke-dasharray="3 7"/>
+ <g stroke="#9aa6f0" stroke-width="1.6"><line x1="560" y1="268" x2="880" y2="268"/><line x1="520" y1="500" x2="575" y2="500"/><line x1="560" y1="732" x2="880" y2="732"/></g>
+ <g fill="#4f5bff"><circle cx="880" cy="268" r="7"/><circle cx="575" cy="500" r="7"/><circle cx="880" cy="732" r="7"/></g>
+</svg>
+<div class="stat" style="top:190px"><div class="n">13.1%</div><p>sound error rate on <b style="font-weight:600;color:var(--ink)">478 speakers the model never heard</b> (95% range 12.1–14.2%). Every short vowel counts.</p><span class="pill">Common Voice Arabic test · speaker-disjoint</span></div>
+<div class="stat" style="top:425px"><div class="n">1.5<sub>/ 100 words</sub></div><p>false alerts on correctly read words with the chosen scorer. Our hard limit is 5.</p><span class="pill kid">S2 forced-alignment GOP · τ = 4</span></div>
+<div class="stat" style="top:640px"><div class="n">99.8%</div><p>agreement of our text-to-sound converter with the official IqraEval reference.</p><span class="pill ok">1,810 / 1,813 words</span></div>
+<div class="cap" style="top:205px"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div><b>51 h adult speech</b><span>476 speakers · CC0 · no child data</span></div>
+<div class="cap" style="top:345px"><div class="icon kid"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 18h14M7 14l3-8 3 8M8.2 11h3.6M16 6l2-2"/></svg></div><b>3.05%</b><span>auto-diacritisation error (CATT) on human-diacritised text</span></div>
+<div class="cap" style="top:485px"><div class="icon ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></div><b>93%</b><span>right coaching decisions · simulated children, 8 weeks</span></div>
+<div class="cap" style="top:625px"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/></svg></div><b>74–78%</b><span>ring finds the right word · simulated camera, partial tashkeel</span></div>
+<div class="cmp" style="left:960px;top:775px;width:380px"><div style="font-size:13px;font-weight:600;color:var(--ink)">Sound error rate, lower is better</div>
+ <div class="row"><span style="width:110px">v0 · 4.7 h</span><div class="bar" style="width:169px;background:#c9d0f5"></div><span>16.9%</span></div>
+ <div class="row"><span style="width:110px">b1 · 51 h</span><div class="bar" style="width:131px;background:linear-gradient(90deg,#8ea0ff,#4f5bff)"></div><span style="color:var(--ai2);font-weight:600">13.1%</span></div></div>
+<div class="foot">Adult voices only; children's speech is held out for evaluation. Simulation figures describe the design, not outcomes for real children. Details: reports/RESULTS.md</div>
+<script>
+const g=document.getElementById('rays'), cx=880, cy=500;
+for(let a=90;a<=270;a+=2.6){const r=a*Math.PI/180, l=document.createElementNS('http://www.w3.org/2000/svg','line');
+l.setAttribute('x1',cx+Math.cos(r)*186);l.setAttribute('y1',cy+Math.sin(r)*186);l.setAttribute('x2',cx+Math.cos(r)*258);l.setAttribute('y2',cy+Math.sin(r)*258);g.appendChild(l);}
+</script>
+</div></body></html>

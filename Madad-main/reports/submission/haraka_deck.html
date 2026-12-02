@@ -1,0 +1,541 @@
+<title>Haraka ADC26</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one persistent WebGL "lab" behind full-screen RTL slides; the 3D scene re-stages per slide.
+   Single dark world by choice (ink-blue lab, glass + amber glow), so no light theme. */
+:root {
+  color-scheme: dark;
+  --ink: #090F22;        /* page ground */
+  --deep: #10193A;       /* panels */
+  --glass: rgba(214, 226, 255, 0.07);
+  --line: rgba(214, 226, 255, 0.16);
+  --fg: #EEF2FF;         /* headings */
+  --muted: #A8B5D9;      /* body */
+  --amber: #FFB547;      /* the haraka glow: vowel marks, key numbers */
+  --cobalt: #6C93FF;     /* listening / data */
+  --rose: #FF8A7A;       /* flagged errors */
+  --display: "Readex Pro", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Readex Pro", Tahoma, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--ink); color: var(--fg); font-family: var(--body); overflow: hidden; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.vignette { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(9,15,34,0) 40%, rgba(9,15,34,.85) 100%); }
+
+.deck { position: fixed; inset: 0; direction: rtl; }
+.slide { position: absolute; inset: 0; display: grid; align-content: center; gap: 2.2vh;
+  padding-block: 9vh 12vh; padding-left: max(16px, env(safe-area-inset-left, 0px), 7vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 7vw);
+  opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .7s ease .15s, visibility 0s; }
+.slide > * { min-width: 0; }
+
+.eyebrow { font-family: var(--mono); font-size: clamp(11px, 1.05vw, 15px); letter-spacing: .18em; color: var(--amber); direction: ltr; text-align: right; text-transform: uppercase; }
+h1, h2 { font-family: var(--display); font-weight: 300; margin: 0; line-height: 1.12; text-wrap: balance; color: var(--fg); }
+h1 { font-size: clamp(64px, 11vw, 190px); font-weight: 600; letter-spacing: -.01em; }
+h2 { font-size: clamp(30px, 4.3vw, 72px); max-width: 18ch; }
+h2 .b { color: var(--amber); font-weight: 500; }
+p.lead { font-size: clamp(17px, 1.7vw, 27px); color: var(--muted); max-width: 46ch; line-height: 1.7; margin: 0; }
+.small { font-size: clamp(13px, 1vw, 16px); color: var(--muted); line-height: 1.6; }
+
+/* staged entrance: children rise in order when the slide turns on */
+.slide .st { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.slide.on .st { opacity: 1; transform: none; transition-delay: calc(.25s + var(--i, 0) * .12s); }
+
+.cover h1 { text-shadow: 0 0 60px rgba(255,181,71,.25); }
+.cover .tag { font-family: var(--display); font-size: clamp(18px, 2.2vw, 36px); font-weight: 300; color: var(--fg); max-width: 24ch; line-height: 1.5; }
+.cover .meta { display: flex; gap: 2.5vw; flex-wrap: wrap; font-family: var(--mono); font-size: clamp(11px, .95vw, 14px); color: var(--muted); direction: ltr; justify-content: flex-end; }
+
+/* the meaning-shift word */
+.words { display: flex; gap: 4vw; flex-wrap: wrap; align-items: baseline; }
+.words .w { font-family: var(--display); font-size: clamp(48px, 8vw, 140px); font-weight: 500; line-height: 1.5; }
+.words .w small { display: block; font-family: var(--body); font-size: clamp(13px, 1.1vw, 18px); color: var(--muted); font-weight: 400; line-height: 1.2; }
+.words .w .m { color: var(--amber); }
+
+/* glass cards */
+.cards { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 1.4vw; }
+.card { background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: clamp(16px, 1.8vw, 30px);
+  backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); }
+.card h3 { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.6vw, 26px); margin: 0 0 .5em; color: var(--fg); }
+.card p { margin: 0; color: var(--muted); font-size: clamp(13px, 1.1vw, 18px); line-height: 1.65; }
+.card .k { font-family: var(--mono); font-size: clamp(11px, .85vw, 13px); color: var(--cobalt); letter-spacing: .12em; direction: ltr; text-align: right; display: block; margin-bottom: .8em; }
+
+/* big numbers */
+.num { font-family: var(--display); font-weight: 200; font-size: clamp(44px, 6.4vw, 110px); line-height: 1; color: var(--fg); direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+.num .u { font-size: .42em; color: var(--amber); font-weight: 400; margin-inline-start: .08em; }
+.num.amber { color: var(--amber); }
+.numlabel { font-size: clamp(13px, 1.05vw, 17px); color: var(--muted); line-height: 1.55; margin-top: .7em; }
+.numsrc { font-family: var(--mono); font-size: 11px; color: rgba(168,181,217,.7); margin-top: .8em; direction: ltr; text-align: right; }
+.pending { font-family: var(--display); font-size: clamp(20px, 2vw, 32px); color: var(--muted); font-weight: 300; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4vw; align-items: center; }
+
+/* prototype media slots: drop a photo or video of the prototype onto the frame */
+.slot { position: relative; border: 1.5px dashed rgba(255,181,71,.55); border-radius: 24px; aspect-ratio: 16 / 10; max-width: 100%;
+  display: grid; place-items: center; text-align: center; background: rgba(255,181,71,.04); overflow: hidden; cursor: pointer; }
+.slot.filled { border-style: solid; border-color: var(--line); background: #000; }
+.slot .hint { padding: 1.5em; color: var(--muted); font-size: clamp(13px, 1.1vw, 17px); line-height: 1.7; }
+.slot .hint b { display: block; color: var(--amber); font-family: var(--display); font-weight: 500; font-size: 1.25em; margin-bottom: .3em; }
+.slot img, .slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.slot input { display: none; }
+.slot .clear { position: absolute; top: 10px; left: 10px; z-index: 2; background: rgba(9,15,34,.7); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; }
+
+/* ladder */
+.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2vw; }
+.rung { border-top: 2px solid var(--line); padding-top: 1.2vh; }
+.rung .lv { font-family: var(--mono); font-size: 12px; color: var(--amber); direction: ltr; text-align: right; }
+.rung .lw { font-family: var(--display); font-size: clamp(30px, 4vw, 66px); font-weight: 500; line-height: 1.6; }
+.rung .ln { color: var(--muted); font-size: clamp(12px, 1vw, 16px); }
+.rung.on { border-top-color: var(--amber); }
+
+/* result card mock */
+.verdict { display: flex; gap: 1.6vw; flex-wrap: wrap; font-family: var(--display); font-size: clamp(34px, 4.6vw, 78px); font-weight: 500; line-height: 1.7; }
+.verdict .ok { color: #8FE3B0; } .verdict .bad { color: var(--rose); position: relative; }
+.verdict .bad i { position: absolute; top: 100%; right: 0; left: 0; text-align: center; font-style: normal; font-size: .26em; font-family: var(--body); color: var(--rose); font-weight: 400; line-height: 1; }
+
+/* plan mock */
+.plan { background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: clamp(16px, 2vw, 32px); }
+.plan .ph { font-family: var(--display); font-size: clamp(18px, 1.8vw, 28px); color: var(--fg); margin-bottom: .2em; }
+.plan .ps { color: var(--rose); font-size: clamp(12px, 1vw, 15px); margin-bottom: 1.2em; }
+.plan ol { margin: 0; padding-inline-start: 1.3em; color: var(--muted); font-size: clamp(13px, 1.1vw, 17px); line-height: 1.8; }
+.plan li.cut { text-decoration: line-through; opacity: .5; }
+.plan li.add { color: #8FE3B0; }
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4vw; }
+
+.closing h2 { max-width: 22ch; }
+.closing .no { font-family: var(--display); font-size: clamp(22px, 2.6vw, 44px); color: var(--amber); font-weight: 400; }
+
+/* chrome */
+.chrome { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; direction: ltr;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px), 3vw) calc(14px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px), 3vw); pointer-events: none; }
+.bar { flex: 1; height: 2px; background: rgba(214,226,255,.12); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .6s ease; }
+.count { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.btn { pointer-events: auto; background: rgba(9,15,34,.55); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; width: 38px; height: 38px; font-size: 16px; cursor: pointer; display: grid; place-items: center; }
+.btn:hover { border-color: var(--amber); }
+.btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .cards, .rules, .split { grid-template-columns: minmax(0, 1fr); }
+  .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slide { align-content: start; padding-block: 7vh 12vh; overflow-y: auto; }
+  .hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide .st { transition: none !important; }
+}
+</style>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
+<main class="deck" id="deck">
+
+  <!-- 1 cover -->
+  <section class="slide cover" data-scene="cover" aria-label="الغلاف">
+    <div class="eyebrow st" style="--i:0">ADC26 · Dyslexia &amp; Artificial Intelligence</div>
+    <h1 class="st" style="--i:1">حَرَكة</h1>
+    <div class="tag st" style="--i:2">مدرّب قراءة عربي يستمع إلى الطفل، ويرى الكلمة تحت إصبعه، ويقترح على المختص مسودة خطة.</div>
+    <div class="meta st" style="--i:3"><span>[Researcher name]</span><span>[University]</span><span>Kuwait Dyslexia Association · 13–14 Dec 2026</span></div>
+  </section>
+
+  <!-- 2 the problem -->
+  <section class="slide" data-scene="marks" aria-label="المشكلة">
+    <div class="eyebrow st" style="--i:0">01 · The problem</div>
+    <h2 class="st" style="--i:1">في العربية، <span class="b">حركة صغيرة</span> تغيّر المعنى كله</h2>
+    <div class="words st" style="--i:2">
+      <div class="w">د<span class="m">َ</span>ر<span class="m">َ</span>س<span class="m">َ</span><small>تعلّمَ</small></div>
+      <div class="w">د<span class="m">َ</span>ر<span class="m">َّ</span>س<span class="m">َ</span><small>علّمَ غيرَه</small></div>
+      <div class="w">د<span class="m">ُ</span>ر<span class="m">ِ</span>س<span class="m">َ</span><small>تمّت دراستُه</small></div>
+    </div>
+    <p class="lead st" style="--i:3">والطفل ذو صعوبات القراءة يتعثّر في الحركات والشدّة والسكون أكثر من غيرها.</p>
+  </section>
+
+  <!-- 3 the gap -->
+  <section class="slide" data-scene="fade" aria-label="الفجوة">
+    <div class="eyebrow st" style="--i:0">02 · The gap</div>
+    <h2 class="st" style="--i:1">التشكيل <span class="b">يختفي فجأة</span>، ولا أحد يسمع الطفل كل يوم</h2>
+    <div class="cards st" style="--i:2">
+      <div class="card"><span class="k">TASHKEEL</span><h3>من مشكول إلى عارٍ</h3><p>كتب الصفوف الأولى مشكولة بالكامل، ثم يُحذف التشكيل خلال سنة أو سنتين، دون تدرّج يناسب مستوى كل طفل.</p></div>
+      <div class="card"><span class="k">LISTENING</span><h3>لا مستمع يومي</h3><p>القراءة الجهرية تحتاج إلى من يصحّح في اللحظة نفسها. المعلّم لا يستطيع ذلك لكل طفل، والأهل لا يعرفون غالبًا موضع الخطأ.</p></div>
+      <div class="card"><span class="k">DIALECT</span><h3>اللهجة ليست خطأ</h3><p>أدوات التعرّف على الكلام تعدّ «گال» خطأً، فتكثر الإنذارات الخاطئة، فيُحبَط الطفل ويُضلَّل المختص.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 the solution -->
+  <section class="slide" data-scene="system" aria-label="الحل">
+    <div class="eyebrow st" style="--i:0">03 · Haraka</div>
+    <h2 class="st" style="--i:1">يرى، ويسمع، ويتكيّف، <span class="b">والقرار للمختص</span></h2>
+    <div class="cards st" style="--i:2; --cols:4">
+      <div class="card"><span class="k">E11 · SEE</span><h3>خاتم الكاميرا</h3><p>يقرأ الكلمة فوق طرف الإصبع، ويأخذ شكلها المشكول من نص الصفحة.</p></div>
+      <div class="card"><span class="k">E1 · LISTEN</span><h3>نموذج الاستماع</h3><p>يقارن ما نطقه الطفل بالأصوات المتوقعة صوتًا صوتًا، ويسمّي نوع الخطأ.</p></div>
+      <div class="card"><span class="k">E9 · ADAPT</span><h3>سُلّم التشكيل</h3><p>يرفع التشكيل عن الكلمة بعد إتقانها، ويعيد الصعبة بمراجعة متباعدة.</p></div>
+      <div class="card"><span class="k">E10 · DRAFT</span><h3>مسودة للمختص</h3><p>أهداف وتمارين وترتيب، يعدّلها المختص ويعتمدها.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 the ring -->
+  <section class="slide" data-scene="ring" aria-label="خاتم الكاميرا">
+    <div class="split">
+      <div style="display:grid; gap:2.2vh">
+        <div class="eyebrow st" style="--i:0">04 · The ring · prototype</div>
+        <h2 class="st" style="--i:1">الطفل يشير، <span class="b">والخاتم يرى</span> الكلمة</h2>
+        <p class="lead st" style="--i:2">كاميرا على الخاتم تنظر على طول الإصبع، فتقرأ الكلمة فوق طرفه، ثم تطابقها مع الصفحة لتعرف تشكيلها الصحيح والأصوات المتوقعة منها. يعمل على معالج عادي دون إنترنت.</p>
+        <div class="cards st" style="--i:3; --cols:2">
+          <div class="card"><div class="num amber"><span data-n="ring_l4">78</span><span class="u">%</span></div><div class="numlabel">تعرّف على الكلمة الصحيحة في صفحة بلا تشكيل</div></div>
+          <div class="card"><div class="num"><span data-n="ring_lat">1.5</span><span class="u">s</span></div><div class="numlabel">لكل صورة على معالج عادي</div></div>
+        </div>
+        <div class="numsrc st" style="--i:4">Simulated camera views, 50 frames per level · experiments/2026-11-29_e11_ring_sim</div>
+      </div>
+      <div class="hide-sm" aria-hidden="true"></div>
+        </div>
+  </section>
+
+  <!-- 6 listening -->
+  <section class="slide" data-scene="listen" aria-label="الاستماع">
+    <div class="eyebrow st" style="--i:0">05 · Listening, sound by sound</div>
+    <h2 class="st" style="--i:1">يسمع ما قيل، ويقارنه <span class="b">بما كُتب</span></h2>
+    <div class="verdict st" style="--i:2" aria-label="مثال: كلمتان صحيحتان وكلمتان فيهما خطأ">
+      <span class="ok">ذَهَبَ</span><span class="bad">الْوَلَدُ<i>حركة</i></span><span class="ok">إِلَى</span><span class="bad">الْمَدْرَسَةِ<i>سكون</i></span>
+    </div>
+    <div class="cards st" style="--i:3; --cols:3">
+      <div class="card"><span class="k">MODEL</span><h3>XLS-R + طبقة أصوات عربية</h3><p>نموذج كلام متعدد اللغات، دُرّبت فوقه طبقة على 68 صوتًا عربيًا بأصوات بالغين بترخيص مفتوح.</p></div>
+      <div class="card"><span class="k">ERROR GRAPH</span><h3>شبكة الأخطاء المحتملة</h3><p>لكل صوت متوقع بدائله المعقولة (حركة أخرى، سكون، حرف متشابه)، فيُعرف نوع الخطأ ودرجة الثقة.</p></div>
+      <div class="card"><span class="k">4 SCORERS COMPARED</span><h3>78% من التنبيهات صحيحة</h3><p>قارنّا أربع طرق تقييم بالأداة نفسها. الطريقة المختارة (المحاذاة القسرية) تكشف الشدّة المحذوفة في 95% من الحالات، والنقاط في 91%، مع 2.8 إنذار خاطئ فقط لكل 100 كلمة.</p></div>
+      <div class="card hide-sm" style="display:none"><span class="k">DIALECT GUARD</span><h3>اللهجة مقبولة، والحركة لا</h3><p>«گال» و«ئال» تُقبلان في وضع الطلاقة، أما «قِيلَ» بدل «قَالَ» فتُحسب خطأً دائمًا.</p></div>
+    </div>
+  </section>
+
+  <!-- 7 numbers -->
+  <section class="slide" data-scene="numbers" aria-label="النتائج">
+    <div class="eyebrow st" style="--i:0">06 · Measured results</div>
+    <h2 class="st" style="--i:1">أرقام مقيسة، <span class="b">على متحدثين لم يسمعهم النموذج</span></h2>
+    <div class="cards st" style="--i:2; --cols:3">
+      <div class="card"><div class="num" data-e1="per"><span class="pending">قيد القياس</span></div><div class="numlabel">معدل خطأ التعرّف على الأصوات لدى متحدثين جدد</div><div class="numsrc" data-e1="persrc">E1 · Common Voice test speakers</div></div>
+      <div class="card"><div class="num amber" data-e1="fa"><span class="pending">قيد القياس</span></div><div class="numlabel">إنذار خاطئ لكل 100 كلمة مقروءة صحيحًا (الحد الأقصى المقبول 5)</div><div class="numsrc" data-e1="fasrc">E1 · best scorer</div></div>
+      <div class="card"><div class="num"><span>99.8</span><span class="u">%</span></div><div class="numlabel">دقة تحويل النص إلى أصوات، مقارنة بمرجع IqraEval</div><div class="numsrc">1,813 sentences</div></div>
+      <div class="card"><div class="num"><span>3.05</span><span class="u">%</span></div><div class="numlabel">خطأ التشكيل الآلي على جمل شكّلها بشر</div><div class="numsrc">CATT encoder-only · 400 sentences</div></div>
+      <div class="card"><div class="num"><span>51</span><span class="u">h</span></div><div class="numlabel">ساعة أُعدّت من أصوات 476 متحدثًا بالغًا (CC0)، ولا بيانات أطفال. الإصدار الأول دُرّب على 4.7 ساعات منها</div><div class="numsrc">Common Voice 19 Arabic</div></div>
+      <div class="card"><div class="num amber"><span>93</span><span class="u">%</span></div><div class="numlabel">قرارات صحيحة للمحرّك التكيّفي في محاكاة أطفال افتراضيين</div><div class="numsrc">300 simulated cycles · avg2 rule</div></div>
+    </div>
+  </section>
+
+  <!-- 8 ladder -->
+  <section class="slide" data-scene="ladder" aria-label="سلم التشكيل">
+    <div class="eyebrow st" style="--i:0">07 · The tashkeel ladder</div>
+    <h2 class="st" style="--i:1">التشكيل يُرفع <span class="b">كلمةً كلمة</span>، حين يتقنها الطفل</h2>
+    <div class="ladder st" style="--i:2">
+      <div class="rung on"><div class="lv">LEVEL 1</div><div class="lw">دَرَّسَ</div><div class="ln">تشكيل كامل</div></div>
+      <div class="rung"><div class="lv">LEVEL 2</div><div class="lw">درَّسَ</div><div class="ln">المواضع الصعبة</div></div>
+      <div class="rung"><div class="lv">LEVEL 3</div><div class="lw">درَّس</div><div class="ln">ما يميّز المعنى</div></div>
+      <div class="rung"><div class="lv">LEVEL 4</div><div class="lw">درس</div><div class="ln">بلا تشكيل</div></div>
+    </div>
+    <p class="lead st" style="--i:3">صحيحة في ثلاثة أيام مختلفة تعني درجة أعلى. والكلمات الصعبة تعود بعد يوم، ثم 3 أيام، ثم 7، ثم 14.</p>
+  </section>
+
+  <!-- 9 plan -->
+  <section class="slide" data-scene="plan" aria-label="مسودة الخطة">
+    <div class="split">
+      <div style="display:grid; gap:2.2vh">
+        <div class="eyebrow st" style="--i:0">08 · For the specialist</div>
+        <h2 class="st" style="--i:1">المسودة <span class="b">ليست خطة</span></h2>
+        <p class="lead st" style="--i:2">بدل أن يبدأ المختص من صفحة بيضاء، يقترح النظام حتى ثلاثة أهداف قابلة للقياس، مع التمارين والترتيب ومقارنة بحالات معتمدة مشابهة. المختص يحذف ويضيف، والقرار له بالكامل. ويسجّل النظام ما أبقاه المختص، ليقيس المركز فائدة المسودات.</p>
+      </div>
+      <div class="plan st" style="--i:3">
+        <div class="ph">مسودة خطة — ليست خطة</div>
+        <div class="ps">التقدّم أبطأ من المتوقع في قياسين: يُقترح تقييم متخصص</div>
+        <ol>
+          <li><b>السكون:</b> من 30٪ إلى 15٪ خلال 4 أسابيع</li>
+          <li class="cut"><b>الشدّة:</b> من 30٪ إلى 15٪</li>
+          <li><b>الحروف المتشابهة في النقاط:</b> من 31٪ إلى 16٪</li>
+          <li class="add"><b>أضافه المختص:</b> حروف المدّ</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 prototype demo -->
+  <section class="slide" data-scene="demo" aria-label="العرض التجريبي">
+    <div class="eyebrow st" style="--i:0">09 · Prototype</div>
+    <h2 class="st" style="--i:1">النموذج الأولي <span class="b">يعمل</span></h2>
+    <div class="cards st" style="--i:2; --cols:3">
+      <div class="slot" tabindex="0" data-slot="ring" role="button" aria-label="ضع صورة أو فيديو الخاتم">
+        <div class="hint"><b>صورة أو فيديو الخاتم</b>اسحب الملف إلى هنا أو انقر للاختيار</div>
+        <input type="file" accept="image/*,video/*" id="slot-ring">
+      </div>
+      <div class="slot" tabindex="0" data-slot="demo1" role="button" aria-label="ضع فيديو العرض التجريبي">
+        <div class="hint"><b>فيديو العرض: الخاتم + الاستماع</b>اسحب الملف إلى هنا أو انقر للاختيار</div>
+        <input type="file" accept="image/*,video/*" id="slot-demo1">
+      </div>
+      <div class="slot" tabindex="0" data-slot="demo2" role="button" aria-label="ضع لقطة شاشة التطبيق">
+        <div class="hint"><b>لقطة من التطبيق أو بطاقة النتيجة</b>اسحب الملف إلى هنا أو انقر للاختيار</div>
+        <input type="file" accept="image/*,video/*" id="slot-demo2">
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 rules -->
+  <section class="slide" data-scene="rules" aria-label="قواعد القياس">
+    <div class="eyebrow st" style="--i:0">10 · How we measured</div>
+    <h2 class="st" style="--i:1">قواعد <span class="b">لم نكسرها</span></h2>
+    <div class="rules st" style="--i:2">
+      <div class="card"><h3>لا بيانات أطفال في التدريب</h3><p>أصوات بالغين متطوعين فقط. تجربة الأطفال تحتاج إلى موافقة وليّ الأمر ولجنة أخلاقيات.</p></div>
+      <div class="card"><h3>متحدثون جدد في كل اختبار</h3><p>لا يظهر أي متحدث في التدريب والاختبار معًا، والبرنامج يتحقق من ذلك تلقائيًا.</p></div>
+      <div class="card"><h3>لا أرقام على أصوات مصطنعة</h3><p>كل نتيجة محاكاة موسومة بأنها محاكاة، ولا تُعرض كنتيجة ميدانية.</p></div>
+      <div class="card"><h3>تراخيص مفتوحة فقط</h3><p>بيانات IqraEval غير التجارية للمقارنة المرجعية فقط، لا للتدريب.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 closing -->
+  <section class="slide closing" data-scene="cover" aria-label="الختام">
+    <div class="eyebrow st" style="--i:0">Next</div>
+    <h2 class="st" style="--i:1">التالي: تسجيلات متطوعين بأخطاء حقيقية، ثم تجربة مع أطفال بموافقة أوليائهم</h2>
+    <div class="no st" style="--i:2">«حَرَكة» أداة تدريب وفرز، لا تشخيص.</div>
+    <p class="small st" style="--i:3" dir="ltr">github.com/RaneemSadeh/MADAD-an-Arabic-reading-coach-for-children-with-reading-difficulties</p>
+  </section>
+
+</main>
+
+<nav class="chrome" aria-label="التنقل بين الشرائح">
+  <button class="btn" id="prev" aria-label="الشريحة السابقة">‹</button>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="count" id="count">1 / 12</div>
+  <button class="btn" id="next" aria-label="الشريحة التالية">›</button>
+  <button class="btn hide-sm" id="fs" aria-label="ملء الشاشة">⤢</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------------- measured numbers (filled from reports/RESULTS.md) ---------------- */
+const E1 = { per: 0.169, per_ci: [0.1597, 0.1809], fa100: 2.8, scorer: 'S2 forced-alignment GOP, tau 4', speakers: 487 };
+
+function fillE1() {
+  const q = s => document.querySelector(s);
+  if (E1.per != null) {
+    q('[data-e1="per"]').innerHTML = `<span>${(E1.per * 100).toFixed(1)}</span><span class="u">%</span>`;
+    if (E1.per_ci) q('[data-e1="persrc"]').textContent = `95% CI ${(E1.per_ci[0]*100).toFixed(1)}–${(E1.per_ci[1]*100).toFixed(1)}% · ${E1.speakers} unseen speakers`;
+  }
+  if (E1.fa100 != null) {
+    q('[data-e1="fa"]').innerHTML = `<span>${E1.fa100}</span>`;
+    if (E1.scorer) q('[data-e1="fasrc"]').textContent = `E1 · ${E1.scorer} · upper bound`;
+  }
+}
+fillE1();
+
+/* ---------------- slides ---------------- */
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+function readHash() { const m = /^#s(\d+)$/.exec(location.hash); return m ? Math.min(slides.length - 1, Math.max(0, +m[1] - 1)) : 0; }
+function show(i) {
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  document.getElementById('bar').style.width = ((cur + 1) / slides.length * 100) + '%';
+  document.getElementById('count').textContent = `${cur + 1} / ${slides.length}`;
+  if (location.hash !== '#s' + (cur + 1)) history.replaceState(null, '', '#s' + (cur + 1));
+  setScene(slides[cur].dataset.scene);
+  if (slides[cur].dataset.scene === 'ladder') runLadder();
+}
+document.getElementById('next').onclick = () => show(cur + 1);
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('fs').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); };
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input')) return;
+  if (['ArrowLeft', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }   // RTL: left = forward
+  if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+let tx = null;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx > 0 ? 1 : -1)); tx = null; });
+addEventListener('hashchange', () => { const i = readHash(); if (i !== cur) show(i); });
+
+/* ladder: the word climbs one rung at a time */
+let ladderTimer = null;
+function runLadder() {
+  const r = [...document.querySelectorAll('.rung')];
+  r.forEach((x, k) => x.classList.toggle('on', k === 0));
+  clearInterval(ladderTimer); let k = 0;
+  ladderTimer = setInterval(() => { k++; if (k >= r.length || slides[cur].dataset.scene !== 'ladder') return clearInterval(ladderTimer); r[k].classList.add('on'); }, 900);
+}
+
+/* prototype slots: drop or pick a photo/video; images are kept in this browser */
+document.querySelectorAll('.slot').forEach(slot => {
+  const key = 'haraka-slot-' + slot.dataset.slot, input = slot.querySelector('input');
+  const put = (url, isVideo) => {
+    slot.querySelectorAll('img,video,.clear').forEach(n => n.remove());
+    const m = document.createElement(isVideo ? 'video' : 'img');
+    m.src = url; if (isVideo) { m.autoplay = m.loop = m.muted = true; m.playsInline = true; } else m.alt = slot.getAttribute('aria-label');
+    slot.appendChild(m); slot.classList.add('filled');
+    const c = document.createElement('button'); c.className = 'clear'; c.textContent = 'إزالة';
+    c.onclick = ev => { ev.stopPropagation(); m.remove(); c.remove(); slot.classList.remove('filled'); try { localStorage.removeItem(key); } catch (e) {} };
+    slot.appendChild(c);
+  };
+  const take = f => {
+    if (!f) return;
+    const isVideo = f.type.startsWith('video');
+    if (isVideo) return put(URL.createObjectURL(f), true);
+    const rd = new FileReader();
+    rd.onload = () => { put(rd.result, false); try { if (rd.result.length < 4e6) localStorage.setItem(key, rd.result); } catch (e) {} };
+    rd.readAsDataURL(f);
+  };
+  try { const s = localStorage.getItem(key); if (s) put(s, false); } catch (e) {}
+  slot.addEventListener('click', e => { if (!e.target.closest('.clear')) input.click(); });
+  slot.addEventListener('keydown', e => { if (e.key === 'Enter') input.click(); });
+  input.addEventListener('change', () => take(input.files[0]));
+  slot.addEventListener('dragover', e => { e.preventDefault(); slot.style.borderColor = 'var(--amber)'; });
+  slot.addEventListener('dragleave', () => { slot.style.borderColor = ''; });
+  slot.addEventListener('drop', e => { e.preventDefault(); slot.style.borderColor = ''; take(e.dataTransfer.files[0]); });
+});
+
+/* ---------------- the 3D lab ---------------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let setScene = () => {};
+(function lab() {
+  if (!window.THREE) return;
+  const canvas = document.getElementById('gl');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setClearColor(0x090F22, 1);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x090F22, 0.035);
+  const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  cam.position.set(0, 0, 9);
+
+  // soft studio environment for the glass (generated, nothing downloaded)
+  const pm = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x0d1530);
+  const panel = (c, x, y, z, s) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m); };
+  panel(0x9fb6ff, 0, 6, 0, 8); panel(0xffc27a, -6, 1, 2, 5); panel(0x5f7dff, 6, -1, -2, 6); panel(0xffffff, 0, 0, 7, 3);
+  scene.environment = pm.fromScene(envScene, 0.04).texture;
+
+  scene.add(new THREE.HemisphereLight(0xb8c8ff, 0x0a1022, 0.55));
+  const amberL = new THREE.PointLight(0xffb547, 2.2, 30); amberL.position.set(-4, 2, 5); scene.add(amberL);
+  const blueL = new THREE.PointLight(0x6c93ff, 2.0, 30); blueL.position.set(5, -2, 4); scene.add(blueL);
+
+  // --- noise for organic surfaces
+  const P = new Uint8Array(512); { const p = [...Array(256).keys()]; let s = 7; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10), lerp = (a, b, t) => a + t * (b - a);
+  const grad = (h, x, y, z) => { const u = (h & 15) < 8 ? x : y, v = (h & 15) < 4 ? y : ((h & 15) === 12 || (h & 15) === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
+  function noise(x, y, z) { const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255; x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z); const u = fade(x), v = fade(y), w = fade(z); const A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z; return lerp(lerp(lerp(grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z), u), lerp(grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z), u), v), lerp(lerp(grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1), u), lerp(grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1), u), v), w); }
+  function displace(geo, amp, freq) { const p = geo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = v.clone().normalize(); const d = 1 + amp * noise(n.x * freq + 3, n.y * freq, n.z * freq) + amp * .5 * noise(n.x * freq * 2.3, n.y * freq * 2.3 + 9, n.z * freq * 2.3); v.copy(n.multiplyScalar(v.length() * d)); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); return geo; }
+
+  // --- the "reading cell": a glass membrane around a clustered core (the word being read)
+  const cell = new THREE.Group(); scene.add(cell);
+  const membrane = new THREE.Mesh(displace(new THREE.IcosahedronGeometry(1.75, 24), 0.12, 1.4),
+    new THREE.MeshPhysicalMaterial({ color: 0xdfe6ff, roughness: 0.22, metalness: 0, transmission: 0.92, thickness: 1.2, ior: 1.3, clearcoat: 1, clearcoatRoughness: 0.25, transparent: true, opacity: 0.55, envMapIntensity: 1.2, side: THREE.DoubleSide }));
+  cell.add(membrane);
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x3f5fd6, roughness: 0.55, metalness: 0.05, emissive: 0x16245e, emissiveIntensity: 0.6 });
+  const blob = new THREE.IcosahedronGeometry(0.34, 3); displace(blob, 0.15, 3);
+  const core = new THREE.InstancedMesh(blob, coreMat, 46); const dm = new THREE.Object3D();
+  for (let i = 0; i < 46; i++) { const phi = Math.acos(1 - 2 * (i + .5) / 46), th = Math.PI * (1 + Math.sqrt(5)) * i; const r = 0.62 + 0.08 * Math.sin(i * 7.1); dm.position.set(r * Math.sin(phi) * Math.cos(th), r * Math.sin(phi) * Math.sin(th), r * Math.cos(phi)); dm.scale.setScalar(0.8 + 0.4 * ((i * 37) % 10) / 10); dm.rotation.set(i, i * 2, i * 3); dm.updateMatrix(); core.setMatrixAt(i, dm.matrix); }
+  cell.add(core);
+
+  // --- 3D vowel marks: fatha, kasra, damma, sukun, shadda, tanwin — glowing amber glass
+  const markMat = new THREE.MeshPhysicalMaterial({ color: 0xff9f2e, emissive: 0xff8a10, emissiveIntensity: 0.85, roughness: 0.3, metalness: 0, clearcoat: 0.6, envMapIntensity: 0.35, transparent: true, opacity: 1 });
+  const tube = (pts, r = 0.07) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 40, r, 12, false);
+  const stroke = (pts, r) => { const g = new THREE.Group(); g.add(new THREE.Mesh(tube(pts, r), markMat)); [pts[0], pts[pts.length - 1]].forEach(p => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), markMat); s.position.set(...p); g.add(s); }); return g; };
+  const makers = {
+    fatha: () => stroke([[-0.3, -0.12, 0], [0, 0, 0], [0.3, 0.12, 0]], 0.075),
+    kasra: () => stroke([[-0.3, -0.12, 0], [0, 0, 0], [0.3, 0.12, 0]], 0.075),
+    damma: () => stroke([[0.12, 0.05, 0], [0.18, 0.2, 0], [0.04, 0.3, 0], [-0.08, 0.18, 0], [0.02, 0.04, 0], [0.12, -0.12, 0], [0.05, -0.32, 0], [-0.18, -0.42, 0]], 0.065),
+    sukun: () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.07, 14, 40), markMat)); return g; },
+    shadda: () => stroke([[-0.36, 0.14, 0], [-0.26, -0.12, 0], [-0.1, 0.06, 0], [0.02, -0.12, 0], [0.16, 0.06, 0], [0.3, -0.1, 0], [0.38, 0.16, 0]], 0.06),
+    tanwin: () => { const g = new THREE.Group(); const a = stroke([[-0.3, -0.1, 0], [0.3, 0.1, 0]], 0.065), b = stroke([[-0.3, -0.1, 0], [0.3, 0.1, 0]], 0.065); a.position.y = 0.12; b.position.y = -0.12; g.add(a, b); return g; },
+  };
+  const kinds = ['fatha', 'kasra', 'damma', 'sukun', 'shadda', 'tanwin', 'fatha', 'damma', 'sukun', 'shadda', 'kasra', 'fatha', 'damma', 'tanwin'];
+  const marks = kinds.map((k, i) => { const m = makers[k](); m.userData = { k, i, ph: i * 2.399, sp: 0.18 + (i % 5) * 0.035, r: 2.4 + (i % 4) * 0.35, tilt: (i % 7 - 3) * 0.16, s: 0.8 + (i % 3) * 0.18 }; scene.add(m); return m; });
+
+  // --- the ring with its camera
+  const ring = new THREE.Group(); scene.add(ring);
+  const metal = new THREE.MeshPhysicalMaterial({ color: 0xc9d3f0, metalness: 1, roughness: 0.22, clearcoat: 0.6, envMapIntensity: 1.4 });
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.16, 32, 120), metal); ring.add(band);
+  const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.42, 48), new THREE.MeshPhysicalMaterial({ color: 0x1b2550, metalness: 0.6, roughness: 0.3, clearcoat: 1 }));
+  pod.position.set(0, 1.18, 0); ring.add(pod);
+  const lens = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x0b1030, metalness: 0.2, roughness: 0.05, clearcoat: 1, emissive: 0x6c93ff, emissiveIntensity: 0.9 }));
+  lens.position.set(0, 1.4, 0); ring.add(lens);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.025, 10, 60), new THREE.MeshBasicMaterial({ color: 0xffb547 }));
+  halo.rotation.x = Math.PI / 2; halo.position.set(0, 1.4, 0); ring.add(halo);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0x6c93ff, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(1.1, 3.2, 48, 1, true), beamMat); beam.position.set(0, 3.0, 0); beam.rotation.x = Math.PI; ring.add(beam);
+  ring.scale.setScalar(0.001);
+
+  // --- dust: particles of reading
+  const N = 900, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 30; pos[i * 3 + 1] = (Math.random() - .5) * 18; pos[i * 3 + 2] = (Math.random() - .5) * 20 - 4; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0x9fb6ff, size: 0.035, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(dust);
+
+  // --- scenes: where each actor should be on each slide
+  const S = {
+    cover:   { cell: [-2.3, 0, 0, 1.0], marks: 'orbit', ring: 0, cam: [0, 0, 9] },
+    marks:   { cell: [-4.2, 2.2, -3, 0.5], marks: 'line', ring: 0, cam: [0, 0, 9] },
+    fade:    { cell: [-4.6, 2.4, -4, 0.5], marks: 'scatter', ring: 0, cam: [0, 0, 10] },
+    system:  { cell: [-4.4, 2.6, -5, 0.55], marks: 'orbit', ring: 0, cam: [0, -0.4, 10] },
+    ring:    { cell: [-9, 0, -8, 0.4], marks: 'hidden', ring: 1, ringAt: [-2.6, -0.2, 0], cam: [0, 0, 9] },
+    listen:  { cell: [-4.4, 2.2, -4, 0.55], marks: 'wave', ring: 0, cam: [0, 0, 9.5] },
+    numbers: { cell: [-10, 3, -10, 0.6], marks: 'hidden', ring: 0, cam: [0, 0, 10] },
+    ladder:  { cell: [-4.2, 2.0, -4, 0.5], marks: 'ladder', ring: 0, cam: [0, 0, 9.5] },
+    plan:    { cell: [0.4, -3.4, -4, 0.6], marks: 'drift', ring: 0, cam: [0, 0, 9.5] },
+    demo:    { cell: [0, -4.2, -6, 0.6], marks: 'hidden', ring: 0, cam: [0, 0, 10] },
+    rules:   { cell: [0, 0, -12, 1.0], marks: 'hidden', ring: 0, cam: [0, 0, 10] },
+  };
+  let target = S.cover, mode = 'orbit', modeT = 0;
+  setScene = name => { target = S[name] || S.cover; mode = target.marks; modeT = 0; };
+
+  function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const narrow = w < 760; cam.position.z = narrow ? 13 : 9; }
+  addEventListener('resize', resize); resize();
+
+  const v = new THREE.Vector3(); let t = 0, last = performance.now(), mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; const sp = reduce ? 0.15 : 1; t += dt * sp; modeT += dt;
+    const k = 1 - Math.pow(0.0015, dt);   // smooth approach
+    const narrow = innerWidth < 760;
+    const c = target.cell; const cx = narrow ? 0 : c[0], cy = narrow ? c[1] * 0.4 + 1.6 : c[1];
+    cell.position.lerp(v.set(cx, cy, c[2]), k); cell.scale.lerp(v.setScalar(c[3]), k);
+    cell.rotation.y += dt * 0.12 * sp; cell.rotation.x = Math.sin(t * 0.2) * 0.15; core.rotation.y -= dt * 0.18 * sp;
+    const rs = target.ring; ring.scale.lerp(v.setScalar(Math.max(0.001, rs)), k * 0.8);
+    const ra = target.ringAt || [-2.6, -0.2, 0]; ring.position.lerp(v.set(narrow ? 0 : ra[0], narrow ? 2.2 : ra[1], rs ? ra[2] : -3), k);
+    ring.rotation.set(0.55 + Math.sin(t * 0.5) * 0.08, t * 0.35, 0.25 + Math.sin(t * 0.3) * 0.1);
+    beamMat.opacity = 0.09 + 0.05 * (0.5 + 0.5 * Math.sin(t * 2.2)); halo.scale.setScalar(1 + 0.12 * Math.sin(t * 3));
+
+    marks.forEach((m, i) => {
+      const u = m.userData; let x, y, z, s = u.s, op = 1;
+      if (mode === 'orbit') { const a = u.ph + t * u.sp; x = cell.position.x + Math.cos(a) * u.r * cell.scale.x * 1.15; y = cell.position.y + Math.sin(a * 1.3) * 0.9 + u.tilt * 2; z = cell.position.z + Math.sin(a) * u.r * 0.9; }
+      else if (mode === 'line') { const col = i % 7, row = Math.floor(i / 7); x = -4.6 + col * 1.25 - (narrow ? 0 : 0); y = (row ? -2.6 : 2.7) + Math.sin(t * 1.4 + i) * 0.08; z = 0.5; s = u.s * 0.9; if (narrow) { x *= 0.45; y = row ? -4.2 : 4.0; } }
+      else if (mode === 'scatter') { const a = u.ph; const r = 3.5 + modeT * 1.6; x = Math.cos(a) * r; y = Math.sin(a * 1.7) * r * 0.5 - modeT * 0.5; z = -modeT * 1.2; op = Math.max(0, 1 - modeT / 3.2); }
+      else if (mode === 'wave') { x = -1.2 + (i - kinds.length / 2) * 0.62; y = -3.0 + Math.sin(t * 2.2 + i * 0.7) * 0.45; z = -1; s = u.s * 0.6; if (narrow) { x *= 0.5; y = -4.6; } }
+      else if (mode === 'ladder') { const lvl = Math.min(3, Math.floor(modeT / 0.9)); const col = i % 4; x = 4.5 - col * 3.1; y = -2.7 + (i < 4 ? 0 : -0.7) + Math.sin(t + i) * 0.06; z = 0; op = col < lvl ? 0.08 : 1; s = u.s * 0.7; if (narrow) { x *= 0.4; y -= 1.5; } }
+      else if (mode === 'drift') { x = Math.cos(u.ph) * (6 + (i % 3)); y = Math.sin(u.ph * 1.3) * 3.5 + Math.sin(t * 0.3 + i) * 0.3; z = -6 - (i % 4); s = u.s * 0.8; op = 0.6; }
+      else { x = m.position.x; y = m.position.y; z = -12; op = 0; }
+      m.position.lerp(v.set(x, y, z), k * (mode === 'scatter' ? 0.5 : 1));
+      m.scale.lerp(v.setScalar(s), k);
+      m.rotation.set(Math.sin(t * 0.7 + i) * 0.5 + (u.k === 'kasra' ? Math.PI : 0) * 0, t * 0.5 + i, u.tilt + Math.sin(t * 0.4 + i) * 0.3);
+      m.userData.op = (m.userData.op ?? 1) + (op - (m.userData.op ?? 1)) * k;
+    });
+    const avgOp = marks.reduce((a, m) => a + m.userData.op, 0) / marks.length; markMat.opacity = Math.min(1, avgOp * 1.05);
+    marks.forEach(m => { m.visible = m.userData.op > 0.2; });
+
+    dust.rotation.y = t * 0.01; dust.position.y = Math.sin(t * 0.1) * 0.3;
+    const tc = target.cam; cam.position.x += ((tc[0] + mx * 0.6) - cam.position.x) * k; cam.position.y += ((tc[1] - my * 0.4) - cam.position.y) * k;
+    cam.lookAt(0, 0, 0);
+    renderer.render(scene, cam);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+show(readHash());
+</script>

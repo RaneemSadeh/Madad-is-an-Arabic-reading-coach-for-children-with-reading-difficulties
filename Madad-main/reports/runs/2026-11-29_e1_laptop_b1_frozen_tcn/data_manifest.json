@@ -1,0 +1,14 @@
+{
+  "train_manifests": [
+    "data/manifests/cv_train.jsonl"
+  ],
+  "dev_manifest": "data/manifests/cv_dev.jsonl",
+  "filters": {
+    "max_duration": 12.0
+  },
+  "n_train": 44095,
+  "n_dev": 800,
+  "train_speakers": 476,
+  "dev_speakers": 58,
+  "train_hours": 50.94
+}

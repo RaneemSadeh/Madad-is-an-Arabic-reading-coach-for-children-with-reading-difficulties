@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="madad.css">
+<style>
+:root { --w: 1400px; --h: 880px; }
+.step { position:absolute; width:600px; height:118px; border-radius:26px; padding:18px 26px; display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(160deg, rgba(255,255,255,.96), rgba(236,239,255,.82)); box-shadow:0 22px 44px rgba(45,54,201,.13), inset 0 1px 0 #fff; }
+.step .lv { display:flex; align-items:center; gap:14px; }
+.step .lv i { font-style:normal; width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:18px;
+  background:radial-gradient(circle at 35% 30%, #dfe4ff, #8ea0ff 30%, #4f5bff 70%); box-shadow:0 8px 16px rgba(79,91,255,.35); }
+.step .lv b { display:block; font-size:17px; font-weight:600; } .step .lv small { display:block; font-size:15px; color:var(--ai2); direction:rtl; text-align:left; font-weight:400; }
+.step .txt { font-size:27px; font-weight:500; direction:rtl; white-space:nowrap; }
+.step .lv > div { width:150px; }
+.rule { position:absolute; left:900px; width:440px; display:flex; gap:16px; align-items:flex-start; }
+.rule h4 { font-size:18px; font-weight:600; } .rule p { font-size:14.5px; color:var(--ink2); line-height:1.45; margin-top:4px; font-weight:300; }
+.days { display:flex; gap:8px; margin-top:10px; }
+.days span { padding:6px 12px; border-radius:12px; background:#fff; box-shadow:0 4px 10px rgba(45,54,201,.10); font-size:14px; font-weight:600; color:var(--ai2); }
+</style></head><body><div class="stage">
+<div class="kicker">The adaptive coach</div>
+<div class="title">Tashkeel fades <b>word by word</b>, not all at once</div>
+<div class="sub">Each word climbs its own ladder. Marks come off only after the child shows mastery, and come back after a mistake.</div>
+<svg class="layer" viewBox="0 0 1400 880"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#19b48a"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff6b4a"/></marker></defs>
+ <ellipse cx="380" cy="845" rx="380" ry="26" fill="#dfe4ff" opacity=".7"/>
+ <g fill="none" stroke-width="2.5" stroke-linecap="round">
+  <path d="M600 690 C 640 660, 660 640, 690 668" stroke="#19b48a" marker-end="url(#a)" opacity="0"/>
+  <path d="M232 330 C 170 360, 160 420, 176 452" stroke="#ff6b4a" stroke-dasharray="3 7" marker-end="url(#b)"/>
+ </g>
+ <text x="40" y="378" font-family="Readex Pro" font-size="13" fill="#ff6b4a" font-weight="600">mistake:</text><text x="40" y="396" font-family="Readex Pro" font-size="13" fill="#ff6b4a" font-weight="600">one step</text><text x="40" y="414" font-family="Readex Pro" font-size="13" fill="#ff6b4a" font-weight="600">back</text>
+</svg>
+<div class="step" style="left:60px;top:690px"><div class="lv"><i>1</i><div><b>Full tashkeel</b><small>تشكيل كامل</small></div></div><div class="txt">ذَهَبَتْ سَلْمَى إِلَى الْحَدِيقَةِ</div></div>
+<div class="step" style="left:120px;top:550px"><div class="lv"><i>2</i><div><b>Hard spots only</b><small>المواضع الصعبة</small></div></div><div class="txt">ذهبَتْ سلمى إلى الحَدِيقةِ</div></div>
+<div class="step" style="left:180px;top:410px"><div class="lv"><i>3</i><div><b>Meaning marks only</b><small>ما يميّز المعنى</small></div></div><div class="txt">ذهبتْ سلمى إلى الحديقةِ</div></div>
+<div class="step" style="left:240px;top:270px"><div class="lv"><i>4</i><div><b>No tashkeel</b><small>بدون تشكيل</small></div></div><div class="txt">ذهبت سلمى إلى الحديقة</div></div>
+
+<div class="rule" style="top:250px"><div class="icon ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><div><h4>Up one step</h4><p>The word is read correctly on 3 different days.</p></div></div>
+<div class="rule" style="top:350px"><div class="icon kid"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div><div><h4>Down one step</h4><p>A mistake on that word brings its marks back.</p></div></div>
+<div class="rule" style="top:450px"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><h4>Spaced review</h4><p>Hard words come back after</p><div class="days"><span>1 day</span><span>3</span><span>7</span><span>14</span></div></div></div>
+<div class="rule" style="top:580px"><div class="icon ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/></svg></div><div><h4>Referral only on evidence</h4><p>A specialist check is suggested only when progress stays slow across the average of the last two measurements.</p></div></div>
+<div class="card" style="left:900px;top:710px;width:440px;padding:18px 22px;display:flex;align-items:center;gap:18px"><div class="num" style="font-size:52px;color:var(--ok)">93%</div><div style="font-size:14px;color:var(--ink2);line-height:1.45;font-weight:300">of coaching decisions were right for simulated children over 8 weeks. A design check, not a result on real children.</div></div>
+</div></body></html>

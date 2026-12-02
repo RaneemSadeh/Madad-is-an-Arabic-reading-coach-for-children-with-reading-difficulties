@@ -1,0 +1,40 @@
+/* Madad diagram design system: soft daylight canvas, glass cards, one indigo "AI" orb family, coral for the child, mint for "correct". */
+@import url("../../animation/fonts_local.css");
+@font-face { font-family: "NotoAr"; src: url("NotoSansArabic-400.ttf"); font-weight: 400; }
+@font-face { font-family: "NotoAr"; src: url("NotoSansArabic-700.ttf"); font-weight: 700; }
+:root {
+  --ink: #1e2140; --ink2: #555b7e; --ink3: #8b90ad; --line: #cfd5ee;
+  --ai1: #8ea0ff; --ai2: #4f5bff; --ai3: #2d36c9;          /* AI / system */
+  --kid1: #ffb199; --kid2: #ff6b4a;                         /* child / alerts */
+  --ok: #19b48a; --ok2: #c9f5e8; --sun: #ffc93c; --lav: #efeaff;
+  --card: rgba(255,255,255,.78);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; }
+body { font-family: "Readex Pro", "NotoAr", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.stage { position: relative; width: var(--w); height: var(--h); overflow: hidden;
+  background: radial-gradient(900px 600px at 85% 0%, #ffe9e0 0%, rgba(255,233,224,0) 60%),
+              radial-gradient(900px 700px at 0% 100%, #e3e8ff 0%, rgba(227,232,255,0) 60%), #f7f8fd; }
+svg.layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ar { direction: rtl; font-family: "Readex Pro", "NotoAr", sans-serif; }
+.kicker { position: absolute; left: 70px; top: 52px; font-size: 14px; font-weight: 600; letter-spacing: .24em; color: var(--ai2); text-transform: uppercase; }
+.title { position: absolute; left: 70px; top: 78px; font-size: 40px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+.title b { color: var(--kid2); font-weight: 600; }
+.sub { position: absolute; left: 70px; top: 132px; font-size: 18px; color: var(--ink2); font-weight: 300; }
+.card { position: absolute; border-radius: 22px; background: var(--card); backdrop-filter: blur(8px);
+  box-shadow: 0 18px 40px rgba(45,54,201,.10), 0 2px 6px rgba(45,54,201,.06), inset 0 1px 0 #fff; padding: 18px 20px; }
+.card h4 { font-size: 18px; font-weight: 600; }
+.card p { font-size: 14px; color: var(--ink2); line-height: 1.45; margin-top: 6px; font-weight: 300; }
+.pill { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #fff; box-shadow: 0 4px 12px rgba(45,54,201,.10); color: var(--ai2); }
+.pill.kid { color: var(--kid2); } .pill.ok { color: var(--ok); }
+.orb { position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center;
+  background: radial-gradient(circle at 34% 28%, #dfe4ff 0%, var(--ai1) 26%, var(--ai2) 58%, var(--ai3) 100%);
+  box-shadow: 0 30px 60px rgba(79,91,255,.35), inset -14px -18px 36px rgba(20,24,120,.35), inset 10px 12px 26px rgba(255,255,255,.35); }
+.orb.kid { background: radial-gradient(circle at 34% 28%, #fff0ea 0%, var(--kid1) 28%, var(--kid2) 62%, #d9472b 100%); box-shadow: 0 26px 50px rgba(255,107,74,.35), inset -12px -16px 30px rgba(140,30,10,.3), inset 10px 12px 24px rgba(255,255,255,.4); }
+.orb.ok { background: radial-gradient(circle at 34% 28%, #e9fff7 0%, #6fe0be 28%, var(--ok) 62%, #0f8a69 100%); box-shadow: 0 26px 50px rgba(25,180,138,.3), inset -12px -16px 30px rgba(0,80,60,.3), inset 10px 12px 24px rgba(255,255,255,.4); }
+.icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, var(--ai1), var(--ai2)); box-shadow: 0 8px 18px rgba(79,91,255,.35); }
+.icon.kid { background: linear-gradient(150deg, var(--kid1), var(--kid2)); box-shadow: 0 8px 18px rgba(255,107,74,.35); }
+.icon.ok { background: linear-gradient(150deg, #6fe0be, var(--ok)); box-shadow: 0 8px 18px rgba(25,180,138,.35); }
+.icon svg { width: 24px; height: 24px; }
+.foot { position: absolute; left: 70px; bottom: 34px; font-size: 13px; color: var(--ink3); font-weight: 300; }
+.num { font-weight: 300; letter-spacing: -.03em; }

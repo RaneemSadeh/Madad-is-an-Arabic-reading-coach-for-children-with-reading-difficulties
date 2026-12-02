@@ -1,0 +1,26 @@
+# Dialect realisations accepted in `fluency` mode (brief §7 E3).
+# Keys and values are model phone symbols (IqraEval inventory + Haraka extensions).
+# Haraka extension symbols (not in IqraEval's 68): G = /g/ (gaf), J = /ʒ/.
+# A model trained only on IqraEval labels has no G/J class, so we also list the
+# nearest IqraEval symbols it is likely to emit. Every entry marked `empirical`
+# must be confirmed on dev_volunteer/correct_dialect before it is trusted.
+#
+# Rule: SHORT VOWELS ARE NEVER EXCUSED. The tashkeel is the reference.
+# Geminates inherit the variants of their base consonant (qq -> GG, <<, ...).
+
+consonants:
+  q:   {variants: ["<", "G", "g"], note: "ق -> hamza (Levantine/Egyptian urban), /g/ (Gulf, Bedouin, Upper Egypt); g(غ) = nearest IqraEval symbol to /g/ (empirical)"}
+  "^": {variants: ["t", "s"],      note: "ث -> t / s"}
+  "*": {variants: ["d", "z"],      note: "ذ -> d / z"}
+  Z:   {variants: ["D", "z"],      note: "ظ -> dˤ / zˤ (z = nearest IqraEval symbol for zˤ, empirical)"}
+  j:   {variants: ["J", "G", "y"], note: "ج -> ʒ (Levantine), g (Egyptian), y (Gulf/Kuwaiti in some words; empirical)"}
+  k:   {variants: [],              note: "Gulf ch (ك->tʃ) only in some words; not accepted by default"}
+
+# Per-dialect sets (the intake form's home dialect chooses the set).
+dialects:
+  gulf:      {q: ["G", "g"], "^": ["t"], "*": ["d"], Z: ["D"], j: ["y", "J"]}
+  levantine: {q: ["<"], "^": ["t", "s"], "*": ["d", "z"], Z: ["D", "z"], j: ["J"]}
+  egyptian:  {q: ["<"], "^": ["t", "s"], "*": ["d", "z"], Z: ["D", "z"], j: ["G", "g"]}
+  other:     {}
+
+# Word-level vowel patterns (imala etc.) are NOT accepted: no evidence base yet.

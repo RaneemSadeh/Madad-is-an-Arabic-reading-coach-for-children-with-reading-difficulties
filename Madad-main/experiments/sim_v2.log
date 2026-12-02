@@ -1,0 +1,26 @@
+good ratio done
+good bkt done
+weak ratio done
+weak bkt done
+no_dialect ratio done
+no_dialect bkt done
+| detector | mastery | rule | sara | omar | layan | yousef | maryam | mean correct |
+|---|---|---|---|---|---|---|---|---|
+| good | ratio | one | 96% | 98% | 70% | 96% | 98% | 91.4% |
+| good | ratio | two | 100% | 98% | 49% | 96% | 98% | 88.0% |
+| good | ratio | avg2 | 99% | 98% | 76% | 96% | 98% | 93.3% |
+| good | bkt | one | 97% | 98% | 70% | 95% | 98% | 91.7% |
+| good | bkt | two | 100% | 98% | 50% | 95% | 98% | 88.1% |
+| good | bkt | avg2 | 100% | 98% | 73% | 95% | 98% | 92.8% |
+| weak | ratio | one | 71% | 89% | 74% | 35% | 97% | 73.3% |
+| weak | ratio | two | 85% | 95% | 52% | 35% | 97% | 72.7% |
+| weak | ratio | avg2 | 76% | 92% | 80% | 35% | 97% | 75.9% |
+| weak | bkt | one | 67% | 89% | 76% | 31% | 97% | 71.9% |
+| weak | bkt | two | 83% | 96% | 61% | 31% | 97% | 73.5% |
+| weak | bkt | avg2 | 72% | 92% | 82% | 31% | 97% | 74.6% |
+| no_dialect | ratio | one | 92% | 98% | 77% | 1% | 97% | 72.9% |
+| no_dialect | ratio | two | 97% | 98% | 56% | 1% | 97% | 69.8% |
+| no_dialect | ratio | avg2 | 96% | 98% | 80% | 1% | 97% | 74.3% |
+| no_dialect | bkt | one | 96% | 96% | 73% | 1% | 96% | 72.5% |
+| no_dialect | bkt | two | 99% | 96% | 54% | 1% | 96% | 69.3% |
+| no_dialect | bkt | avg2 | 98% | 96% | 77% | 1% | 96% | 73.7% |

@@ -1,0 +1,222 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts_local.css">
+<style>
+@font-face{font-family:"NotoAr";src:url("NotoSansArabic-400.ttf");font-weight:400}
+@font-face{font-family:"NotoAr";src:url("NotoSansArabic-700.ttf");font-weight:700}
+@font-face{font-family:"JBM";src:local("JetBrains Mono"),local("JetBrainsMono-Regular");font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:"Readex Pro",sans-serif;background:transparent}
+.ar{font-family:"NotoAr";direction:rtl}
+.kid{font-family:"Baloo Bhaijaan 2";direction:rtl}
+#root{position:absolute;inset:0}
+/* ---------- code section ---------- */
+.dark{background:radial-gradient(1200px 800px at 75% 40%,#1f2a6b 0%,#121738 55%,#0b0f26 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,140,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.07) 1px,transparent 1px);background-size:60px 60px}
+.ed{position:absolute;left:90px;top:250px;width:900px;height:700px;border-radius:22px;background:rgba(14,18,44,.92);border:1px solid rgba(140,160,255,.25);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 60px rgba(79,91,255,.25);overflow:hidden;transform-origin:0 50%}
+.ed .bar{height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
+.ed .bar i{width:13px;height:13px;border-radius:50%}
+.ed .bar span{margin-left:16px;font:500 17px "JBM",monospace;color:#9aa6e8}
+.ed pre{font:400 24px/1.75 "JBM",monospace;color:#d7dcff;padding:22px 26px;white-space:pre}
+.ed pre .ln{color:#4a5390;display:inline-block;width:40px}
+.k{color:#ff8fb8}.s{color:#9ef0c4}.c{color:#6f7bb8;font-style:italic}.n{color:#ffcf7a}.f{color:#8fb4ff}.hl{background:rgba(124,255,178,.10);box-shadow:inset 3px 0 0 #7CFFB2;display:inline-block;width:100%}
+.cur{display:inline-block;width:11px;height:22px;background:#7CFFB2;vertical-align:-4px}
+.vis{position:absolute;left:1060px;top:240px;width:780px;height:720px}
+.beatlab{position:absolute;left:90px;top:70px;color:#fff}
+.beatlab .k1{font:600 16px "Readex Pro";letter-spacing:.28em;color:#7CFFB2}
+.beatlab .t1{font:600 46px "Readex Pro";margin-top:6px}
+.beatlab .a1{font:700 32px "NotoAr";color:#ffb199;direction:rtl;text-align:left;margin-top:-4px}
+.card{position:absolute;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(160,180,255,.25)}
+.chipw{display:inline-block;padding:6px 14px;border-radius:12px;font:600 18px "Readex Pro"}
+/* ---------- chapter overlay (transparent) ---------- */
+.chap{position:absolute;left:70px;bottom:80px;display:flex;align-items:center;gap:22px;padding:18px 34px 18px 20px;border-radius:26px;background:rgba(255,255,255,.95);box-shadow:0 20px 50px rgba(20,30,90,.35)}
+.chap .num{width:86px;height:86px;border-radius:22px;background:linear-gradient(150deg,#8ea0ff,#4f5bff);color:#fff;font:600 40px "Readex Pro";display:flex;align-items:center;justify-content:center}
+.chap .en{font:600 38px "Readex Pro";color:#1e2140}
+.chap .sub{font:400 21px "Readex Pro";color:#555b7e;margin-top:2px}
+.chap .arr{font:700 30px "NotoAr";color:#6b3a62;direction:rtl;text-align:left}
+.brand{position:absolute;top:44px;right:60px;display:flex;align-items:center;gap:14px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.brand b{font:700 54px "Baloo Bhaijaan 2";line-height:1}
+.brand span{font:600 18px "Readex Pro";letter-spacing:.24em}
+/* ---------- light end card ---------- */
+.light{background:radial-gradient(1000px 700px at 80% 20%,#fff1e6 0%,#fdf3e6 50%,#e3f7ef 100%)}
+.stat{position:absolute;width:390px;height:270px;border-radius:30px;background:rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(45,54,201,.12);padding:30px 30px}
+.stat b{display:block;font:300 74px "Readex Pro";letter-spacing:-.03em;color:#1e2140}
+.stat span{display:block;font:400 21px/1.4 "Readex Pro";color:#555b7e;margin-top:8px}
+.stat small{display:block;font:500 20px "NotoAr";color:#4f5bff;direction:rtl;text-align:left;margin-top:8px}
+</style></head><body><div id="root"></div>
+<script type="module">
+await document.fonts.load('600 20px "Readex Pro"'); await document.fonts.load('700 20px "NotoAr"'); await document.fonts.load('400 20px "NotoAr"'); await document.fonts.load('700 60px "Baloo Bhaijaan 2"'); await document.fonts.load('400 20px "JBM"'); await document.fonts.ready;
+const Q = new URLSearchParams(location.search); const MODE = Q.get('m') || 'code';
+const root = document.getElementById('root');
+const cl = x => Math.max(0, Math.min(1, x)); const ease = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function hlPy(line) {
+  const RE = /(#.*$)|("[^"]*"?|'[^']*'?)|\b(def|return|for|in|if|else|elif|import|from|class|self|None|and|or|not|float|int|max|min|abs|isinstance|enumerate|zip)\b|\b(\d+\.?\d*)\b|\b([a-z_][a-z0-9_]*)(?=\()/g;
+  let out = '', last = 0, m;
+  while ((m = RE.exec(line))) { out += esc(line.slice(last, m.index)); const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="${cls}">${esc(m[0])}</span>`; last = m.index + m[0].length; if (!m[0].length) RE.lastIndex++; }
+  return out + esc(line.slice(last));
+}
+
+// ======================================================================= CODE
+const BEATS = [
+  {file: 'e11_ring/pointer.py', k: '1', t: 'يرى الكلمة', e: 'SEE', hl: [3, 4, 7, 8], code:
+`def pick_box(words, tip):
+    for o in words:
+        d = distance(o.box, tip)
+    return nearest_above_finger
+
+def match_page(ocr_text, page_words):
+    for i, pw in enumerate(page_words):
+        s = similarity(ocr_text, pw)
+    return best_word`},
+  {file: 'e1_listen/gop.py', k: '2', t: 'يسمع الحركة', e: 'HEAR', hl: [2, 5, 6, 7], code:
+`def gop_forced(logp, canon, tau=4.0):
+    spans = forced_segments(logp, canon)
+    for (s, e), ph in zip(spans, canon):
+        seg = logp[s:e]
+        evidence = best_alt(seg) - score(seg, ph)
+        if evidence > tau:
+            flag(ph, best_alt)
+    return verdicts`},
+  {file: 'e9_adapt/scheduler.py', k: '3', t: 'يتكيّف مع الطفل', e: 'ADAPT', hl: [1, 2, 6, 7], code:
+`STREAK_TO_FADE = 3         # 3 good days
+INTERVALS = [1, 3, 7, 14]  # review
+
+def update(word, day, flagged):
+    if flagged: word.level -= 1
+    elif word.streak >= STREAK_TO_FADE:
+        word.level += 1    # less tashkeel
+    word.due = day + INTERVALS[word.i]`},
+];
+const B0 = 2.2, BL = 6.4;
+
+function visSee(p, el) {
+  const words = [['رَأَتْ', 560, 230], ['قِطَّةً', 390, 230], ['صَغِيرَةً', 200, 230], ['ذَهَبَتْ', 560, 360], ['سَلْمَى', 360, 360], ['إِلَى', 190, 360]];
+  let h = `<div class="card" style="left:0;top:40px;width:780px;height:470px;background:#f7f1e3;border:none;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)">`;
+  words.forEach(([w, x, y], i) => {
+    const o = cl((p - .1 - i * .05) / .06); const best = i == 1 && p > .5;
+    h += `<div class="kid" style="position:absolute;left:${x - 80}px;top:${y - 50}px;width:170px;text-align:center;font:700 54px 'Baloo Bhaijaan 2';color:#2b2b33">${w}</div>`;
+    h += `<div style="position:absolute;left:${x - 80}px;top:${y - 44}px;width:170px;height:90px;border-radius:10px;opacity:${best ? 1 : o * (p > .5 ? .25 : 1)};border:${best ? '5px solid #19b48a' : '2.5px dashed #4f5bff'};${best ? 'box-shadow:0 0 30px rgba(25,180,138,.6)' : ''}"></div>`;
+  });
+  const fy = 470 - 60 * eo(p / .3);
+  h += `<div style="position:absolute;left:385px;top:${fy + 20}px;width:120px;height:260px;border-radius:60px;background:linear-gradient(#f0b796,#e19c7a);transform:translateX(-50%)"></div>`;
+  h += `<div style="position:absolute;left:374px;top:${fy + 6}px;width:22px;height:22px;border-radius:50%;background:#ff6b4a;border:4px solid #fff;opacity:${cl((p - .3) / .05)}"></div></div>`;
+  const mk = back((p - .6) / .14);
+  h += `<div style="position:absolute;left:390px;top:560px;transform:translateX(-50%) scale(${Math.max(0, mk)});display:flex;align-items:center;gap:22px;padding:14px 30px;border-radius:24px;background:#7CFFB2;color:#0d2a1c">
+      <span class="kid" style="font:700 64px 'Baloo Bhaijaan 2'">قِطَّةً</span><span style="font:700 44px 'Readex Pro'">✓</span></div>`;
+  el.innerHTML = h;
+}
+function visHear(p, el) {
+  const ph = ['q', 'i', 'T', 'T', 'a', 't', 'a', 'n']; const ev = [.7, 1.1, 1.4, 6.2, .9, 1.2, .6, 1.3];
+  let h = `<div class="card" style="left:0;top:40px;width:780px;height:150px;padding:30px 26px;overflow:hidden"><svg width="730" height="90">`;
+  for (let i = 0; i < 120; i++) { const a = (Math.sin(i * .5) * .5 + .5) * (Math.sin(i * .13 + 1) * .5 + .5) * 70 + 4; const on = i / 120 < cl(p / .3); h += `<rect x="${i * 6.1}" y="${45 - a / 2}" width="3.6" height="${a}" rx="1.8" fill="${on ? '#8fb4ff' : '#323b74'}"/>`; }
+  h += `</svg></div><div class="card" style="left:0;top:220px;width:780px;height:460px;padding:24px 30px">
+    <div class="kid" style="font:700 54px 'Baloo Bhaijaan 2';color:#fff;text-align:right">قِطَّةً</div><svg width="720" height="360">`;
+  const base = 280, sc = 30, tau = 4;
+  h += `<line x1="0" y1="${base - tau * sc}" x2="720" y2="${base - tau * sc}" stroke="#ffcf7a" stroke-width="3" stroke-dasharray="10 10"/><text x="0" y="${base - tau * sc - 12}" fill="#ffcf7a" font-family="Readex Pro" font-size="24" font-weight="600">τ</text>`;
+  ph.forEach((x, i) => { const k = eo((p - .25 - i * .045) / .12); const v = ev[i] * k; const bad = i == 3 && p > .62;
+    h += `<rect x="${20 + i * 88}" y="${base - v * sc}" width="56" height="${v * sc}" rx="10" fill="${bad ? '#ff6b6b' : '#4f6bff'}" ${bad ? 'filter="drop-shadow(0 0 14px #ff6b6b)"' : ''}/>`;
+    h += `<rect x="${14 + i * 88}" y="${base + 14}" width="68" height="48" rx="12" fill="${bad ? '#ff6b6b' : 'rgba(124,255,178,.9)'}"/><text x="${48 + i * 88}" y="${base + 47}" text-anchor="middle" font-family="JBM" font-size="24" fill="#0d2a1c">${x}</text>`; });
+  h += `</svg></div>`;
+  const ak = back((p - .66) / .12);
+  h += `<div class="ar" style="position:absolute;left:440px;top:300px;transform:scale(${Math.max(0, ak)});transform-origin:0 0;padding:14px 26px;border-radius:18px;background:#ff6b6b;color:#fff;font:700 34px 'NotoAr';box-shadow:0 14px 34px rgba(255,107,107,.45)">الشدّة ناقصة</div>`;
+  el.innerHTML = h;
+}
+function visAdapt(p, el) {
+  const L = ['ذَهَبَتْ سَلْمَى إِلَى الْحَدِيقَةِ', 'ذهبَتْ سلمى إلى الحَدِيقةِ', 'ذهبتْ سلمى إلى الحديقةِ', 'ذهبت سلمى إلى الحديقة'];
+  const lv = Math.min(3, Math.floor(cl((p - .12) / .62) * 4));
+  let h = '';
+  L.forEach((s, i) => { const on = i == lv, done = i < lv; const y = 560 - i * 130, x = i * 50;
+    h += `<div class="card" style="left:${x}px;top:${y}px;width:620px;height:110px;padding:12px 26px;display:flex;align-items:center;gap:22px;${on ? 'background:rgba(124,255,178,.14);border-color:#7CFFB2;box-shadow:0 0 30px rgba(124,255,178,.25)' : ''};opacity:${done || on ? 1 : .35}">
+      <div style="font:600 30px 'Readex Pro';color:${on ? '#7CFFB2' : '#9aa6e8'};width:40px">${i + 1}</div>
+      <div class="kid" style="flex:1;font:700 44px 'Baloo Bhaijaan 2';color:#fff;text-align:right">${s}</div></div>`; });
+  const dd = cl((p - .12) / .62) * 4 % 1;
+  h += `<div style="position:absolute;left:0;top:40px;display:flex;gap:18px">`;
+  for (let d = 0; d < 3; d++) { const f = dd > (d + 1) / 3.6 || lv == 3; h += `<div style="width:76px;height:76px;border-radius:50%;border:4px solid #7CFFB2;background:${f ? '#7CFFB2' : 'transparent'};color:#0d2a1c;display:flex;align-items:center;justify-content:center;font:700 34px 'Readex Pro'">${f ? '✓' : ''}</div>`; }
+  h += `</div>`;
+  el.innerHTML = h;
+}
+const VIS = [visSee, visHear, visAdapt];
+
+function buildCode() {
+  root.className = 'dark'; root.innerHTML = `<div class="grid" id="gr"></div><div class="brand"><b>مَدَد</b><span>MADAD</span></div>
+  <div id="intro" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff"></div>
+  <div class="beatlab" id="bl"></div><div class="ed" id="ed"><div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffcf7a"></i><i style="background:#7CFFB2"></i><span id="fn"></span></div><pre id="pre"></pre></div>
+  <div class="vis" id="vis"></div><div id="outro" style="position:absolute;inset:0"></div>`;
+}
+function frameCode(t) {
+  const gr = document.getElementById('gr'); gr.style.transform = `translateY(${-(t * 12) % 60}px)`;
+  // intro
+  const ik = t < B0 ? 1 : 0; const intro = document.getElementById('intro');
+  const io = cl(t / .4) * (1 - cl((t - B0 + .5) / .5));
+  intro.style.opacity = io;
+  intro.innerHTML = `<div style="font:600 24px 'Readex Pro';letter-spacing:.5em;color:#7CFFB2;transform:translateY(${(1 - eo(t / .7)) * 30}px)">THE CODE</div>
+    <div class="ar" style="font:700 150px 'NotoAr';margin-top:6px;transform:scale(${.9 + .1 * eo(t / .9)})">داخل الكود</div>`;
+  intro.style.display = io > 0 ? 'flex' : 'none';
+  const bi = Math.floor((t - B0) / BL); const ed = document.getElementById('ed'), vis = document.getElementById('vis'), bl = document.getElementById('bl');
+  if (t < B0 || bi > 2) { ed.style.opacity = 0; vis.style.opacity = 0; bl.style.opacity = 0; }
+  else {
+    const lt = t - B0 - bi * BL, p = lt / BL, B = BEATS[bi];
+    const inK = eo(lt / .8), outK = ease((lt - BL + .55) / .55);
+    ed.style.opacity = inK * (1 - outK); vis.style.opacity = inK * (1 - outK); bl.style.opacity = inK * (1 - outK);
+    ed.style.transform = `perspective(1600px) translateX(${-120 * (1 - inK) - 80 * outK}px) rotateY(${14 * (1 - inK) + 6 - 3 * p}deg) scale(${.96 + .04 * inK})`;
+    vis.style.transform = `translateX(${120 * (1 - inK) + 80 * outK}px)`;
+    vis.style.filter = `blur(${outK * 8}px)`; ed.style.filter = `blur(${outK * 8}px)`;
+    bl.innerHTML = `<div style="display:flex;align-items:center;gap:22px"><div style="width:84px;height:84px;border-radius:24px;background:#7CFFB2;color:#0d2a1c;font:700 46px 'Readex Pro';display:flex;align-items:center;justify-content:center">${B.k}</div><div><div class="ar" style="font:700 64px 'NotoAr';line-height:1.1;text-align:left">${B.t}</div><div class="k1">${B.e}</div></div></div>`;
+    bl.style.transform = `translateY(${(1 - inK) * 20}px)`;
+    document.getElementById('fn').textContent = B.file;
+    const lines = B.code.split('\n'); const total = B.code.length; const shown = Math.floor(total * eo((lt - .4) / 3.0)); let acc = 0;
+    let html = '';
+    lines.forEach((ln, i) => { const rem = Math.max(0, Math.min(ln.length, shown - acc)); acc += ln.length + 1;
+      if (rem <= 0 && shown < acc - ln.length - 1) return;
+      const part = ln.slice(0, rem); const typing = rem < ln.length || (shown >= acc - 1 && shown < total && acc > shown);
+      const hl = B.hl.includes(i + 1) && lt > 3.6;
+      html += `<span class="${hl ? 'hl' : ''}"><span class="ln">${i + 1}</span>${hlPy(part)}${rem < ln.length && rem > 0 ? '<span class="cur"></span>' : ''}</span>\n`; });
+    document.getElementById('pre').innerHTML = html;
+    VIS[bi](cl((lt - .6) / (BL - 1.4)), vis);
+  }
+  // outro strip
+  const ot = t - (B0 + 3 * BL); const out = document.getElementById('outro');
+  if (ot > 0) { const k = eo(ot / .7);
+    out.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:60px;color:#fff;opacity:${k};direction:rtl">` +
+      ['يرى', 'يسمع', 'يتكيّف'].map((x, i) => `<div class="ar" style="font:700 120px 'NotoAr';transform:translateY(${(1 - eo((ot - i * .2) / .6)) * 60}px);opacity:${cl((ot - i * .2) / .4)};color:${['#7CFFB2', '#8fb4ff', '#ffb199'][i]}">${x}</div>` + (i < 2 ? `<div style="width:14px;height:14px;border-radius:50%;background:#4a5390;opacity:${cl((ot - i * .2) / .4)}"></div>` : '')).join('') + `</div>`;
+  } else out.innerHTML = '';
+}
+
+// ======================================================================= CHAPTER OVERLAY (transparent)
+function frameChap(t) {
+  const n = Q.get('n'), en = Q.get('en'), ar = Q.get('ar'), D = +Q.get('d') || 3;
+  const k = back(t / .7), o = 1 - ease((t - D + .5) / .5);
+  const pos = Q.get('pos'); const ps = pos === 'tr' ? 'left:auto;right:70px;bottom:auto;top:70px;' : pos === 'tl' ? 'bottom:auto;top:70px;' : '';
+  root.innerHTML = `<div class="chap" style="${ps}transform:translateX(${-60 * (1 - Math.min(1, k))}px) scale(${.92 + .08 * Math.min(1, k)});opacity:${cl(t / .3) * o}">
+    <div class="num">${n}</div><div><div class="arr" style="font-size:44px;color:#1e2140">${ar}</div><div class="sub" style="letter-spacing:.2em;font-weight:600;color:#4f5bff">${en}</div></div></div>`;
+}
+// ======================================================================= TITLE (opening, on top of the raw video)
+function frameTitle(t) {
+  const o = 1 - ease((t - 3.4) / .6);
+  root.innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(14,18,44,.72),rgba(14,18,44,.2) 70%);opacity:${o}"></div>
+   <div style="position:absolute;left:130px;top:340px;color:#fff;opacity:${o}">
+    <div class="kid" style="font:700 230px 'Baloo Bhaijaan 2';line-height:1;transform:translateY(${(1 - eo(t / .9)) * 40}px);opacity:${cl(t / .5)};display:inline-block">مَدَد</div>
+    <div class="ar" style="font:700 46px 'NotoAr';margin-top:6px;text-align:left;opacity:${cl((t - .6) / .5)}">يرى الكلمة · يسمع الحركة</div></div>`;
+}
+// ======================================================================= END CARD
+function frameEnd(t) {
+  root.className = 'light';
+  const S = [['13.1%', 'خطأ الأصوات'], ['1.5', 'إنذار لكل ١٠٠ كلمة'], ['95%', 'الشدّة المحذوفة']];
+  let h = `<div style="position:absolute;left:0;right:0;top:120px;text-align:center;opacity:${cl(t / .5)};transform:translateY(${(1 - eo(t / .8)) * 30}px)">
+    <div class="kid" style="font:700 190px 'Baloo Bhaijaan 2';color:#1e2140;line-height:1">مَدَد</div>
+    <div class="ar" style="font:700 40px 'NotoAr';color:#6b3a62;margin-top:6px">يرى الكلمة · يسمع الحركة · يساعد المختص</div></div>`;
+  h += `<div style="position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:40px;direction:rtl">`;
+  S.forEach((s, i) => { const k = eo((t - .6 - i * .18) / .6);
+    h += `<div style="width:420px;padding:34px 30px;border-radius:30px;background:rgba(255,255,255,.88);box-shadow:0 18px 40px rgba(45,54,201,.12);text-align:center;opacity:${k};transform:translateY(${(1 - k) * 50}px)"><div style="font:300 96px 'Readex Pro';color:#1e2140;letter-spacing:-.03em;line-height:1">${s[0]}</div><div class="ar" style="font:700 30px 'NotoAr';color:#4f5bff;margin-top:12px">${s[1]}</div></div>`; });
+  h += `</div><div style="position:absolute;left:0;right:0;bottom:80px;text-align:center;opacity:${cl((t - 1.8) / .6)}"><div style="font:500 26px 'JBM';color:#4f5bff">github.com/RaneemSadeh</div><div style="font:600 22px 'Readex Pro';color:#555b7e;margin-top:8px;letter-spacing:.12em">ADC26 · KUWAIT DYSLEXIA ASSOCIATION</div></div>`;
+  root.innerHTML = h;
+}
+
+const DURS = {code: B0 + 3 * BL + 2.6, chap: +Q.get('d') || 3, title: 4.0, end: 6};
+window.DUR = DURS[MODE];
+if (MODE === 'code') buildCode();
+window.frame = t => ({code: frameCode, chap: frameChap, title: frameTitle, end: frameEnd})[MODE](t);
+window.frame(0); document.title = 'ready';
+</script></body></html>

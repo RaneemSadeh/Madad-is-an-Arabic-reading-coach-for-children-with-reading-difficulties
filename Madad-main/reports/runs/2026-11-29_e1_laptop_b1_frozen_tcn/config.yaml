@@ -1,0 +1,24 @@
+﻿# Laptop run (RTX 3050 Laptop, 4 GB, fp16): same model and data as the Kaggle/Colab config,
+# 90-second batches to fit 4 GB (speed test: 100 s = 3.55 GB peak, 150 s spills to shared memory),
+# encoder_half + empty_cache_each_step: measured 0.6 s/step with mixed clip lengths (without: 5-7 s/step, shared-memory spill).
+name: laptop_b1_frozen_tcn
+encoder: data/models/facebook__wav2vec2-xls-r-300m
+head: tcn
+head_dim: 384
+layer_sum: true
+freeze: all
+train_manifests: [data/manifests/cv_train.jsonl]
+dev_manifest: data/manifests/cv_dev.jsonl
+filters: {max_duration: 12.0}
+head_lr: 1.0e-3
+max_steps: 12000
+warmup_steps: 600
+batch_seconds: 90
+eval_every: 3000
+max_dev_utts: 800
+workers: 4
+log_every: 50
+ckpt_every: 250
+seed: 0
+encoder_half: true
+empty_cache_each_step: true

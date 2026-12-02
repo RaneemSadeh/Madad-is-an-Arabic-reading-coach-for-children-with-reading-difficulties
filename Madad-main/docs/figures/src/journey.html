@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="madad.css">
+<style>
+:root { --w: 1400px; --h: 950px; }
+.lane { position:absolute; left:40px; right:40px; height:215px; border-radius:30px; }
+.lane .lab { position:absolute; left:26px; top:50%; transform:translateY(-50%); width:120px; }
+.lane .lab b { display:block; font-size:15px; letter-spacing:.2em; font-weight:600; }
+.lane .lab span { display:block; font-family:"Readex Pro"; font-size:20px; font-weight:600; margin-top:2px; direction:rtl; text-align:left; }
+.l1 { top:200px; background:linear-gradient(90deg, rgba(255,177,153,.28), rgba(255,177,153,.06)); } .l1 .lab b { color:var(--kid2); }
+.l2 { top:432px; background:linear-gradient(90deg, rgba(142,160,255,.28), rgba(142,160,255,.06)); } .l2 .lab b { color:var(--ai2); }
+.l3 { top:664px; background:linear-gradient(90deg, rgba(111,224,190,.30), rgba(111,224,190,.06)); } .l3 .lab b { color:var(--ok); }
+.step { position:absolute; width:196px; padding:14px 16px 16px; }
+.step .n { position:absolute; top:-14px; right:14px; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; font-size:14px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.step .icon { margin-bottom:10px; }
+.step h4 { font-size:16.5px; line-height:1.25; }
+.step p { font-size:13px; }
+.step .ex { margin-top:8px; font-size:22px; font-weight:600; direction:rtl; text-align:left; }
+</style></head><body><div class="stage">
+<div class="kicker">How Madad works</div>
+<div class="title">One reading moment, <b>from finger to plan</b></div>
+<div class="sub">What the child does, what the AI does, and what reaches the specialist, in order.</div>
+<div class="lane l1"><div class="lab"><b>CHILD</b><span>الطفل</span></div></div>
+<div class="lane l2"><div class="lab"><b>MADAD AI</b><span>مَدَد</span></div></div>
+<div class="lane l3"><div class="lab"><b>SPECIALIST</b><span>المختص</span></div></div>
+<svg class="layer" viewBox="0 0 1400 950"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8b90ad"/></marker></defs>
+<g fill="none" stroke="#a0a8d4" stroke-width="2.2" stroke-dasharray="1 7" stroke-linecap="round" marker-end="url(#a)">
+  <path d="M366 320 C 392 320, 372 540, 398 540"/>
+  <path d="M596 540 C 622 540, 612 320, 638 320"/>
+  <path d="M834 320 C 860 320, 842 540, 868 540"/>
+  <path d="M1064 540 C 1090 540, 1072 320, 1098 320"/>
+  <path d="M1196 412 C 1196 432, 1236 432, 1236 452"/>
+  <path d="M1236 640 C 1236 664, 1236 668, 1236 690"/>
+</g></svg>
+<div class="card step" style="left:170px;top:226px"><div class="n">1</div><div class="icon kid"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v6M12 10V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.5-1.6L9 16"/></svg></div><h4>Points at a word</h4><p>The ring sits on the reading finger.</p></div>
+<div class="card step" style="left:400px;top:456px"><div class="n">2</div><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6l1.5-2h5L16 6"/></svg></div><h4>Sees the word</h4><p>Ring camera + Arabic OCR; the page gives the full tashkeel.</p><div class="ex">قِطَّةً</div></div>
+<div class="card step" style="left:640px;top:226px"><div class="n">3</div><div class="icon kid"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div><h4>Reads it aloud</h4><p>The ring's microphone records it.</p><div class="ex" style="color:#ff6b4a">قِطَةً</div></div>
+<div class="card step" style="left:870px;top:456px"><div class="n">4</div><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg></div><h4>Hears every sound</h4><p>Checks each sound; accents are not errors.</p><div class="ex" style="font-size:16px;color:#ff6b4a">الشَّدَّة ناقصة</div></div>
+<div class="card step" style="left:1100px;top:226px"><div class="n">5</div><div class="icon ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div><h4>Tries again, gets it</h4><p>Instant, gentle feedback on the exact mark.</p></div>
+<div class="card step" style="left:1130px;top:456px;width:212px"><div class="n">6</div><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></div><h4>Coach adapts</h4><p>Tashkeel comes off mastered words; hard words come back for review.</p></div>
+<div class="card step" style="left:1130px;top:690px;width:212px"><div class="n">7</div><div class="icon ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/></svg></div><h4>Draft plan</h4><p>Up to 3 goals. The specialist edits, approves, decides.</p></div>
+<div class="card" style="left:190px;top:700px;width:880px;padding:20px 24px"><h4 style="font-size:17px">What the specialist sees</h4><p>Daily reading indicators per mark type: short vowels, sukun, shadda, long vowels, dots and similar sounds, plus which words lost their tashkeel this week. Indicators only, never a diagnosis.</p>
+ <div style="margin-top:12px;display:flex;gap:8px"><span class="pill ok">runs offline</span><span class="pill">no child data in training</span><span class="pill kid">the specialist decides</span></div></div>
+</div></body></html>

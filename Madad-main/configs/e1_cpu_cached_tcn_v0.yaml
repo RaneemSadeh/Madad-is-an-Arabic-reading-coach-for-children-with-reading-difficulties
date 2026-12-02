@@ -1,0 +1,19 @@
+# v0 for the submission: trained on the 4.7 h / 224 speakers cached so far (caching paused for the deadline).
+name: cpu_cached_tcn_v0
+features: xlsr300m_l15-18
+head: tcn
+head_dim: 384
+head_lr: 0.001
+train_manifests: [data/manifests/cv_train.jsonl]
+dev_manifest: data/manifests/cv_dev.jsonl
+filters: {max_duration: 12.0}
+max_dev_utts: 400
+max_steps: 2500
+warmup_steps: 300
+eval_every: 500
+checkpoint_every: 500
+batch_seconds: 200
+log_every: 50
+workers: 2
+threads: 4
+seed: 0

@@ -1,0 +1,360 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts_local.css">
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#fde8c4;font-family:"Readex Pro",sans-serif}
+#c{position:absolute;inset:0}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ar{direction:rtl;font-family:"Baloo Bhaijaan 2","Readex Pro",sans-serif}
+#brand{position:absolute;top:14px;right:34px;display:flex;align-items:center;gap:12px;color:#fff;text-shadow:0 2px 10px rgba(60,30,60,.45)}
+#brand b{font-family:"Baloo Bhaijaan 2";font-size:40px;line-height:1}
+#brand span{font-size:15px;letter-spacing:.24em;font-weight:600}
+#cap{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);padding:12px 26px;border-radius:16px;background:rgba(59,36,64,.78);color:#fff;font-size:28px;white-space:nowrap;backdrop-filter:blur(6px)}
+#cap small{display:block;text-align:center;font-family:"Readex Pro";font-size:14px;letter-spacing:.12em;opacity:.8;direction:ltr}
+#shot{position:absolute;top:22px;left:34px;color:#fff;font:600 13px "Readex Pro";letter-spacing:.2em;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+/* ring HUD */
+#hud{opacity:0}
+#hud .vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(10,20,30,.55) 100%)}
+#hud .corner{position:absolute;width:60px;height:60px;border:4px solid #7CFFB2}
+#hud .tl{top:60px;left:40px;border-right:none;border-bottom:none}#hud .tr{top:60px;right:40px;border-left:none;border-bottom:none}
+#hud .bl{bottom:40px;left:40px;border-right:none;border-top:none}#hud .br{bottom:40px;right:40px;border-left:none;border-top:none}
+#hud .live{position:absolute;top:78px;right:120px;color:#fff;font:600 18px "Readex Pro";display:flex;gap:10px;align-items:center;direction:rtl}
+#hud .live i{width:14px;height:14px;border-radius:50%;background:#ff4d4d;display:inline-block;box-shadow:0 0 12px #ff4d4d}
+#hud .chip{position:absolute;top:76px;left:120px;padding:8px 16px;border-radius:12px;background:rgba(10,30,40,.6);border:1.5px solid #7CFFB2;color:#dfffee;font-size:20px}
+.box{position:absolute;border:2px solid rgba(124,255,178,.55);border-radius:8px;transition:none}
+.box.lock{border:4px solid #7CFFB2;box-shadow:0 0 22px rgba(124,255,178,.8),inset 0 0 18px rgba(124,255,178,.25)}
+.box.bad{border-color:#ff5a5a;box-shadow:0 0 22px rgba(255,90,90,.8)}
+#tag{position:absolute;padding:6px 14px;border-radius:10px;background:#7CFFB2;color:#0d2a1c;font-size:30px;transform:translate(-50%,-100%);white-space:nowrap}
+#panel{position:absolute;right:70px;bottom:70px;width:430px;padding:20px 24px;border-radius:20px;background:rgba(12,24,34,.78);border:1.5px solid rgba(124,255,178,.6);color:#fff}
+#panel .row{display:flex;justify-content:space-between;align-items:center;direction:rtl;font-size:26px;margin:6px 0}
+#panel .lbl{font:500 15px "Readex Pro";color:#9fd9bd;direction:rtl}
+#wave{display:flex;gap:5px;align-items:center;height:46px;direction:ltr}
+#wave i{width:6px;border-radius:3px;background:#7CFFB2;display:block}
+.verdict{font-size:30px;font-weight:700}
+#end{opacity:0;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(255,140,120,.10),rgba(123,79,160,.62))}
+#end b{font-family:"Baloo Bhaijaan 2";font-size:150px;line-height:1}
+#end .en{font:700 30px "Readex Pro";letter-spacing:.4em;margin-top:6px}
+#end p{font-size:30px;margin-top:26px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div class="ov" id="hud">
+  <div class="vign"></div><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="live ar"><i></i>كاميرا الخاتم · مباشر</div>
+  <div class="chip ar">التشكيل ٣٠٪</div>
+  <div id="boxes"></div><div id="tag" class="ar"></div>
+  <div id="panel"><div class="lbl">الكلمة من الصفحة</div><div class="row ar"><span id="pw" style="font-size:40px">قِطَّةً</span></div>
+    <div class="lbl">الميكروفون</div><div class="row"><div id="wave"></div><span id="heard" class="ar" style="font-size:34px"></span></div>
+    <div class="row ar"><span id="verdict" class="verdict"></span><span id="icon"></span></div></div>
+</div>
+<div class="ov"><div id="shot"></div><div id="brand"><span>MADAD</span><b class="ar">مَدَد</b></div><div id="cap" class="ar"></div></div>
+<div class="ov" id="end"><b class="ar">مَدَد</b><div class="en">MADAD</div><p class="ar">يرى الكلمة · يسمع الحركة · يساعد المختص</p></div>
+<div class="ov" id="flash"></div>
+<script type="module">
+import * as THREE from 'three'; import {FBXLoader} from 'three/addons/loaders/FBXLoader.js'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import * as PG from './pages.js';
+const Q = new URLSearchParams(location.search); const MODE = Q.get('mode') || 'video';
+await document.fonts.load('700 100px "Baloo Bhaijaan 2"'); await document.fonts.load('500 100px "Baloo Bhaijaan 2"'); await document.fonts.load('600 20px "Readex Pro"'); await document.fonts.ready;
+
+const R = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
+R.setPixelRatio(1); R.setSize(1280, 720, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe6ff');
+const cam = new THREE.PerspectiveCamera(35, 1280 / 720, 1, 5000);
+const L = new FBXLoader(), T = new THREE.TextureLoader();
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------- room: bright, playful classroom corner ----------
+const TABLE_Y = 222, TABLE_NEAR = 64;
+scene.add(new THREE.HemisphereLight(0xeef8ff, 0xffe6c4, 1.55));
+const sunL = new THREE.DirectionalLight(0xfff2d8, 2.3); sunL.position.set(380, 760, 420); sunL.castShadow = true;
+sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, {left: -330, right: 330, top: 330, bottom: -330, near: 100, far: 2000}); sunL.shadow.bias = -0.0005; sunL.shadow.normalBias = 0.6; scene.add(sunL);
+const fill = new THREE.DirectionalLight(0xa9d8ff, .5); fill.position.set(-520, 320, 300); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffc6e0, .9); rim.position.set(-200, 420, -520); scene.add(rim);
+const mat = (c, r = .85) => new THREE.MeshStandardMaterial({color: c, roughness: r});
+const box = (w, h, d, c, x, y, z, sh = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y, z); m.castShadow = sh; m.receiveShadow = true; scene.add(m); return m; };
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), mat('#f3d2a2', .9)); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const rug = new THREE.Mesh(new THREE.CircleGeometry(330, 64), mat('#ffb4a2', 1)); rug.rotation.x = -Math.PI / 2; rug.position.set(0, .5, 120); rug.receiveShadow = true; scene.add(rug);
+const rug2 = new THREE.Mesh(new THREE.RingGeometry(250, 275, 64), mat('#ffe08a', 1)); rug2.rotation.x = -Math.PI / 2; rug2.position.set(0, .8, 120); scene.add(rug2);
+// walls: mint back wall, warm side wall
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(4000, 1800), mat('#a6ecd8', 1)); wall.position.set(0, 900, -420); wall.receiveShadow = true; scene.add(wall);
+const wall2 = new THREE.Mesh(new THREE.PlaneGeometry(2400, 1800), mat('#ffe394', 1)); wall2.rotation.y = Math.PI / 2; wall2.position.set(-760, 900, 600); wall2.receiveShadow = true; scene.add(wall2);
+// big window with sky, sun and clouds
+const skyC = document.createElement('canvas'); skyC.width = 512; skyC.height = 512; { const x = skyC.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#5cb8ff'); g.addColorStop(1, '#c9ecff'); x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  x.fillStyle = '#fff3b0'; x.beginPath(); x.arc(390, 120, 52, 0, 7); x.fill(); x.fillStyle = '#ffffff'; [[120, 170, 40], [160, 160, 52], [205, 172, 38], [300, 330, 34], [340, 318, 46], [382, 332, 32]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); });
+  x.fillStyle = '#7bd389'; x.beginPath(); x.ellipse(140, 520, 220, 90, 0, 0, 7); x.fill(); x.fillStyle = '#5cc275'; x.beginPath(); x.ellipse(420, 530, 220, 80, 0, 0, 7); x.fill(); }
+const skyT = new THREE.CanvasTexture(skyC); skyT.colorSpace = THREE.SRGBColorSpace;
+const win = new THREE.Mesh(new THREE.PlaneGeometry(420, 360), new THREE.MeshBasicMaterial({map: skyT})); win.position.set(250, 520, -418); scene.add(win);
+box(440, 14, 10, '#ffffff', 250, 340, -414); box(440, 14, 10, '#ffffff', 250, 700, -414); box(14, 374, 10, '#ffffff', 30, 520, -414); box(14, 374, 10, '#ffffff', 470, 520, -414); box(10, 360, 8, '#ffffff', 250, 520, -413); box(420, 8, 8, '#ffffff', 250, 520, -413);
+box(470, 10, 40, '#ffffff', 250, 334, -400);
+// bunting across the back wall
+['#ff6f91', '#ffc93c', '#4cc9f0', '#7bd389', '#b28cff', '#ff9f43', '#ff6f91', '#4cc9f0', '#ffc93c'].forEach((c, i) => { const t = new THREE.Mesh(new THREE.ConeGeometry(16, 34, 3), mat(c, .7)); t.rotation.z = Math.PI; t.position.set(-520 + i * 62, 760 - Math.sin(i / 8 * Math.PI) * 40, -410); scene.add(t); });
+// bookshelf with colourful books (left of the boy)
+box(220, 12, 70, '#ffffff', -430, 380, -380); box(220, 12, 70, '#ffffff', -430, 500, -380);
+['#ff6f91', '#4cc9f0', '#ffc93c', '#7bd389', '#b28cff', '#ff9f43', '#4a6cff', '#ff6f61'].forEach((c, i) => { box(20, 70 + (i % 3) * 12, 50, c, -520 + i * 24, 386 + (70 + (i % 3) * 12) / 2, -380); box(20, 60 + (i % 2) * 15, 50, c, -500 + ((i * 3) % 8) * 24, 506 + (60 + (i % 2) * 15) / 2, -380); });
+// plant
+const pot = new THREE.Mesh(new THREE.CylinderGeometry(34, 26, 60, 28), mat('#ff8a65', .6)); pot.position.set(520, 30, -260); pot.castShadow = true; scene.add(pot);
+[[0, 110, 0, 50], [-30, 90, 20, 38], [32, 95, -12, 40], [10, 150, 10, 34]].forEach(([x, y, z, r]) => { const l = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), mat('#58c27d', .8)); l.position.set(520 + x, y, -260 + z); l.castShadow = true; scene.add(l); });
+// the attached wooden table, re-tinted lighter; long side along x, near edge in front of the boy's belly
+const tbl = (await new GLTFLoader().loadAsync('models/table/wood_table.glb')).scene;
+tbl.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; const m = n.material; m.color = new THREE.Color(1.35, 1.15, .95); m.emissive = new THREE.Color('#ffd2a0'); m.emissiveMap = m.map; m.emissiveIntensity = .3; m.roughness = .65; } });
+{ const b0 = new THREE.Box3().setFromObject(tbl), sz = b0.getSize(V(0, 0, 0)), c0 = b0.getCenter(V(0, 0, 0));
+  const piv = new THREE.Group(); tbl.position.set(-c0.x, -b0.min.y, -c0.z); piv.add(tbl); piv.rotation.y = Math.PI / 2;
+  piv.scale.set(230 / sz.x, TABLE_Y / sz.y, 560 / sz.z);   // model axes: z = length, x = depth
+  piv.position.set(0, 0, TABLE_NEAR + 115); scene.add(piv); }
+// small things on the table: a stack of picture books and an apple
+[['#4cc9f0', 0], ['#ffc93c', 9], ['#ff6f91', 18]].forEach(([c, y], i) => { const bk = box(70, 9, 52, c, 215, TABLE_Y + 4.5 + y, 245); bk.rotation.y = .25 - i * .18; });
+const apple = new THREE.Mesh(new THREE.SphereGeometry(13, 24, 18), new THREE.MeshStandardMaterial({color: '#ff4d4d', roughness: .35})); apple.position.set(-200, TABLE_Y + 12, 240); apple.castShadow = true; scene.add(apple);
+const stem = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 8, 6), mat('#6b4423')); stem.position.set(-200, TABLE_Y + 27, 240); scene.add(stem);
+const leaf = new THREE.Mesh(new THREE.SphereGeometry(5, 10, 6), mat('#58c27d')); leaf.scale.set(1.4, .4, .8); leaf.position.set(-195, TABLE_Y + 29, 240); scene.add(leaf);
+
+// ---------- book (attached model, Arabic pages, page turned by hand) ----------
+const cv = () => { const c = document.createElement('canvas'); c.width = PG.W; c.height = PG.H; return c; };
+const cA = cv(), cB = cv(), cF = cv(); PG.drawSpreadA(cA); const RECTS = PG.drawSpreadB(cB); PG.drawFront(cF);
+const tx = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const texBy = {Texture_DoubleSpread_Wide: tx(cA), Texture_Opening_Wide: tx(cB), Texture_Front: tx(cF)};
+const bookFbx = await L.loadAsync('models/a72c510b-1973_vintage_dinosaurs_exploring_earth_book/source/booktest.fbx');
+let sk; bookFbx.traverse(n => { if (n.isSkinnedMesh) sk = n; });
+const bg = sk.geometry.clone(); bg.deleteAttribute('skinIndex'); bg.deleteAttribute('skinWeight');
+const P0 = bg.attributes.position.array.slice();
+const bookMats = [].concat(sk.material).map(m => new THREE.MeshStandardMaterial({map: texBy[m.name], roughness: .92, side: THREE.DoubleSide}));
+const book = new THREE.Mesh(bg, bookMats); book.castShadow = true; book.receiveShadow = true;
+const bookG = new THREE.Group(); bookG.add(book); book.rotation.z = Math.PI;      // inner pages up
+bookG.rotation.y = Math.PI; bookG.scale.setScalar(0.82); bookG.position.set(-4, TABLE_Y + 0.6, TABLE_NEAR + 52); scene.add(bookG);
+function setPage(th) {  // th=+pi/2 page on reader's left, -pi/2 on right
+  const p = bg.attributes.position.array, c = Math.cos(th), s = Math.sin(th);
+  for (let i = 0; i < p.length; i += 3) { const x = P0[i], y = P0[i + 1]; if (y < -1) { const lift = 1.1 + 0.4 * Math.abs(Math.sin(th * 2)); p[i] = x * c - y * s; p[i + 1] = x * s + y * c - lift; } }
+  bg.attributes.position.needsUpdate = true; bg.computeVertexNormals();
+}
+setPage(-Math.PI / 2); bookG.updateMatrixWorld(true);
+// fit uv -> world on spread B sheet (excluding the turning page), to place things on words
+function fitUV(matName) {
+  const mi = [].concat(sk.material).findIndex(m => m.name === matName); const idx = bg.index, pos = bg.attributes.position, uv = bg.attributes.uv;
+  const rows = []; const seen = new Set();
+  for (const gr of bg.groups) { if (gr.materialIndex !== mi) continue; for (let i = gr.start; i < gr.start + gr.count; i++) { const a = idx ? idx.getX(i) : i; if (seen.has(a) || P0[a * 3 + 1] < -1) continue; seen.add(a); const w = V(pos.getX(a), pos.getY(a), pos.getZ(a)).applyMatrix4(book.matrixWorld); rows.push([uv.getX(a), uv.getY(a), w]); } }
+  const solve = k => { // least squares w_k = a u + b v + c
+    let S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], y = [0, 0, 0];
+    for (const [u, v, w] of rows) { const f = [u, v, 1]; for (let i = 0; i < 3; i++) { y[i] += f[i] * w.getComponent(k); for (let j = 0; j < 3; j++) S[i][j] += f[i] * f[j]; } }
+    const m = new THREE.Matrix3().set(...S.flat()).invert().elements; // column-major
+    return [0, 1, 2].map(i => m[i] * y[0] + m[i + 3] * y[1] + m[i + 6] * y[2]);
+  };
+  const cx = solve(0), cy = solve(1), cz = solve(2);
+  return (px, py) => { const u = px / PG.W, v = 1 - py / PG.H; return V(cx[0] * u + cx[1] * v + cx[2], cy[0] * u + cy[1] * v + cy[2], cz[0] * u + cz[1] * v + cz[2]); };
+}
+const uvB = fitUV('Texture_Opening_Wide');
+const target = RECTS.find(r => r.tag === PG.TARGET.tag && r.line === PG.TARGET.line && r.idx === PG.TARGET.idx);
+const wordC = uvB((target.x0 + target.x1) / 2, (target.y0 + target.y1) / 2);
+const wordBelow = uvB((target.x0 + target.x1) / 2, target.y1 + 75);
+// glow on the target word
+const glowMat = new THREE.MeshBasicMaterial({color: '#ffd23f', transparent: true, opacity: 0, depthWrite: false, blending: THREE.NormalBlending});
+const gw = uvB(target.x0 - 20, target.y1 + 10).distanceTo(uvB(target.x1 + 20, target.y1 + 10)), gh = uvB(target.x0, target.y0 - 10).distanceTo(uvB(target.x0, target.y1 + 10));
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(gw, gh), glowMat); glow.rotation.x = -Math.PI / 2; glow.position.copy(wordC).add(V(0, 0.4, 0)); scene.add(glow);
+
+// ---------- character (attached base mesh, posed procedurally) ----------
+const charFbx = await L.loadAsync(encodeURI('models/fc01a035-stylized_character_base/source/PHASE 5.fbx'));
+const parts = [];
+charFbx.traverse(n => { if (n.isMesh) { const t = T.load('models/fc01a035-stylized_character_base/textures/' + (n.name === 'Body' ? 'Mainbody.png' : 'outfit.png')); t.colorSpace = THREE.SRGBColorSpace;
+  n.material = new THREE.MeshStandardMaterial({map: t, roughness: .78}); n.castShadow = true; n.receiveShadow = true; n.geometry = n.geometry.clone(); n.updateMatrix(); n.geometry.applyMatrix4(n.matrix); n.position.set(0, 0, 0); n.rotation.set(0, 0, 0); n.scale.set(1, 1, 1); parts.push({mesh: n, P: n.geometry.attributes.position.array.slice()}); } });
+charFbx.rotation.x = 0.1; charFbx.position.set(0, 1, -20); scene.add(charFbx); charFbx.updateMatrixWorld(true);
+// find fingertips in the rest pose (charFbx has identity-ish transform; work in its local space)
+let tipR = null, tipL = null;
+for (const {P} of parts) for (let i = 0; i < P.length; i += 3) { const x = P[i], y = P[i + 1], z = P[i + 2]; if (x < -80 && (!tipR || y < tipR.y)) tipR = V(x, y, z); if (x > 80 && (!tipL || y < tipL.y)) tipL = V(x, y, z); }
+const SH = {R: V(-50, 288, 6), L: V(50, 288, 6)}; const TIP0 = {R: tipR, L: tipL};
+const EL0 = {}; const LEN = {};
+for (const k of ['R', 'L']) { EL0[k] = SH[k].clone().lerp(TIP0[k], 0.45).add(V(0, 0, -4)); LEN[k] = [EL0[k].distanceTo(SH[k]), TIP0[k].distanceTo(EL0[k])]; }
+// index finger of the right hand: front-most fingertip among the lowest vertices, then the finger centre 11 units up the finger
+let idxTip = null; for (const {P} of parts) for (let i = 0; i < P.length; i += 3) { if (P[i] < -80 && P[i + 1] < tipR.y + 12 && (!idxTip || P[i + 2] > idxTip.z)) idxTip = V(P[i], P[i + 1], P[i + 2]); }
+const upArm = SH.R.clone().sub(tipR).normalize();
+function centroidNear(c, r) { const acc = V(0, 0, 0); let n = 0; for (const {P} of parts) for (let i = 0; i < P.length; i += 3) { const dx = P[i] - c.x, dy = P[i + 1] - c.y, dz = P[i + 2] - c.z; if (dx * dx + dy * dy + dz * dz < r * r) { acc.add(V(P[i], P[i + 1], P[i + 2])); n++; } } return n ? acc.divideScalar(n) : c.clone(); }
+// the pointing finger, found on the mesh itself: grow a surface region from the fingertip (geodesic), then fit its axis
+const FING = (() => {
+  const body = parts.find(p => p.mesh.name === 'Body') || parts[0];
+  const g0 = new THREE.BufferGeometry(); g0.setAttribute('position', new THREE.BufferAttribute(body.P.slice(), 3));
+  const gm = mergeVertices(g0, 1e-3), pos = gm.attributes.position, idx = gm.index, N = pos.count;
+  const adj = Array.from({length: N}, () => []);
+  for (let i = 0; i < idx.count; i += 3) { const a = idx.getX(i), b = idx.getX(i + 1), c = idx.getX(i + 2); adj[a].push(b, c); adj[b].push(a, c); adj[c].push(a, b); }
+  let s0 = 0, bd = 1e9; for (let i = 0; i < N; i++) { const d = Math.hypot(pos.getX(i) - tipR.x, pos.getY(i) - tipR.y, pos.getZ(i) - tipR.z); if (d < bd) { bd = d; s0 = i; } }
+  const dist = new Float32Array(N).fill(1e9); dist[s0] = 0; let front = [s0];
+  const P = i => V(pos.getX(i), pos.getY(i), pos.getZ(i));
+  while (front.length) { const nf = []; for (const u of front) for (const v of adj[u]) { const nd = dist[u] + P(u).distanceTo(P(v)); if (nd < dist[v] && nd < 22) { dist[v] = nd; nf.push(v); } } front = nf; }
+  const reg = []; for (let i = 0; i < N; i++) if (dist[i] < 17) reg.push(i);
+  const mean = V(0, 0, 0); reg.forEach(i => mean.add(P(i))); mean.divideScalar(reg.length);
+  // principal axis by power iteration on the covariance
+  const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; reg.forEach(i => { const d = P(i).sub(mean).toArray(); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += d[a] * d[b]; });
+  let ax = V(1, 1, 1).normalize(); for (let k = 0; k < 40; k++) { const v = ax.toArray(); ax = V(C[0][0] * v[0] + C[0][1] * v[1] + C[0][2] * v[2], C[1][0] * v[0] + C[1][1] * v[1] + C[1][2] * v[2], C[2][0] * v[0] + C[2][1] * v[1] + C[2][2] * v[2]).normalize(); }
+  if (tipR.clone().sub(mean).dot(ax) < 0) ax.negate();
+  const slab = []; for (let i = 0; i < N; i++) if (dist[i] > 8.5 && dist[i] < 12.5) slab.push(i);
+  const c = V(0, 0, 0); slab.forEach(i => c.add(P(i))); c.divideScalar(slab.length);
+  let r = 0; slab.forEach(i => { const d = P(i).sub(c); r += d.sub(ax.clone().multiplyScalar(d.dot(ax))).length(); }); r /= slab.length;
+  return {c, ax, r, n: reg.length, ns: slab.length};
+})();
+let RING0 = FING.c.clone(), RING1 = FING.c.clone().add(FING.ax.clone().multiplyScalar(8));
+const HANDV = {R: [], L: []};
+parts.forEach(({P}, pi) => { for (let i = 0; i < P.length; i += 3) for (const k of ['R', 'L']) { const t = TIP0[k]; if (Math.hypot(P[i] - t.x, P[i + 1] - t.y, P[i + 2] - t.z) < 34) HANDV[k].push([pi, i]); } });
+function handMinY(k) { let m = 1e9; const w = V(0, 0, 0); for (const [pi, i] of HANDV[k]) { const a = parts[pi].mesh.geometry.attributes.position.array; w.set(a[i], a[i + 1], a[i + 2]); charFbx.localToWorld(w); if (w.y < m) m = w.y; } return m; }
+const toLocal = w => charFbx.worldToLocal(w.clone());
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const qI = new THREE.Quaternion();
+function ik(k, tgtW, pole) {
+  const S = SH[k], F = toLocal(tgtW), [L1, L2] = LEN[k];
+  let d = F.clone().sub(S); let dl = Math.min(d.length(), (L1 + L2) * 0.995); const u = d.normalize();
+  const a = (L1 * L1 - L2 * L2 + dl * dl) / (2 * dl), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const p = pole.clone().sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
+  const E = S.clone().add(u.clone().multiplyScalar(a)).add(p.multiplyScalar(h)); const Ft = S.clone().add(u.clone().multiplyScalar(dl));
+  const up0 = EL0[k].clone().sub(S).normalize(), fo0 = TIP0[k].clone().sub(EL0[k]).normalize();
+  const upT = E.clone().sub(S).normalize(), foT = Ft.clone().sub(E).normalize();
+  const qs = new THREE.Quaternion().setFromUnitVectors(up0, upT);
+  const qe1 = new THREE.Quaternion().setFromUnitVectors(fo0.clone().applyQuaternion(qs), foT);
+  const qe0 = qs.clone().invert().multiply(qe1).multiply(qs);
+  return {qs, qe0, E, Ft, foT};
+}
+const DEF = {}; const _v = V(0, 0, 0), _t1 = V(0, 0, 0), _q = new THREE.Quaternion();
+function deformVec(v) {
+  const y0 = v.y; const side = v.x < 0 ? 'R' : 'L', sg = side === 'R' ? -1 : 1, S = SH[side], A = ARM[side];
+  const wsArm = smooth(-5, 7, sg * (v.x - S.x) * 0.93 + (v.y - S.y) * 0.37) * (1 - smooth(S.y + 4, S.y + 18, v.y));
+  if (wsArm > 0) {
+    const dir0 = TIP0[side].clone().sub(S).normalize();
+    const we = wsArm * smooth(-4, 6, _t1.copy(v).sub(EL0[side]).dot(dir0));
+    if (we > 0) { _q.slerpQuaternions(qI, A.qe0, we); v.sub(EL0[side]).applyQuaternion(_q).add(EL0[side]); }
+    _q.slerpQuaternions(qI, A.qs, wsArm); v.sub(S).applyQuaternion(_q).add(S);
+  }
+  const wh = smooth(312, 330, y0) * (1 - wsArm);
+  if (wh > 0) { _q.slerpQuaternions(qI, DEF.qh, wh); v.sub(DEF.NECK).applyQuaternion(_q).add(DEF.NECK); }
+  return v;
+}
+const POLE = {R: V(-1, -0.4, -0.6), L: V(1, -0.4, -0.6)};
+let ARM = {};
+function poseChar(tR, tL, headPitch) {
+  ARM.R = ik('R', tR, POLE.R); ARM.L = ik('L', tL, POLE.L);
+  const qh = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), headPitch); const NECK = V(0, 318, 4);
+  DEF.qh = qh; DEF.NECK = NECK;
+  for (const {mesh, P} of parts) {
+    const pa = mesh.geometry.attributes.position, a = pa.array;
+    for (let i = 0; i < P.length; i += 3) { _v.set(P[i], P[i + 1], P[i + 2]); deformVec(_v); a[i] = _v.x; a[i + 1] = _v.y; a[i + 2] = _v.z; }
+    pa.needsUpdate = true; mesh.geometry.computeVertexNormals(); mesh.geometry.computeBoundingSphere();
+  }
+}
+
+// ---------- ring (attached Moebius model) on the right index finger ----------
+const ringFbx = await L.loadAsync('models/f93dae66-moebius-ring/x/Moebius.fbx');
+const RP = 'models/f93dae66-moebius-ring/x/Material _25_'; const rt = f => T.load(encodeURI(RP + f + '.jpg'));
+const ringMat = new THREE.MeshStandardMaterial({color: '#ffcfae', metalness: .3, roughness: .32, normalMap: rt('Normal_OpenGL'), roughnessMap: rt('Roughness'), emissive: '#ff9a6a', emissiveIntensity: .35});
+let ringMesh; ringFbx.traverse(n => { if (n.isMesh) { n.material = ringMat; n.castShadow = true; ringMesh = n; } });
+ringMesh.geometry.computeBoundingBox(); const rc = ringMesh.geometry.boundingBox.getCenter(V(0, 0, 0));
+ringMesh.geometry.translate(-rc.x, -rc.y, -rc.z); ringMesh.position.set(0, 0, 0); ringMesh.rotation.set(0, 0, 0); ringMesh.scale.set(1, 1, 1);
+// measure the ring (hole axis = smallest extent) and the finger, so the band fits snugly
+ringMesh.geometry.computeBoundingBox(); const rsz = ringMesh.geometry.boundingBox.getSize(V(0, 0, 0));
+const ax = rsz.x < rsz.y && rsz.x < rsz.z ? 'x' : (rsz.y < rsz.z ? 'y' : 'z');
+if (ax === 'x') ringMesh.geometry.rotateY(Math.PI / 2); if (ax === 'y') ringMesh.geometry.rotateX(Math.PI / 2);
+let rIn = 1e9, rOut = 0; { const a = ringMesh.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 3) { const r = Math.hypot(a[i], a[i + 1]); if (r < rIn) rIn = r; }
+  for (let i = 0; i < a.length; i += 3) { const r = Math.hypot(a[i], a[i + 1]); const nr = rIn + (r - rIn) * 0.32; a[i] *= nr / r; a[i + 1] *= nr / r; a[i + 2] *= 0.62; if (nr > rOut) rOut = nr; }
+  ringMesh.geometry.attributes.position.needsUpdate = true; ringMesh.geometry.computeVertexNormals(); }
+const fAxis = RING1.clone().sub(RING0).normalize(); let fr = 0, fn = 0;
+for (const {P} of parts) for (let i = 0; i < P.length; i += 3) { const d = V(P[i], P[i + 1], P[i + 2]).sub(RING0); const along = d.dot(fAxis); if (Math.abs(along) < 1.6 && d.length() < 8) { fr += d.sub(fAxis.clone().multiplyScalar(along)).length(); fn++; } }
+const fingerR = FING.r; const RS = fingerR * 1.06 / rIn; const BAND_TOP = rOut * RS;
+ringMesh.geometry.computeBoundingBox(); const BAND_Z = (ringMesh.geometry.boundingBox.max.z - ringMesh.geometry.boundingBox.min.z) * RS / 2;
+window.RINGINFO = {ax, rIn, rOut, fingerR, RS, BAND_TOP, BAND_Z, n: FING.n, ns: FING.ns};
+const ring = new THREE.Group(); const ringInner = new THREE.Group(); ringInner.add(ringMesh); ringInner.scale.setScalar(RS); ring.add(ringInner);
+// tiny camera lens + mic dot on the top of the band
+// camera module on top of the band, looking forward along the finger (towards the page)
+const camBody = new THREE.Mesh(new THREE.BoxGeometry(BAND_TOP * .8, BAND_TOP * .5, BAND_Z * 1.9), new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .3, emissive: '#cfe9ff', emissiveIntensity: .25}));
+camBody.position.set(0, BAND_TOP * 1.02, BAND_Z * .55); camBody.castShadow = true; ring.add(camBody);
+const lens = new THREE.Mesh(new THREE.CylinderGeometry(BAND_TOP * .18, BAND_TOP * .18, BAND_TOP * .14, 24), new THREE.MeshStandardMaterial({color: '#0e1a24', metalness: .4, roughness: .08}));
+lens.rotation.x = Math.PI / 2; lens.position.set(0, BAND_TOP * 1.02, BAND_Z * .55 + BAND_Z * .95 + BAND_TOP * .06); ring.add(lens);
+const lensGlint = new THREE.Mesh(new THREE.SphereGeometry(BAND_TOP * .06, 12, 8), new THREE.MeshBasicMaterial({color: '#7CFFB2'})); lensGlint.position.set(BAND_TOP * .28, BAND_TOP * 1.16, BAND_Z * 1.55); ring.add(lensGlint);
+const led = new THREE.PointLight('#7CFFB2', 0, 60, 2); led.position.set(0, BAND_TOP * 1.6, 0); ring.add(led);
+scene.add(ring);
+const beamMat = new THREE.MeshBasicMaterial({color: '#7CFFB2', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending});
+const beam = new THREE.Mesh(new THREE.ConeGeometry(4.5, 26, 32, 1, true), beamMat); scene.add(beam);
+
+// ---------- timeline ----------
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const seg = (t, a, b) => ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
+const lerpV = (a, b, k) => a.clone().lerp(b, k);
+const restR = V(-96, TABLE_Y + 6, TABLE_NEAR + 22), restL = V(86, TABLE_Y + 3, TABLE_NEAR + 18);
+const pointAt = wordBelow.clone().add(V(0, 3.2, 0));
+const hover = pointAt.clone().add(V(0, 26, -10));
+// camera keys
+const K = {
+  wide: {p: V(380, 470, 560), l: V(-20, 320, 40), f: 38},
+  wide2: {p: V(290, 430, 470), l: V(-20, 285, 80), f: 34},
+  over: {p: V(-95, 395, -25), l: V(-12, TABLE_Y, 112), f: 38},
+  over2: {p: V(-70, 345, 12), l: wordC.clone(), f: 34},
+  end: {p: V(60, 520, 680), l: V(20, 330, 0), f: 40},
+  hero: {p: V(250, 400, 400), l: V(-30, 292, 70), f: 34},
+};
+function setCam(a, b, k) { cam.position.copy(lerpV(a.p, b.p, k)); cam.lookAt(lerpV(a.l, b.l, k)); cam.fov = a.f + (b.f - a.f) * k; cam.updateProjectionMatrix(); }
+const $ = id => document.getElementById(id);
+const wave = $('wave'); for (let i = 0; i < 26; i++) wave.appendChild(document.createElement('i'));
+const boxesEl = $('boxes'); const boxEls = RECTS.filter(r => r.tag === 'R').map(r => { const d = document.createElement('div'); d.className = 'box'; boxesEl.appendChild(d); return {r, d}; });
+const SMILE = '<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#7CFFB2"/><circle cx="16" cy="19" r="3" fill="#0d2a1c"/><circle cx="30" cy="19" r="3" fill="#0d2a1c"/><path d="M13 27 q10 10 20 0" stroke="#0d2a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>';
+const CROSS = '<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#ff5a5a"/><path d="M15 15 L31 31 M31 15 L15 31" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>';
+function project(w) { const p = w.clone().project(cam); return [(p.x + 1) / 2 * 1280, (1 - p.y) / 2 * 720]; }
+function wordScreenRect(r) { const pts = [[r.x0, r.y0], [r.x1, r.y0], [r.x0, r.y1], [r.x1, r.y1]].map(([x, y]) => project(uvB(x, y))); const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+
+const DUR = 19.5;
+function frame(t) {
+  // page turn 0.6-2.8 (Arabic: left page lifts and lands on the right)
+  setPage(Math.PI / 2 - Math.PI * seg(t, 0.6, 2.8));
+  // hand path
+  let tR;
+  if (t < 3.0) tR = restR.clone(); else if (t < 4.6) tR = lerpV(restR, hover, seg(t, 3.0, 4.6)); else tR = lerpV(hover, pointAt, seg(t, 4.6, 5.6));
+  if (MODE === 'hero') tR = pointAt.clone();
+  const headPitch = 0.12 + 0.2 * seg(t, 2.0, 4.0) + (MODE === 'hero' ? 0.2 : 0);
+  let tL = restL.clone(); poseChar(tR, tL, headPitch);
+  for (let it = 0; it < 2; it++) { const fl = TABLE_Y + 1.2; const dR = fl + (tR.z > TABLE_NEAR + 4 && Math.abs(tR.x) < 70 ? 0.8 : 0) - handMinY('R'), dL = fl - handMinY('L'); if (dR <= 0.05 && dL <= 0.05) break; if (dR > 0.05) tR.y += dR; if (dL > 0.05) tL.y += dL; poseChar(tR, tL, headPitch); }
+  // ring on index finger: a bit back from the fingertip along the forearm
+  const rp = charFbx.localToWorld(deformVec(RING0.clone())), rt = charFbx.localToWorld(deformVec(RING1.clone()));
+  const fw = rt.clone().sub(rp).normalize(); const ringPos = rp;
+  ring.position.copy(ringPos); ring.quaternion.setFromUnitVectors(V(0, 0, 1), fw);
+  // keep the lens on top: rotate about the finger axis so local +y points up
+  const up = V(0, 1, 0).applyQuaternion(ring.quaternion); const want = V(0, 1, 0).sub(fw.clone().multiplyScalar(fw.y)).normalize();
+  const ang = Math.atan2(up.clone().cross(want).dot(fw), up.dot(want)); ring.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(fw, ang));
+  const lensW = lens.getWorldPosition(V(0, 0, 0));
+  // beam from lens to the word when pointing
+  const bk = MODE === 'hero' ? 1 : seg(t, 5.2, 6.0) * (1 - seg(t, 8.0, 8.4)) + seg(t, 16.0, 16.4) * 0;
+  beamMat.opacity = 0.22 * bk; led.intensity = 3 * Math.max(bk, seg(t, 4.8, 5.4)); lensGlint.scale.setScalar(1 + 0.8 * Math.max(bk, seg(t, 4.8, 5.4)));
+  const bdir = wordC.clone().sub(lensW); const blen = bdir.length(); beam.scale.set(1, blen / 26, 1); beam.position.copy(lensW).add(bdir.clone().multiplyScalar(.5)); beam.quaternion.setFromUnitVectors(V(0, -1, 0), bdir.clone().normalize());
+  glowMat.opacity = MODE === 'hero' ? .38 : .42 * seg(t, 5.5, 6.1); glow.material.color.set(t > 10.6 && t < 12.2 ? '#ff9b9b' : '#ffd23f'); glow.visible = (MODE === 'hero') || (t > 5.4 && t < 16.2);
+  // ---- shots ----
+  const hud = $('hud'), cap = $('cap'), shot = $('shot'), end = $('end'), flash = $('flash');
+  hud.style.opacity = 0; end.style.opacity = 0; flash.style.opacity = 0; cap.style.opacity = 1;
+  if (Q.get('cam') === 'front') { cam.position.copy(ringPos).add(fw.clone().multiplyScalar(26)).add(V(-6, 9, 0)); cam.lookAt(ringPos); cam.fov = 40; cam.updateProjectionMatrix(); R.render(scene, cam); return; }
+  if (Q.get('cam') === 'hand') { cam.position.copy(ringPos).add(V(-70, 25, 10)); cam.lookAt(ringPos); cam.fov = 40; cam.updateProjectionMatrix(); R.render(scene, cam); return; }
+  if (MODE === 'hero') { setCam(K.hero, K.hero, 0); cap.style.opacity = 0; shot.textContent = ''; $('brand').style.opacity = 0; R.render(scene, cam); window.PX = {ring: project(ring.position), book: project(uvB(800, 1400))}; return; }
+  if (t < 4.0) { setCam(K.wide, K.wide2, seg(t, 0, 4.0)); shot.textContent = '01 · BIG VIEW';
+    cap.innerHTML = 'طفل يقرأ قصته · وفي إصبعه خاتم مَدَد<small>A CHILD READS · THE MADAD RING ON THE FINGER</small>'; }
+  else if (t < 8.4) { setCam(K.over, K.over2, seg(t, 4.0, 8.2)); shot.textContent = '02 · ZOOM TO THE BOOK';
+    cap.innerHTML = (t < 6.2 ? 'يُشير إلى الكلمة…' : '…ويقرؤها بصوتٍ عالٍ') + '<small>POINT AT THE WORD · READ IT ALOUD</small>'; }
+  else if (t < 15.6) {
+    // ring POV: lens looking down at the word
+    const eye = lensW.clone().add(V(0, 16, -14)); cam.position.copy(eye); cam.fov = 56; cam.updateProjectionMatrix(); cam.lookAt(wordC.clone().add(V(0, 0, 8)));
+    shot.textContent = '03 · THE RING VIEW, LIVE'; cap.style.opacity = 0; hud.style.opacity = 1; ring.visible = false; beam.visible = false; charFbx.visible = false;
+    flash.style.opacity = Math.max(0, 1 - (t - 8.4) / 0.35);
+    R.render(scene, cam); ring.visible = true; beam.visible = true; charFbx.visible = true;
+    const scan = seg(t, 9.0, 9.8), lock = t > 9.9;
+    boxEls.forEach(({r, d}) => { const [x0, y0, x1, y1] = wordScreenRect(r); const isT = r.line === PG.TARGET.line && r.idx === PG.TARGET.idx;
+      d.style.left = (x0 - 8) + 'px'; d.style.top = (y0 - 6) + 'px'; d.style.width = (x1 - x0 + 16) + 'px'; d.style.height = (y1 - y0 + 12) + 'px';
+      d.style.opacity = isT ? (lock ? 1 : scan) : scan * (lock ? .35 : .8); d.className = 'box' + (isT && lock ? (t > 11.4 && t < 12.6 ? ' lock bad' : ' lock') : '');
+      if (isT) { const tg = $('tag'); tg.style.left = ((x0 + x1) / 2) + 'px'; tg.style.top = (y0 - 16) + 'px'; tg.textContent = 'قِطَّةً'; tg.style.opacity = lock ? 1 : 0; } });
+    // panel
+    const listening = (t > 10.2 && t < 11.4) || (t > 12.9 && t < 14.0);
+    [...wave.children].forEach((b, i) => { const h = listening ? 8 + 34 * Math.abs(Math.sin(i * 1.7 + t * 9) * Math.sin(i * .5 + t * 4)) : 4; b.style.height = h + 'px'; });
+    const heard = $('heard'), verdict = $('verdict'), icon = $('icon');
+    if (t < 10.2) { heard.textContent = ''; verdict.textContent = ''; icon.innerHTML = ''; }
+    else if (t < 11.4) { heard.textContent = 'يستمع…'; heard.style.color = '#9fd9bd'; verdict.textContent = ''; icon.innerHTML = ''; }
+    else if (t < 12.9) { heard.textContent = 'قِطَةً'; heard.style.color = '#ff8a8a'; verdict.innerHTML = 'نسيتَ الشَّدَّة على الطاء'; verdict.style.color = '#ffb3b3'; verdict.style.fontSize = '26px'; icon.innerHTML = CROSS; }
+    else if (t < 14.0) { heard.textContent = 'مرة أخرى…'; heard.style.color = '#9fd9bd'; verdict.textContent = ''; icon.innerHTML = ''; }
+    else { heard.textContent = 'قِطَّةً'; heard.style.color = '#7CFFB2'; verdict.textContent = 'أحسنت!'; verdict.style.color = '#7CFFB2'; verdict.style.fontSize = '32px'; icon.innerHTML = SMILE; }
+    return;
+  }
+  else { setCam(K.over2, K.end, seg(t, 15.6, 17.6)); shot.textContent = ''; cap.style.opacity = 0; end.style.opacity = seg(t, 16.6, 17.8); flash.style.opacity = Math.max(0, 1 - (t - 15.6) / 0.3); }
+  R.render(scene, cam);
+}
+window.DBG2 = () => { const d0 = deformVec(RING0.clone()); let best = 1e9, bi = null, bp = null; for (const {mesh, P} of parts) { const a = mesh.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 3) { const dd = Math.hypot(a[i] - d0.x, a[i + 1] - d0.y, a[i + 2] - d0.z); if (dd < best) { best = dd; bi = [a[i], a[i + 1], a[i + 2]].map(n => +n.toFixed(1)); bp = [P[i], P[i + 1], P[i + 2]].map(n => +n.toFixed(1)); } } } return {best, bi, bp, d0: d0.toArray(), ring: ring.position.toArray()}; };
+window.DBG = () => { const f = v => v.toArray().map(n => +n.toFixed(1)); return {tipR: f(tipR), idxTip: f(idxTip), RING0: f(RING0), RING1: f(RING1), d0: f(deformVec(RING0.clone())), d1: f(deformVec(RING1.clone())), dTip: f(deformVec(tipR.clone())), Ft: f(ARM.R.Ft), SH: f(SH.R), EL: f(EL0.R)}; };
+window.DUR = DUR; window.frame = frame;
+frame(+(Q.get('t') || (MODE === 'hero' ? 7 : 0)));
+document.title = 'ready';
+</script></body></html>
